@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（495 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（496 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **495 个架构选型、平台对比与安全治理决策专题**（共 `990` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **496 个架构选型、平台对比与安全治理决策专题**（共 `992` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 495 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 496 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（62 篇）
 
@@ -463,7 +463,7 @@
 | 482 | [企业智能体 Markdown 图片与 CSS 渲染期外传防护选型 FAQ：Pattern A（严格 CSP + URL 来源证明与熵门禁 + HMAC Camo 代理）vs Pattern B（沙箱 iframe + 零预取）vs Pattern C（引用 ID 结构化渲染）vs Pattern D（默认 DOMPurify 反模式），覆盖零点击外传阻断、unfurl 放大控制与三年风险调整 TCO](agent-markdown-image-css-render-exfiltration-csp-camo-proxy-vs-dompurify-vs-plaintext-selection-faq.md) | [🇨🇳 中文](agent-markdown-image-css-render-exfiltration-csp-camo-proxy-vs-dompurify-vs-plaintext-selection-faq.md) · [🇬🇧 EN](agent-markdown-image-css-render-exfiltration-csp-camo-proxy-vs-dompurify-vs-plaintext-selection-faq.en.md) |
 | 490 | [企业 CUA 浏览器剪贴板/拖拽文件外传防护选型 FAQ：Pattern A（浏览器双平面边界 + CDP 拦截 + Purview DLP）vs Pattern B（VDI/OS 粗粒度全禁）vs Pattern C（重型 OS DLP Agent）vs Pattern D（共享工作区反模式），覆盖跨源剪贴板污染、文件选择器越界上传与多租户审计/TCO](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.md) | [🇨🇳 中文](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.md) · [🇬🇧 EN](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（61 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（62 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -530,6 +530,7 @@
 | 472 | [企业异步智能体分布式链路连续性与成本归因选型 FAQ：Pattern A（分段 `SpanLinks` + 签名 `baggage` + `ADX` 因果重建）vs Pattern B（`Application Insights` 原生相关性）vs Pattern C（工作流账本回调令牌主导）vs Pattern D（超长单根链路反模式），覆盖批次扇入因果保真、活跃与等待拆解与三年 TCO](async-agent-distributed-trace-propagation-otel-spanlinks-baggage-adx-vs-appinsights-vs-workflow-ledger-selection-faq.md) | [🇨🇳 中文](async-agent-distributed-trace-propagation-otel-spanlinks-baggage-adx-vs-appinsights-vs-workflow-ledger-selection-faq.md) · [🇬🇧 EN](async-agent-distributed-trace-propagation-otel-spanlinks-baggage-adx-vs-appinsights-vs-workflow-ledger-selection-faq.en.md) |
 | 480 | [企业智能体复合 COGS 与付费工具版税 FinOps 选型 FAQ：Pattern A（`OpenTelemetry + APIM` 计费工具代理 + `Redis` 预授权 + `Eventhouse/ADX` 实时毛利引擎）vs Pattern B（`T+1` 发票与 `FOCUS` 对账）vs Pattern C（席位+复合积分钱包与高版税二次确认）vs Pattern D（仅 token 计费平价打包反模式），覆盖任务级毛利下限守门、预授权偏差控制与三年 TCO](agent-composite-cogs-paid-tool-royalty-finops-otel-apim-eventhouse-vs-token-only-vs-flat-selection-faq.md) | [🇨🇳 中文](agent-composite-cogs-paid-tool-royalty-finops-otel-apim-eventhouse-vs-token-only-vs-flat-selection-faq.md) · [🇬🇧 EN](agent-composite-cogs-paid-tool-royalty-finops-otel-apim-eventhouse-vs-token-only-vs-flat-selection-faq.en.md) |
 | 488 | [企业智能体评测 CI 波动隔离与序贯 SPRT 门禁选型 FAQ：Pattern A（可回放 Cassette + `seed/fingerprint` 固定 + Wald `SPRT` 自适应早停 + Flaky Quarantine）vs Pattern B（固定 `Pass^k`）vs Pattern C（夜间全量回归 + PR 轻门禁）vs Pattern D（`Pass@k>=1` 重试到绿反模式），覆盖 false-green 膨胀、序贯边界、Wilson tie-break 与三年风险调整 TCO](flaky-agent-eval-ci-quarantine-sequential-sprt-gate-seed-pin-vs-fixed-passk-vs-single-run-selection-faq.md) | [🇨🇳 中文](flaky-agent-eval-ci-quarantine-sequential-sprt-gate-seed-pin-vs-fixed-passk-vs-single-run-selection-faq.md) · [🇬🇧 EN](flaky-agent-eval-ci-quarantine-sequential-sprt-gate-seed-pin-vs-fixed-passk-vs-single-run-selection-faq.en.md) |
+| 496 | [企业共享 Agent 平台联盟分摊选型 FAQ：Pattern A（两段式分摊：`W3C Baggage` 直归属 + `Shapley/Aumann-Shapley` 共享池分摊 + `FOCUS` 对账）vs Pattern B（`4CP` 同时峰值税）vs Pattern C（Root-Caller 首触全额）vs Pattern D（平摊反模式），覆盖次可加协同、Null-Player、公理校验与三年风险调整 TCO](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.md) | [🇨🇳 中文](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.md) · [🇬🇧 EN](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（62 篇）
 
