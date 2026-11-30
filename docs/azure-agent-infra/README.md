@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（491 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（492 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **491 个架构选型、平台对比与安全治理决策专题**（共 `982` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **492 个架构选型、平台对比与安全治理决策专题**（共 `984` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 491 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 492 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（62 篇）
 
@@ -117,7 +117,7 @@
 | 483 | [企业沙箱临时 NVMe Scratch 加密擦除选型 FAQ：Pattern A（本地 NVMe 分片 + `dm-crypt` + XFS 同步硬上限 + 密钥销毁）vs Pattern B（`tmpfs` 小容量内存 scratch）vs Pattern C（Azure Container Storage 持久检查点）vs Pattern D（共享明文 `emptyDir` / 短会话动态挂盘反模式），覆盖超写抑制、`NIST SP 800-88` 擦除与三年 TCO](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.md) | [🇨🇳 中文](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.md) · [🇬🇧 EN](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.en.md) |
 | 491 | [企业沙箱 Live Preview 入口选型 FAQ：Pattern A（每会话通配子域名网关 + Entra OIDC 代理 + HMAC 端口申领票据）vs Pattern B（ACA 托管入口）vs Pattern C（Entra 锁定 Dev Tunnels）vs Pattern D（共享父域路径/匿名反向隧道反模式），覆盖 origin 隔离、WebSocket HMR 门禁、端口最小授权与三年风险调整 TCO](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) | [🇨🇳 中文](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) · [🇬🇧 EN](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（61 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（62 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -185,6 +185,7 @@
 | 468 | [企业辅助模型分数 GPU 供给选型 FAQ：Pattern A（`AKS NVIDIA MIG` 硬件切片）vs Pattern B（非 MIG `CUDA MPS`）vs Pattern C（`HAMi vGPU` 细粒度调度）vs Pattern D（在线路径 Time-Slicing 反模式），覆盖显存隔离、尾延迟抖动与三年 TCO](fractional-gpu-auxiliary-model-serving-aks-nvidia-mig-vs-cuda-mps-vs-hami-vgpu-vs-gpu-time-slicing-selection-faq.md) | [🇨🇳 中文](fractional-gpu-auxiliary-model-serving-aks-nvidia-mig-vs-cuda-mps-vs-hami-vgpu-vs-gpu-time-slicing-selection-faq.md) · [🇬🇧 EN](fractional-gpu-auxiliary-model-serving-aks-nvidia-mig-vs-cuda-mps-vs-hami-vgpu-vs-gpu-time-slicing-selection-faq.en.md) |
 | 476 | [企业多节点 Frontier/MoE 服务选型 FAQ：Pattern A（`AKS NDv5` `InfiniBand RDMA` + `LeaderWorkerSet/Kueue` 拓扑对齐 + `NCCL` 看门狗）vs Pattern B（`Azure AI Foundry` 托管 PTU/Serverless）vs Pattern C（`NC` 以太网 `PP` 管线）vs Pattern D（跨节点 TCP `TP=16` 反模式），覆盖 `TPOT`、自动恢复与三年 TCO](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.md) | [🇨🇳 中文](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.md) · [🇬🇧 EN](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.en.md) |
 | 484 | [企业长输出截断与续写拼接选型 FAQ：Pattern A（SoT 合同 DAG + `<=6K` 分段并行 + AST/省略词门禁）vs Pattern B（`finish_reason=length` 锚点续写 + KMP 去重）vs Pattern C（异步后台单通道）vs Pattern D（超长同步 + 无锚点 continue 反模式），覆盖超时治理、拼接正确性与三年 TCO](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) | [🇨🇳 中文](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) · [🇬🇧 EN](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) |
+| 492 | [企业多轮工具 Schema 热切换与前缀缓存命中选型 FAQ：Pattern A（冻结 Canonical Stub Directory Prefix + 追加式 Tail Schema Hydration，配合 `1024/128` 块对齐与会话哈希亲和）vs Pattern B（Epoch 域切换）vs Pattern C（全量 Schema 前缀注入）vs Pattern D（每轮 Top-K `tools[]` 重排反模式），覆盖缓存命中、TTFT、工具选择 F1 与三年 TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) | [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) · [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（61 篇）
 

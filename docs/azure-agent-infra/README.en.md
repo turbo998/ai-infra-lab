@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (491 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (492 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **491 structured architecture selection guides and trade-off FAQs** (`982` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **492 structured architecture selection guides and trade-off FAQs** (`984` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 491 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 492 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (62 Guides)
 
@@ -118,7 +118,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 483 | [Enterprise sandbox ephemeral NVMe scratch crypto-erase selection FAQ: Pattern A (local NVMe slicing + `dm-crypt` + XFS synchronous hard caps + key destruction) vs Pattern B (`tmpfs` bounded memory scratch) vs Pattern C (Azure Container Storage durable checkpoints) vs Pattern D (plaintext shared `emptyDir` / short-session dynamic managed-disk anti-pattern), covering overshoot elimination, `NIST SP 800-88` erase posture, and three-year TCO](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.en.md) | [🇬🇧 EN](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.en.md) · [🇨🇳 中文](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.md) |
 | 491 | [Enterprise sandbox live-preview ingress selection FAQ: Pattern A (per-session wildcard subdomain gateway + Entra OIDC proxy + HMAC port-claim tickets) vs Pattern B (ACA managed ingress) vs Pattern C (Entra-locked Dev Tunnels) vs Pattern D (shared parent-domain path routing / unauthenticated reverse tunnels), covering origin isolation, websocket HMR gating, least-privilege port policy, and three-year risk-adjusted TCO](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) | [🇬🇧 EN](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) · [🇨🇳 中文](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) |
 
-### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (61 Guides)
+### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (62 Guides)
 
 > Covers PTU vs. Serverless MaaS vs. AKS+KAITO/vLLM serving, SLM/LLM cascade routing, SFT/RFT/Multi-LoRA adaptation, and GPU fractional sharing.
 
@@ -185,6 +185,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 468 | [Enterprise fractional-GPU auxiliary model serving selection FAQ: Pattern A (`AKS NVIDIA MIG` hardware slices) vs Pattern B (non-MIG `CUDA MPS`) vs Pattern C (`HAMi vGPU` fine-grained scheduling) vs Pattern D (online-path time-slicing anti-pattern), covering VRAM isolation, tail-latency jitter, and three-year TCO](fractional-gpu-auxiliary-model-serving-aks-nvidia-mig-vs-cuda-mps-vs-hami-vgpu-vs-gpu-time-slicing-selection-faq.en.md) | [🇬🇧 EN](fractional-gpu-auxiliary-model-serving-aks-nvidia-mig-vs-cuda-mps-vs-hami-vgpu-vs-gpu-time-slicing-selection-faq.en.md) · [🇨🇳 中文](fractional-gpu-auxiliary-model-serving-aks-nvidia-mig-vs-cuda-mps-vs-hami-vgpu-vs-gpu-time-slicing-selection-faq.md) |
 | 476 | [Enterprise multi-node Frontier and MoE serving selection FAQ: Pattern A (`AKS NDv5` `InfiniBand RDMA` plus `LeaderWorkerSet/Kueue` topology alignment plus `NCCL` watchdog) vs Pattern B (`Azure AI Foundry` managed PTU/Serverless) vs Pattern C (`NC` Ethernet `PP` pipeline) vs Pattern D (cross-node TCP `TP=16` anti-pattern), covering `TPOT`, automated recovery, and three-year TCO](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.en.md) | [🇬🇧 EN](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.en.md) · [🇨🇳 中文](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.md) |
 | 484 | [Enterprise long-output truncation and continuation-stitching selection FAQ: Pattern A (SoT contract DAG + `<=6K` bounded parallel sections + AST/elision gates) vs Pattern B (`finish_reason=length` anchor continuation + KMP dedup seam) vs Pattern C (async background single-pass) vs Pattern D (oversized synchronous decode + unanchored continue anti-pattern), covering timeout resilience, seam correctness, and three-year TCO](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) | [🇬🇧 EN](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) · [🇨🇳 中文](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) |
+| 492 | [Enterprise multi-turn tool-schema hot-swap and prefix-cache-hit selection FAQ: Pattern A (frozen canonical stub-directory prefix + append-only tail-schema hydration with `1024/128` block alignment and session-hash affinity) vs Pattern B (epoch-pinned domain switching) vs Pattern C (full-schema prefix injection) vs Pattern D (per-turn top-K `tools[]` re-sorting anti-pattern), covering cache hit rate, TTFT, tool-selection F1, and three-year TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) | [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) · [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) |
 
 ### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (61 Guides)
 
