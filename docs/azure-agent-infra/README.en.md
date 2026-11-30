@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (493 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (494 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **493 structured architecture selection guides and trade-off FAQs** (`986` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **494 structured architecture selection guides and trade-off FAQs** (`988` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 493 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 494 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (62 Guides)
 
@@ -256,7 +256,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 485 | [Enterprise cross-org A2A mTLS certificate rollover and revocation selection FAQ: Pattern A (`APIM` issuer-chain and SAN checks + dual-slot `active/next` + `RFC 8705 cnf.x5t#S256` + `<5s` hot revocation push) vs Pattern B (`SPIFFE/SPIRE` short-lived private-interconnect certs) vs Pattern C (`private_key_jwt + DPoP`) vs Pattern D (single-thumbprint pinning and unbound bearer anti-pattern), covering `47`-day rotation cadence, OCSP tail-latency, and three-year TCO](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.en.md) | [🇬🇧 EN](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.en.md) · [🇨🇳 中文](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.md) |
 | 493 | [Enterprise APIM WebSocket/SSE fanout and backpressure governance selection FAQ: Pattern A (Redis Streams `XADD MAXLEN ~` + Web PubSub decoupled fanout + gapless `Last-Event-ID` replay) vs Pattern B (APIM unbuffered passthrough + AKS BFF ring buffer) vs Pattern C (Event Hubs/Kafka archival fanout) vs Pattern D (buffered proxy/unbounded in-memory queue anti-pattern), covering slow-consumer watermarks, reconnect latency, gateway memory bounds, and three-year TCO](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) | [🇬🇧 EN](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) · [🇨🇳 中文](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) |
 
-### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (61 Guides)
+### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (62 Guides)
 
 > Addresses session state & episodic memory (Cosmos DB vs. Redis vs. PostgreSQL/SQL), Hybrid RAG / GraphRAG / Fabric IQ ontology, and multimodal IDP.
 
@@ -323,6 +323,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 470 | [Enterprise federated RAG heterogeneous ACL normalization and deny-aware group-expansion selection FAQ: Pattern A (`Azure AI Search` dual `allow_acl/deny_acl` `preFilter` plus compact principal dictionary plus `Redis` transitive-group cache) vs Pattern B (`SpiceDB/OpenFGA` `sd_hash` equivalence reverse index) vs Pattern C (live OBO federated retrieval) vs Pattern D (allow-only post-filter anti-pattern), covering sparse-access recall, deny precedence fidelity, and three-year TCO](federated-rag-acl-normalization-deny-ace-group-expansion-ai-search-prefilter-redis-vs-spicedb-vs-live-obo-selection-faq.en.md) | [🇬🇧 EN](federated-rag-acl-normalization-deny-ace-group-expansion-ai-search-prefilter-redis-vs-spicedb-vs-live-obo-selection-faq.en.md) · [🇨🇳 中文](federated-rag-acl-normalization-deny-ace-group-expansion-ai-search-prefilter-redis-vs-spicedb-vs-live-obo-selection-faq.md) |
 | 478 | [Enterprise degraded archival scan and handwritten red-seal occlusion RAG ingestion selection FAQ: Pattern A (`Document Intelligence v4` confidence/checksum gate plus `600 DPI` polygon crop escalation to `GPT-4o/Phi-4` plus mandatory HITL on disagreement) vs Pattern B (dual OCR consensus voting) vs Pattern C (full-page VLM ingestion) vs Pattern D (single-pass grayscale OCR anti-pattern), covering silent numeric corruption, coordinate provenance, and three-year TCO](degraded-archival-scan-handwritten-seal-rag-doc-intel-confidence-vlm-vs-dual-ocr-vs-hitl-selection-faq.en.md) | [🇬🇧 EN](degraded-archival-scan-handwritten-seal-rag-doc-intel-confidence-vlm-vs-dual-ocr-vs-hitl-selection-faq.en.md) · [🇨🇳 中文](degraded-archival-scan-handwritten-seal-rag-doc-intel-confidence-vlm-vs-dual-ocr-vs-hitl-selection-faq.md) |
 | 486 | [Enterprise legal-contract redline and OOXML revision-graph selection FAQ: Pattern A (native `OOXML` revision-graph AST plus dual-state clause projection plus Azure AI Search mandatory OData state filters) vs Pattern B (`Document Intelligence` plus visual redline cue classifier) vs Pattern C (clean-snapshot deterministic diff plus LLM synthesis) vs Pattern D (flattened `docx2txt` anti-pattern), covering mutant-clause hallucination rate, move reconciliation, and three-year TCO](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.en.md) | [🇬🇧 EN](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.en.md) · [🇨🇳 中文](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.md) |
+| 494 | [Enterprise Excel workbook formula-DAG and `calcChain` selection FAQ: Pattern A (OOXML dual-state Formula-DAG RAG plus ACA deterministic recalc verification) vs Pattern B (Graph Workbook live session with `persistChanges=false`) vs Pattern C (Sheet Vision plus Document Intelligence layout semantics) vs Pattern D (`data_only=True` flattened CSV anti-pattern), covering stale `<v>` drift, k-hop lineage token footprint, sensitivity error gates, and three-year TCO](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) | [🇬🇧 EN](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) · [🇨🇳 中文](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) |
 
 ### 3.5 Multi-Agent Orchestration, Durable Workflows, Realtime Voice & Channels (61 Guides)
 
