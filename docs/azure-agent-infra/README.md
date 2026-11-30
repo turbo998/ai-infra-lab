@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（499 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（500 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **499 个架构选型、平台对比与安全治理决策专题**（共 `998` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **500 个架构选型、平台对比与安全治理决策专题**（共 `1000` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 499 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 500 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（63 篇）
 
@@ -118,7 +118,7 @@
 | 491 | [企业沙箱 Live Preview 入口选型 FAQ：Pattern A（每会话通配子域名网关 + Entra OIDC 代理 + HMAC 端口申领票据）vs Pattern B（ACA 托管入口）vs Pattern C（Entra 锁定 Dev Tunnels）vs Pattern D（共享父域路径/匿名反向隧道反模式），覆盖 origin 隔离、WebSocket HMR 门禁、端口最小授权与三年风险调整 TCO](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) | [🇨🇳 中文](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) · [🇬🇧 EN](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) |
 | 499 | [企业双时间轴 Time-Travel 智能体沙箱虚拟时钟隔离选型 FAQ：Pattern A（AKS Kata/Time Namespace Split-Clock）vs Pattern B（libfaketime）vs Pattern C（应用层 Clock 注入）vs Pattern D（共享系统时钟反模式），覆盖 `T+365d` 仿真、mTLS/JWT 真时钟校验、LIVE_PROD 写围栏与双时间戳审计](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) | [🇨🇳 中文](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) · [🇬🇧 EN](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（62 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（63 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -187,6 +187,7 @@
 | 476 | [企业多节点 Frontier/MoE 服务选型 FAQ：Pattern A（`AKS NDv5` `InfiniBand RDMA` + `LeaderWorkerSet/Kueue` 拓扑对齐 + `NCCL` 看门狗）vs Pattern B（`Azure AI Foundry` 托管 PTU/Serverless）vs Pattern C（`NC` 以太网 `PP` 管线）vs Pattern D（跨节点 TCP `TP=16` 反模式），覆盖 `TPOT`、自动恢复与三年 TCO](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.md) | [🇨🇳 中文](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.md) · [🇬🇧 EN](multi-node-aks-ndv5-infiniband-rdma-rail-topology-nccl-watchdog-vs-rocev2-vs-foundry-selection-faq.en.md) |
 | 484 | [企业长输出截断与续写拼接选型 FAQ：Pattern A（SoT 合同 DAG + `<=6K` 分段并行 + AST/省略词门禁）vs Pattern B（`finish_reason=length` 锚点续写 + KMP 去重）vs Pattern C（异步后台单通道）vs Pattern D（超长同步 + 无锚点 continue 反模式），覆盖超时治理、拼接正确性与三年 TCO](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) | [🇨🇳 中文](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) · [🇬🇧 EN](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) |
 | 492 | [企业多轮工具 Schema 热切换与前缀缓存命中选型 FAQ：Pattern A（冻结 Canonical Stub Directory Prefix + 追加式 Tail Schema Hydration，配合 `1024/128` 块对齐与会话哈希亲和）vs Pattern B（Epoch 域切换）vs Pattern C（全量 Schema 前缀注入）vs Pattern D（每轮 Top-K `tools[]` 重排反模式），覆盖缓存命中、TTFT、工具选择 F1 与三年 TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) | [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) · [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) |
+| 500 | [企业推理模型 Overthinking 与 Thinking Token 预算强制选型 FAQ：Pattern A（APIM 复杂度分级 + 思考封顶 + 答案头寸保留）vs Pattern B（Foundry 托管分档）vs Pattern C（AKS 早停探针）vs Pattern D（单池 max_tokens 反模式），覆盖 `finish_reason=length` 空输出饥饿、KV-cache HBM 压力、有界恢复与三年 TCO](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) | [🇨🇳 中文](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) · [🇬🇧 EN](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（62 篇）
 
