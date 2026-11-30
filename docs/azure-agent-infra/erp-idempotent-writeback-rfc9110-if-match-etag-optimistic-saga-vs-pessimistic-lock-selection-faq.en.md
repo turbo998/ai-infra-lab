@@ -107,23 +107,23 @@ sequenceDiagram
 **Q1: Approximate lost-update probability under Poisson concurrent arrival**
 
 $$
-P_{lost} pprox 1 - e^{-\lambda \Delta t}
+P_{lost} \approx 1 - e^{-\lambda \Delta t}
 $$
 
-With $\lambda = 0.12\ 	ext{s}^{-1}$ and $\Delta t = 180\ 	ext{s}$, $P_{lost} pprox 1 - e^{-21.6}$, which is effectively one under blind writes.  
+With $\lambda = 0.12\ \text{s}^{-1}$ and $\Delta t = 180\ \text{s}$, $P_{lost} \approx 1 - e^{-21.6}$, which is effectively one under blind writes.  
 
 **Q2: Duplicate posting probability under timeout retries**
 
 $$
-P_{dup} pprox P_{timeout}\cdot P_{retry}\cdot (1-P_{idempotent})
+P_{dup} \approx P_{timeout}\cdot P_{retry}\cdot (1-P_{idempotent})
 $$
 
-With $P_{timeout}=0.08$, $P_{retry}=0.9$, and $P_{idempotent}=0.1$, we obtain $P_{dup}pprox0.0648$.  
+With $P_{timeout}=0.08$, $P_{retry}=0.9$, and $P_{idempotent}=0.1$, we obtain $P_{dup}\approx0.0648$.  
 
 **Q3: Conflict auto-rebase and semantic-escalation split**
 
 $$
-R_{auto}=rac{N_{disjoint\_safe}}{N_{412}}, \quad R_{conflict}=1-R_{auto}
+R_{auto}=\frac{N_{disjoint\_safe}}{N_{412}}, \quad R_{conflict}=1-R_{auto}
 $$
 
 Mature configurations commonly sustain $R_{auto}$ in the $52\%\sim78\%$ range.  
@@ -131,10 +131,10 @@ Mature configurations commonly sustain $R_{auto}$ in the $52\%\sim78\%$ range.
 **Q4: Hot-entity M/M/1 waiting-time equations (with Little's Law)**
 
 $$
-W = rac{1}{\mu - \lambda}, \quad W_q = rac{\lambda}{\mu(\mu - \lambda)}, \quad L_q = \lambda W_q \quad (\lambda < \mu)
+W = \frac{1}{\mu - \lambda}, \quad W_q = \frac{\lambda}{\mu(\mu - \lambda)}, \quad L_q = \lambda W_q \quad (\lambda < \mu)
 $$
 
-For $\lambda = 0.35\ 	ext{s}^{-1}$ and $\mu = 0.40\ 	ext{s}^{-1}$, we get $W_q = 17.5\ 	ext{s}$ and $W = 20.0\ 	ext{s}$, illustrating queue pressure under Pattern B hotspot serialization.  
+For $\lambda = 0.35\ \text{s}^{-1}$ and $\mu = 0.40\ \text{s}^{-1}$, we get $W_q = 17.5\ \text{s}$ and $W = 20.0\ \text{s}$, illustrating queue pressure under Pattern B hotspot serialization.  
 
 **Q5: Economic benefit of semantic-conflict blocking**
 
