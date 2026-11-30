@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（502 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（503 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **502 个架构选型、平台对比与安全治理决策专题**（共 `1004` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **503 个架构选型、平台对比与安全治理决策专题**（共 `1006` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 502 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 503 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（63 篇）
 
@@ -329,7 +329,7 @@
 | 494 | [企业 Excel 工作簿公式 DAG 与 `calcChain` 选型 FAQ：Pattern A（OOXML 双态 Formula-DAG RAG + ACA 确定性复算校验）vs Pattern B（Graph Workbook Live Session `persistChanges=false`）vs Pattern C（Sheet Vision + Document Intelligence 布局语义）vs Pattern D（`data_only=True` 扁平 CSV 反模式），覆盖 stale `<v>` 漂移、k-hop 血缘 token 足迹、敏感度误差门禁与三年 TCO](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) | [🇨🇳 中文](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) · [🇬🇧 EN](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) |
 | 502 | [工程 P&ID/CAD 拓扑检索选型 FAQ：Pattern A（向量几何+符号检测+OPC 网络图 RAG + 确定性割集验证，推荐）vs Pattern B（600 DPI 切片 VLM）vs Pattern C（PLM XML 门面）vs Pattern D（整图降采样/文本转储反模式），覆盖 LOTO 阀门隔离、单线图回馈校核与半导体厂务 Hookup 影响分析及三年 TCO](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.md) | [🇨🇳 中文](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.md) · [🇬🇧 EN](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.en.md) |
 
-### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（62 篇）
+### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（63 篇）
 
 > 涵盖 Microsoft Agent Framework (MAF) 演进、长周期审批编排（Durable Functions / Logic Apps / Temporal）、实时语音 WebRTC 与企业渠道接入。
 
@@ -397,6 +397,7 @@
 | 479 | [企业多智能体循环交接活锁治理选型 FAQ：Pattern A（状态规范化 `SHA-256 + 64-bit SimHash` 进展判定 + 单调 hop/token 预算包络 + 强制综合/HITL）vs Pattern B（编译期 DAG/FSM 无环守卫）vs Pattern C（层级仲裁器收敛评分）vs Pattern D（仅 `max_turns` 反模式），覆盖 `A->B->A` 震荡拦截、二次 token 膨胀、`P99` 上限与三年 TCO](multi-agent-cyclic-handoff-livelock-breaker-state-hash-budget-vs-dag-compiler-vs-arbiter-selection-faq.md) | [🇨🇳 中文](multi-agent-cyclic-handoff-livelock-breaker-state-hash-budget-vs-dag-compiler-vs-arbiter-selection-faq.md) · [🇬🇧 EN](multi-agent-cyclic-handoff-livelock-breaker-state-hash-budget-vs-dag-compiler-vs-arbiter-selection-faq.en.md) |
 | 487 | [企业入站邮件智能体自动回复回环风暴防护选型 FAQ：Pattern A（`RFC 3834/5322` 前置协议过滤 + `DMARC/DKIM` 校验 + `Reply-To` 对齐 + `Redis` 线程熔断 + 出站抑制头）vs Pattern B（单次回执 + 门户深链）vs Pattern C（Exchange 规则 + Draft 人审）vs Pattern D（Webhook 直连 LLM 反模式），覆盖风暴指数放大、伪造发件人拦截与三年 TCO](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.md) | [🇨🇳 中文](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.md) · [🇬🇧 EN](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.en.md) |
 | 495 | [企业 ERP 幂等写回与并发一致性选型 FAQ：Pattern A（`RFC 9110 If-Match` 强比较 + `Draft-Idempotency-Key` 指纹绑定 + `412` 语义三向合并 Saga）vs Pattern B（Service Bus Session 单实体串行化）vs Pattern C（悲观业务锁）vs Pattern D（盲写重试反模式），覆盖静默丢更新、重复过账、耦合财务不变量冲突分流与三年风险调整 TCO](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.md) | [🇨🇳 中文](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.md) · [🇬🇧 EN](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.en.md) |
+| 503 | [跨时区高管与交易室排程 Agent 选型 FAQ：Pattern A（Graph `findMeetingTimes`/`getSchedule` UTC 求解 + `15-min` 暂挂 Saga + Change Notifications + `transactionId` 幂等）vs Pattern B（高频轮询 `getSchedule` + 直接建会）vs Pattern C（外部预约链接 SaaS 门面）vs Pattern D（LLM 时区心算 + `.ics`/邮件往返反模式），覆盖非对称 DST 周、并发双订冲突概率、Mailbox 并发限额放大与三年 TCO](multi-timezone-executive-calendar-scheduling-agent-graph-findmeetingtimes-saga-vs-polling-freebusy-vs-ics-email-selection-faq.md) | [🇨🇳 中文](multi-timezone-executive-calendar-scheduling-agent-graph-findmeetingtimes-saga-vs-polling-freebusy-vs-ics-email-selection-faq.md) · [🇬🇧 EN](multi-timezone-executive-calendar-scheduling-agent-graph-findmeetingtimes-saga-vs-polling-freebusy-vs-ics-email-selection-faq.en.md) |
 
 ### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（63 篇）
 
