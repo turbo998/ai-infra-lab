@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（504 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（505 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **504 个架构选型、平台对比与安全治理决策专题**（共 `1008` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **505 个架构选型、平台对比与安全治理决策专题**（共 `1010` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 504 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 505 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（63 篇）
 
@@ -539,7 +539,7 @@
 | 496 | [企业共享 Agent 平台联盟分摊选型 FAQ：Pattern A（两段式分摊：`W3C Baggage` 直归属 + `Shapley/Aumann-Shapley` 共享池分摊 + `FOCUS` 对账）vs Pattern B（`4CP` 同时峰值税）vs Pattern C（Root-Caller 首触全额）vs Pattern D（平摊反模式），覆盖次可加协同、Null-Player、公理校验与三年风险调整 TCO](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.md) | [🇨🇳 中文](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.md) · [🇬🇧 EN](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.en.md) |
 | 504 | [企业 AI 平台 PTU 承诺分层阶梯与随机 Newsvendor 容量优化选型 FAQ：Pattern A（`1-Year` 基线 + `1-Month` 分层弹性 + `APIM` `PAYGO` 溢出 + `Eventhouse` 风险调整两阶段优化）vs Pattern B（历史均值静态 `1-Year` + 不设上限 `PAYGO`）vs Pattern C（`100% P99` 峰值 `1-Year` 锁定）vs Pattern D（`100%` 标准按量 + 临时峰值抢购反模式），覆盖模型代际轮换搁浅、分钟级分位状态容量、年化节省与三年 TCO](ptu-commitment-tranche-ladder-stochastic-newsvendor-sizing-eventhouse-quantile-optimizer-vs-peak-lock-vs-pure-paygo-selection-faq.md) | [🇨🇳 中文](ptu-commitment-tranche-ladder-stochastic-newsvendor-sizing-eventhouse-quantile-optimizer-vs-peak-lock-vs-pure-paygo-selection-faq.md) · [🇬🇧 EN](ptu-commitment-tranche-ladder-stochastic-newsvendor-sizing-eventhouse-quantile-optimizer-vs-peak-lock-vs-pure-paygo-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（63 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（64 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -608,3 +608,4 @@
 | 481 | [企业 AKS 控制平面 `kube-apiserver`/`etcd` 高 churn watch 风暴治理选型 FAQ：Pattern A（APF Shuffle-Sharding + Watch Cache + CRD 状态投影）vs Pattern B（`vCluster` 租户级虚拟控制平面）vs Pattern C（Fleet 多集群一致性哈希分片）vs Pattern D（uncached LIST + 1s 心跳写入反模式），覆盖 410 Gone 重连、MVCC 增长抑制与三年 TCO](aks-apiserver-etcd-watch-storm-crd-sharding-apf-informer-cache-vs-vcluster-vs-multicluster-selection-faq.md) | [🇨🇳 中文](aks-apiserver-etcd-watch-storm-crd-sharding-apf-informer-cache-vs-vcluster-vs-multicluster-selection-faq.md) · [🇬🇧 EN](aks-apiserver-etcd-watch-storm-crd-sharding-apf-informer-cache-vs-vcluster-vs-multicluster-selection-faq.en.md) |
 | 489 | [企业 AKS 节点 `nf_conntrack` / SNAT 耗尽治理选型 FAQ：Pattern A（Azure CNI Overlay + Cilium eBPF CT + NodeLocal DNSCache + NAT Gateway + 连接池）vs Pattern B（仅 `sysctl` 扩容）vs Pattern C（集中式 Egress Proxy）vs Pattern D（`hostNetwork`/`NOTRACK` 反模式），覆盖连接风暴抑制、端口容量规划与三年风险调整 TCO](aks-node-conntrack-nf-nat-exhaustion-ebpf-ct-bypass-cilium-vs-sysctl-tuning-vs-hostnet-selection-faq.md) | [🇨🇳 中文](aks-node-conntrack-nf-nat-exhaustion-ebpf-ct-bypass-cilium-vs-sysctl-tuning-vs-hostnet-selection-faq.md) · [🇬🇧 EN](aks-node-conntrack-nf-nat-exhaustion-ebpf-ct-bypass-cilium-vs-sysctl-tuning-vs-hostnet-selection-faq.en.md) |
 | 497 | [企业多区域 Private Endpoint 零公网容灾选型 FAQ：Pattern A（APIM 区域网关 + 零 DNS 变更 + Fencing Epoch）vs Pattern B（PLS + ILB + Envoy SNI 代理）vs Pattern C（Private DNS Repoint）vs Pattern D（Vanity CNAME + 无边界 Keep-Alive 反模式），覆盖 split-brain 双写阻断、连接池黑洞窗口建模与三年风险调整 TCO](multi-region-private-endpoint-dns-failover-split-brain-apim-regional-gateway-vs-dns-zone-repoint-vs-front-door-pls-selection-faq.md) | [🇨🇳 中文](multi-region-private-endpoint-dns-failover-split-brain-apim-regional-gateway-vs-dns-zone-repoint-vs-front-door-pls-selection-faq.md) · [🇬🇧 EN](multi-region-private-endpoint-dns-failover-split-brain-apim-regional-gateway-vs-dns-zone-repoint-vs-front-door-pls-selection-faq.en.md) |
+| 505 | [企业 Coding Agent PR 合并队列选型 FAQ：Pattern A（分区推测批 + 递归二分剔毒 + AKS ARC Kata Runner + 构建图分片）vs Pattern B（单车道串行 Rebase-and-Test）vs Pattern C（预检后直合主干 + 事后回滚机器人）vs Pattern D（仅启用 up-to-date 保护导致 `O(N^2)` 重算风暴），覆盖吞吐上限、每 PR 计算放大、主干逃逸率、遥测容量与三年 TCO](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.md) | [🇨🇳 中文](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.md) · [🇬🇧 EN](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.en.md) |
