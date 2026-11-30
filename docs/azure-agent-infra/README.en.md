@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (492 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (493 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **492 structured architecture selection guides and trade-off FAQs** (`984` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **493 structured architecture selection guides and trade-off FAQs** (`986` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 492 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 493 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (62 Guides)
 
@@ -187,7 +187,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 484 | [Enterprise long-output truncation and continuation-stitching selection FAQ: Pattern A (SoT contract DAG + `<=6K` bounded parallel sections + AST/elision gates) vs Pattern B (`finish_reason=length` anchor continuation + KMP dedup seam) vs Pattern C (async background single-pass) vs Pattern D (oversized synchronous decode + unanchored continue anti-pattern), covering timeout resilience, seam correctness, and three-year TCO](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) | [🇬🇧 EN](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) · [🇨🇳 中文](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) |
 | 492 | [Enterprise multi-turn tool-schema hot-swap and prefix-cache-hit selection FAQ: Pattern A (frozen canonical stub-directory prefix + append-only tail-schema hydration with `1024/128` block alignment and session-hash affinity) vs Pattern B (epoch-pinned domain switching) vs Pattern C (full-schema prefix injection) vs Pattern D (per-turn top-K `tools[]` re-sorting anti-pattern), covering cache hit rate, TTFT, tool-selection F1, and three-year TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) | [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) · [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) |
 
-### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (61 Guides)
+### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (62 Guides)
 
 > Focuses on APIM AI Gateway governance across clouds, Remote MCP registry & schema pinning, A2A federation, tenant fairness, and token-drain defense.
 
@@ -254,6 +254,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 469 | [Enterprise real-time MCP/A2A token revocation and continuous-access-evaluation selection FAQ: Pattern A (`Entra CAE + SSF/CAEP` push + `APIM + Redis` watermark + active stream sever) vs Pattern B (short-TTL OBO) vs Pattern C (`RFC7662` introspection) vs Pattern D (stateless JWT anti-pattern), covering mid-session revocation propagation, streaming termination, and three-year TCO](realtime-mcp-a2a-token-revocation-continuous-access-evaluation-entra-cae-openid-ssf-caep-apim-redis-killswitch-vs-short-ttl-obo-vs-rfc7662-introspection-selection-faq.en.md) | [🇬🇧 EN](realtime-mcp-a2a-token-revocation-continuous-access-evaluation-entra-cae-openid-ssf-caep-apim-redis-killswitch-vs-short-ttl-obo-vs-rfc7662-introspection-selection-faq.en.md) · [🇨🇳 中文](realtime-mcp-a2a-token-revocation-continuous-access-evaluation-entra-cae-openid-ssf-caep-apim-redis-killswitch-vs-short-ttl-obo-vs-rfc7662-introspection-selection-faq.md) |
 | 477 | [Enterprise agent URL-tool SSRF and DNS-rebinding defense selection FAQ: Pattern A (unpeered DMZ `Envoy/Smokescreen` plus connect-time IP pinning plus per-hop redirect re-validation plus `Cilium` default-deny egress) vs Pattern B (`ACA Dynamic Sessions/AKS Kata` identity-less isolated fetch sandbox) vs Pattern C (`Azure Firewall` FQDN controls) vs Pattern D (application-layer string-check anti-pattern), covering IMDS/WireServer blocking, TOCTOU immunity, payload caps, and three-year TCO](agent-url-tool-ssrf-dns-rebinding-defense-pinned-envoy-proxy-vs-firewall-fqdn-vs-fetcher-selection-faq.en.md) | [🇬🇧 EN](agent-url-tool-ssrf-dns-rebinding-defense-pinned-envoy-proxy-vs-firewall-fqdn-vs-fetcher-selection-faq.en.md) · [🇨🇳 中文](agent-url-tool-ssrf-dns-rebinding-defense-pinned-envoy-proxy-vs-firewall-fqdn-vs-fetcher-selection-faq.md) |
 | 485 | [Enterprise cross-org A2A mTLS certificate rollover and revocation selection FAQ: Pattern A (`APIM` issuer-chain and SAN checks + dual-slot `active/next` + `RFC 8705 cnf.x5t#S256` + `<5s` hot revocation push) vs Pattern B (`SPIFFE/SPIRE` short-lived private-interconnect certs) vs Pattern C (`private_key_jwt + DPoP`) vs Pattern D (single-thumbprint pinning and unbound bearer anti-pattern), covering `47`-day rotation cadence, OCSP tail-latency, and three-year TCO](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.en.md) | [🇬🇧 EN](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.en.md) · [🇨🇳 中文](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.md) |
+| 493 | [Enterprise APIM WebSocket/SSE fanout and backpressure governance selection FAQ: Pattern A (Redis Streams `XADD MAXLEN ~` + Web PubSub decoupled fanout + gapless `Last-Event-ID` replay) vs Pattern B (APIM unbuffered passthrough + AKS BFF ring buffer) vs Pattern C (Event Hubs/Kafka archival fanout) vs Pattern D (buffered proxy/unbounded in-memory queue anti-pattern), covering slow-consumer watermarks, reconnect latency, gateway memory bounds, and three-year TCO](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) | [🇬🇧 EN](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) · [🇨🇳 中文](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) |
 
 ### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (61 Guides)
 
