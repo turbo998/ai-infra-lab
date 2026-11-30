@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (494 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (495 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **494 structured architecture selection guides and trade-off FAQs** (`988` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **495 structured architecture selection guides and trade-off FAQs** (`990` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 494 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 495 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (62 Guides)
 
@@ -325,7 +325,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 486 | [Enterprise legal-contract redline and OOXML revision-graph selection FAQ: Pattern A (native `OOXML` revision-graph AST plus dual-state clause projection plus Azure AI Search mandatory OData state filters) vs Pattern B (`Document Intelligence` plus visual redline cue classifier) vs Pattern C (clean-snapshot deterministic diff plus LLM synthesis) vs Pattern D (flattened `docx2txt` anti-pattern), covering mutant-clause hallucination rate, move reconciliation, and three-year TCO](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.en.md) | [🇬🇧 EN](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.en.md) · [🇨🇳 中文](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.md) |
 | 494 | [Enterprise Excel workbook formula-DAG and `calcChain` selection FAQ: Pattern A (OOXML dual-state Formula-DAG RAG plus ACA deterministic recalc verification) vs Pattern B (Graph Workbook live session with `persistChanges=false`) vs Pattern C (Sheet Vision plus Document Intelligence layout semantics) vs Pattern D (`data_only=True` flattened CSV anti-pattern), covering stale `<v>` drift, k-hop lineage token footprint, sensitivity error gates, and three-year TCO](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) | [🇬🇧 EN](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) · [🇨🇳 中文](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) |
 
-### 3.5 Multi-Agent Orchestration, Durable Workflows, Realtime Voice & Channels (61 Guides)
+### 3.5 Multi-Agent Orchestration, Durable Workflows, Realtime Voice & Channels (62 Guides)
 
 > Covers Microsoft Agent Framework (MAF) modernization, durable HITL workflows, WebRTC/ACS real-time voice & avatars, and M365/CRM/SDLC channels.
 
@@ -392,6 +392,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 471 | [Enterprise voice agent high-entropy alphanumeric entity capture and pronunciation-governance selection FAQ: Pattern A (`AOAI Realtime` dialogue plus `Azure AI Speech` `N-best` validation resolver plus `SSML/PLS` readback) vs Pattern B (full `Custom Speech -> LLM -> TTS` deterministic cascade) vs Pattern C (out-of-band SMS and visual companion) vs Pattern D (raw realtime transcription anti-pattern), covering VIN and policy-code exact match, latency, and three-year TCO](voice-agent-alphanumeric-entity-capture-lexicon-aoai-realtime-speech-nbest-checksum-vs-ssml-cascade-vs-oob-selection-faq.en.md) | [🇬🇧 EN](voice-agent-alphanumeric-entity-capture-lexicon-aoai-realtime-speech-nbest-checksum-vs-ssml-cascade-vs-oob-selection-faq.en.md) · [🇨🇳 中文](voice-agent-alphanumeric-entity-capture-lexicon-aoai-realtime-speech-nbest-checksum-vs-ssml-cascade-vs-oob-selection-faq.md) |
 | 479 | [Enterprise multi-agent cyclic handoff livelock breaker selection FAQ: Pattern A (canonical `SHA-256 + 64-bit SimHash` state-progress detection with monotonic hop/token envelope and forced synthesis/HITL) vs Pattern B (compile-time DAG/FSM acyclic guards) vs Pattern C (hierarchical arbiter convergence scoring) vs Pattern D (`max_turns`-only anti-pattern), covering `A->B->A` oscillation interception, quadratic token-burn containment, `P99` caps, and three-year TCO](multi-agent-cyclic-handoff-livelock-breaker-state-hash-budget-vs-dag-compiler-vs-arbiter-selection-faq.en.md) | [🇬🇧 EN](multi-agent-cyclic-handoff-livelock-breaker-state-hash-budget-vs-dag-compiler-vs-arbiter-selection-faq.en.md) · [🇨🇳 中文](multi-agent-cyclic-handoff-livelock-breaker-state-hash-budget-vs-dag-compiler-vs-arbiter-selection-faq.md) |
 | 487 | [Enterprise inbound email agent autoresponder loop-storm defense selection FAQ: Pattern A (`RFC 3834/5322` pre-LLM protocol filtering plus `DMARC/DKIM` checks plus `Reply-To` alignment plus Redis thread breaker plus outbound suppression headers) vs Pattern B (one-shot acknowledgment plus portal deep-link) vs Pattern C (Exchange rules plus draft-with-human-send approval) vs Pattern D (direct webhook-to-LLM anti-pattern), covering geometric loop amplification, spoofed sender containment, and three-year TCO](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.en.md) | [🇬🇧 EN](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.en.md) · [🇨🇳 中文](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.md) |
+| 495 | [Enterprise ERP idempotent writeback and concurrency consistency selection FAQ: Pattern A (`RFC 9110 If-Match` strong comparison + `Draft-Idempotency-Key` payload fingerprint + semantic `412` 3-way merge saga) vs Pattern B (Service Bus Session single-entity serialization) vs Pattern C (pessimistic business lock) vs Pattern D (blind retry anti-pattern), covering silent lost updates, duplicate postings, coupled financial-invariant conflict routing, and three-year risk-adjusted TCO](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.en.md) | [🇬🇧 EN](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.en.md) · [🇨🇳 中文](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.md) |
 
 ### 3.6 Zero-Trust Identity, Private Networking & Regulated AI Compliance (62 Guides)
 
