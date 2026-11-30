@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（501 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（502 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **501 个架构选型、平台对比与安全治理决策专题**（共 `1002` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **502 个架构选型、平台对比与安全治理决策专题**（共 `1004` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 501 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 502 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（63 篇）
 
@@ -259,7 +259,7 @@
 | 493 | [企业 APIM WebSocket/SSE 扇出与背压治理选型 FAQ：Pattern A（Redis Streams `XADD MAXLEN ~` + Web PubSub 解耦扇出 + `Last-Event-ID` 无缺口回补）vs Pattern B（APIM 无缓冲透传 + AKS BFF Ring Buffer）vs Pattern C（Event Hubs/Kafka 归档扇出）vs Pattern D（默认缓冲/无界内存队列反模式），覆盖慢消费者水位、重连时延、网关内存上界与三年 TCO](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) | [🇨🇳 中文](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) · [🇬🇧 EN](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) |
 | 501 | [企业 MCP 上游 SaaS 限流头闭环治理选型 FAQ：Pattern A（APIM Header Harvest + Azure Managed Redis 共享 AIMD + 单调冷却围栏 + P0/P1/P2 预留削峰）vs Pattern B（静态网关令牌桶）vs Pattern C（每 Pod 指数抖动重试）vs Pattern D（无协调 429 重试风暴反模式），覆盖 Retry-After / RateLimit-Remaining / RateLimit-Reset 协同治理、锁定抑制与三年 TCO](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) | [🇨🇳 中文](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) · [🇬🇧 EN](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（62 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（63 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -327,6 +327,7 @@
 | 478 | [企业退化档案扫描与手写红章遮挡 RAG 入库选型 FAQ：Pattern A（`Document Intelligence v4` 置信度与表格校验门控 + `600 DPI` polygon 局部 `GPT-4o/Phi-4` 升级 + 分歧强制 HITL）vs Pattern B（双 OCR 共识投票）vs Pattern C（全页 VLM）vs Pattern D（单次灰度 OCR 反模式），覆盖静默数值污染率、坐标保真与三年 TCO](degraded-archival-scan-handwritten-seal-rag-doc-intel-confidence-vlm-vs-dual-ocr-vs-hitl-selection-faq.md) | [🇨🇳 中文](degraded-archival-scan-handwritten-seal-rag-doc-intel-confidence-vlm-vs-dual-ocr-vs-hitl-selection-faq.md) · [🇬🇧 EN](degraded-archival-scan-handwritten-seal-rag-doc-intel-confidence-vlm-vs-dual-ocr-vs-hitl-selection-faq.en.md) |
 | 486 | [企业法律合同红线与 OOXML 修订图谱选型 FAQ：Pattern A（原生 `OOXML` 修订图谱 AST + 双态条款投影 + Azure AI Search 强制 OData 状态过滤）vs Pattern B（`Document Intelligence` + 视觉红线线索分类）vs Pattern C（净稿序列 deterministic diff + LLM 综合）vs Pattern D（扁平 `docx2txt` 反模式），覆盖突变条款幻觉率、迁移对齐与三年 TCO](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.md) | [🇨🇳 中文](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.md) · [🇬🇧 EN](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.en.md) |
 | 494 | [企业 Excel 工作簿公式 DAG 与 `calcChain` 选型 FAQ：Pattern A（OOXML 双态 Formula-DAG RAG + ACA 确定性复算校验）vs Pattern B（Graph Workbook Live Session `persistChanges=false`）vs Pattern C（Sheet Vision + Document Intelligence 布局语义）vs Pattern D（`data_only=True` 扁平 CSV 反模式），覆盖 stale `<v>` 漂移、k-hop 血缘 token 足迹、敏感度误差门禁与三年 TCO](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) | [🇨🇳 中文](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) · [🇬🇧 EN](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) |
+| 502 | [工程 P&ID/CAD 拓扑检索选型 FAQ：Pattern A（向量几何+符号检测+OPC 网络图 RAG + 确定性割集验证，推荐）vs Pattern B（600 DPI 切片 VLM）vs Pattern C（PLM XML 门面）vs Pattern D（整图降采样/文本转储反模式），覆盖 LOTO 阀门隔离、单线图回馈校核与半导体厂务 Hookup 影响分析及三年 TCO](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.md) | [🇨🇳 中文](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.md) · [🇬🇧 EN](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（62 篇）
 
