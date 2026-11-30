@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (497 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (498 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **497 structured architecture selection guides and trade-off FAQs** (`994` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **498 structured architecture selection guides and trade-off FAQs** (`996` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 497 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 498 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (62 Guides)
 
@@ -394,7 +394,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 487 | [Enterprise inbound email agent autoresponder loop-storm defense selection FAQ: Pattern A (`RFC 3834/5322` pre-LLM protocol filtering plus `DMARC/DKIM` checks plus `Reply-To` alignment plus Redis thread breaker plus outbound suppression headers) vs Pattern B (one-shot acknowledgment plus portal deep-link) vs Pattern C (Exchange rules plus draft-with-human-send approval) vs Pattern D (direct webhook-to-LLM anti-pattern), covering geometric loop amplification, spoofed sender containment, and three-year TCO](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.en.md) | [🇬🇧 EN](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.en.md) · [🇨🇳 中文](inbound-email-agent-autoresponder-loop-storm-rfc3834-dkim-dmarc-redis-vs-exchange-rules-selection-faq.md) |
 | 495 | [Enterprise ERP idempotent writeback and concurrency consistency selection FAQ: Pattern A (`RFC 9110 If-Match` strong comparison + `Draft-Idempotency-Key` payload fingerprint + semantic `412` 3-way merge saga) vs Pattern B (Service Bus Session single-entity serialization) vs Pattern C (pessimistic business lock) vs Pattern D (blind retry anti-pattern), covering silent lost updates, duplicate postings, coupled financial-invariant conflict routing, and three-year risk-adjusted TCO](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.en.md) | [🇬🇧 EN](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.en.md) · [🇨🇳 中文](erp-idempotent-writeback-rfc9110-if-match-etag-optimistic-saga-vs-pessimistic-lock-selection-faq.md) |
 
-### 3.6 Zero-Trust Identity, Private Networking & Regulated AI Compliance (62 Guides)
+### 3.6 Zero-Trust Identity, Private Networking & Regulated AI Compliance (63 Guides)
 
 > Focuses on Entra Agent ID / OBO / CIAM authorization, Private Link VNet injection, Purview AI Hub compliance/DLP, and Defender + Sentinel SOAR.
 
@@ -462,6 +462,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 474 | [Enterprise proprietary LLM anti-distillation and model-extraction defense selection FAQ: Pattern A (`APIM` `logprobs/CoT` sanitization plus cross-key manifold coverage detector) vs Pattern B (keyed green-list watermark and statistical attribution) vs Pattern C (`Entra B2B` trusted identity plus structured minimal-information outputs) vs Pattern D (static quota anti-pattern), covering detection horizon, false-positive rate, attribution strength, and three-year TCO](proprietary-llm-anti-distillation-defense-apim-logit-scrub-detector-vs-watermark-vs-quota-selection-faq.en.md) | [🇬🇧 EN](proprietary-llm-anti-distillation-defense-apim-logit-scrub-detector-vs-watermark-vs-quota-selection-faq.en.md) · [🇨🇳 中文](proprietary-llm-anti-distillation-defense-apim-logit-scrub-detector-vs-watermark-vs-quota-selection-faq.md) |
 | 482 | [Enterprise agent markdown image and CSS render-time exfiltration defense selection FAQ: Pattern A (strict CSP + URL provenance and entropy gate + HMAC Camo proxy) vs Pattern B (sandboxed iframe + zero-unfurl flow) vs Pattern C (citation-ID schema rendering) vs Pattern D (default DOMPurify-only anti-pattern), covering zero-click exfil blocking, unfurl amplification control, and three-year risk-adjusted TCO](agent-markdown-image-css-render-exfiltration-csp-camo-proxy-vs-dompurify-vs-plaintext-selection-faq.en.md) | [🇬🇧 EN](agent-markdown-image-css-render-exfiltration-csp-camo-proxy-vs-dompurify-vs-plaintext-selection-faq.en.md) · [🇨🇳 中文](agent-markdown-image-css-render-exfiltration-csp-camo-proxy-vs-dompurify-vs-plaintext-selection-faq.md) |
 | 490 | [Enterprise CUA browser clipboard and file-drop exfiltration defense selection FAQ: Pattern A (dual-plane browser boundary + CDP interceptor + Purview DLP) vs Pattern B (coarse VDI/OS lockdown) vs Pattern C (heavy OS DLP agent) vs Pattern D (shared workspace anti-pattern), covering cross-origin clipboard taint, chooser-path exfiltration, and multi-tenant audit/TCO](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.en.md) | [🇬🇧 EN](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.en.md) · [🇨🇳 中文](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.md) |
+| 498 | [Enterprise AI agent indirect prompt-injection honeytoken and canary-credential exfiltration defense selection FAQ: Pattern A (dynamic HMAC honeytokens + APIM egress tripwire + Sentinel sub-second revoke) vs Pattern B (passive DLP only) vs Pattern C (static shared canaries) vs Pattern D (weekly post-hoc hunting anti-pattern), covering cross-tenant replay isolation, forged-prefix anti-DoS, session-level quarantine, and three-year risk-adjusted TCO](agent-honeytoken-canary-tripwire-exfiltration-detection-apim-sentinel-deception-vs-passive-dlp-vs-static-canary-selection-faq.en.md) | [🇬🇧 EN](agent-honeytoken-canary-tripwire-exfiltration-detection-apim-sentinel-deception-vs-passive-dlp-vs-static-canary-selection-faq.en.md) · [🇨🇳 中文](agent-honeytoken-canary-tripwire-exfiltration-detection-apim-sentinel-deception-vs-passive-dlp-vs-static-canary-selection-faq.md) |
 
 ### 3.7 LLMOps Evaluation, Release Engineering, FinOps & SaaS Monetization (62 Guides)
 
