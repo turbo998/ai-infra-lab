@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（509 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（510 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **509 个架构选型、平台对比与安全治理决策专题**（共 `1018` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **510 个架构选型、平台对比与安全治理决策专题**（共 `1020` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 509 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 510 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（64 篇）
 
@@ -262,7 +262,7 @@
 | 501 | [企业 MCP 上游 SaaS 限流头闭环治理选型 FAQ：Pattern A（APIM Header Harvest + Azure Managed Redis 共享 AIMD + 单调冷却围栏 + P0/P1/P2 预留削峰）vs Pattern B（静态网关令牌桶）vs Pattern C（每 Pod 指数抖动重试）vs Pattern D（无协调 429 重试风暴反模式），覆盖 Retry-After / RateLimit-Remaining / RateLimit-Reset 协同治理、锁定抑制与三年 TCO](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) | [🇨🇳 中文](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) · [🇬🇧 EN](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.en.md) |
 | 509 | [企业移动漫游与 LEO 卫星链路 Agent 网关选型 FAQ：Pattern A（AFD Anycast `HTTP/3 QUIC` 连接迁移 + APIM `425` 重放围栏 + `Mcp-Session-Id/Last-Event-ID` Redis Ring Buffer 续传）vs Pattern B（区域 `HTTP/2` + 指数回退）vs Pattern C（状态化 `WebSocket` + 全上下文重水合）vs Pattern D（直连 SSE 全量重放反模式），覆盖切网停顿、Mathis 吞吐塌缩、重放副作用与三年 TCO](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) | [🇨🇳 中文](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) · [🇬🇧 EN](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（63 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（64 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -331,6 +331,7 @@
 | 486 | [企业法律合同红线与 OOXML 修订图谱选型 FAQ：Pattern A（原生 `OOXML` 修订图谱 AST + 双态条款投影 + Azure AI Search 强制 OData 状态过滤）vs Pattern B（`Document Intelligence` + 视觉红线线索分类）vs Pattern C（净稿序列 deterministic diff + LLM 综合）vs Pattern D（扁平 `docx2txt` 反模式），覆盖突变条款幻觉率、迁移对齐与三年 TCO](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.md) | [🇨🇳 中文](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.md) · [🇬🇧 EN](legal-contract-redline-track-changes-ooxml-revision-graph-rag-vs-flattened-ocr-vs-diff-llm-selection-faq.en.md) |
 | 494 | [企业 Excel 工作簿公式 DAG 与 `calcChain` 选型 FAQ：Pattern A（OOXML 双态 Formula-DAG RAG + ACA 确定性复算校验）vs Pattern B（Graph Workbook Live Session `persistChanges=false`）vs Pattern C（Sheet Vision + Document Intelligence 布局语义）vs Pattern D（`data_only=True` 扁平 CSV 反模式），覆盖 stale `<v>` 漂移、k-hop 血缘 token 足迹、敏感度误差门禁与三年 TCO](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) | [🇨🇳 中文](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.md) · [🇬🇧 EN](excel-workbook-formula-dag-calcchain-rag-vs-flattened-csv-vs-sheet-vision-selection-faq.en.md) |
 | 502 | [工程 P&ID/CAD 拓扑检索选型 FAQ：Pattern A（向量几何+符号检测+OPC 网络图 RAG + 确定性割集验证，推荐）vs Pattern B（600 DPI 切片 VLM）vs Pattern C（PLM XML 门面）vs Pattern D（整图降采样/文本转储反模式），覆盖 LOTO 阀门隔离、单线图回馈校核与半导体厂务 Hookup 影响分析及三年 TCO](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.md) | [🇨🇳 中文](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.md) · [🇬🇧 EN](engineering-pid-cad-schematic-topology-rag-symbol-netlist-graph-ai-search-vs-vlm-raster-vs-dxf-text-dump-selection-faq.en.md) |
+| 510 | [临床 DICOM PACS 三维体数据与结构化报告多模态 RAG 选型 FAQ：Pattern A（Health Data Services + MedImageInsight/MedImageParse + TID 1500 + AI Search + WADO-RS 证据深链，推荐）vs Pattern B（8-bit JPEG 切片 VLM）vs Pattern C（仅报告 RAG）vs Pattern D（原始转储反模式），覆盖 HU 保真、RECIST 一致性、患者范围治理与三年 TCO](clinical-dicom-pacs-3d-volumetric-sr-multimodal-rag-health-data-services-medimageparse-ai-search-vs-2d-jpeg-vlm-vs-report-only-selection-faq.md) | [🇨🇳 中文](clinical-dicom-pacs-3d-volumetric-sr-multimodal-rag-health-data-services-medimageparse-ai-search-vs-2d-jpeg-vlm-vs-report-only-selection-faq.md) · [🇬🇧 EN](clinical-dicom-pacs-3d-volumetric-sr-multimodal-rag-health-data-services-medimageparse-ai-search-vs-2d-jpeg-vlm-vs-report-only-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（63 篇）
 
