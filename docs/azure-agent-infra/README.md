@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（517 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（518 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **517 个架构选型、平台对比与安全治理决策专题**（共 `1034` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **518 个架构选型、平台对比与安全治理决策专题**（共 `1036` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 517 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 518 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（65 篇）
 
@@ -409,7 +409,7 @@
 | 511 | [实时协同浏览 WebRTC 可视化支持智能体选型 FAQ：Pattern A（ACS 页签级流 + 预编码 DOM/Canvas 脱敏 + 非执行型激光覆盖层 + 客户点击确认令牌，推荐）vs Pattern B（整机远程接管）vs Pattern C（截图异步往返）vs Pattern D（未脱敏流与静默合成动作反模式），覆盖动作同意可追溯、越权防护与三年 TCO](live-cobrowse-webrtc-visual-support-agent-acs-dom-redaction-laser-overlay-click-confirm-vs-remote-desktop-takeover-vs-screenshot-upload-selection-faq.md) | [🇨🇳 中文](live-cobrowse-webrtc-visual-support-agent-acs-dom-redaction-laser-overlay-click-confirm-vs-remote-desktop-takeover-vs-screenshot-upload-selection-faq.md) · [🇬🇧 EN](live-cobrowse-webrtc-visual-support-agent-acs-dom-redaction-laser-overlay-click-confirm-vs-remote-desktop-takeover-vs-screenshot-upload-selection-faq.en.md) |
 | 517 | [企业应付账款三单匹配与收款到款财务运营智能体选型 FAQ：Pattern A（Azure AI Foundry + Azure AI Content Understanding + Durable Functions + APIM ERP MCP，推荐）vs Pattern B（UiPath/Automation Anywhere Agentic RPA）vs Pattern C（Power Automate + AI Builder + Copilot for Finance）vs Pattern D（无状态脚本直写 ERP 反模式），覆盖发票抽取置信度、差异容差、IBAN 变更防欺诈、SoD 审计与三年 TCO](enterprise-accounts-payable-invoice-order-to-cash-agent-foundry-cu-durable-erp-mcp-vs-uipath-agentic-rpa-vs-power-automate-selection-faq.md) | [🇨🇳 中文](enterprise-accounts-payable-invoice-order-to-cash-agent-foundry-cu-durable-erp-mcp-vs-uipath-agentic-rpa-vs-power-automate-selection-faq.md) · [🇬🇧 EN](enterprise-accounts-payable-invoice-order-to-cash-agent-foundry-cu-durable-erp-mcp-vs-uipath-agentic-rpa-vs-power-automate-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（64 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（65 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -479,6 +479,7 @@
 | 490 | [企业 CUA 浏览器剪贴板/拖拽文件外传防护选型 FAQ：Pattern A（浏览器双平面边界 + CDP 拦截 + Purview DLP）vs Pattern B（VDI/OS 粗粒度全禁）vs Pattern C（重型 OS DLP Agent）vs Pattern D（共享工作区反模式），覆盖跨源剪贴板污染、文件选择器越界上传与多租户审计/TCO](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.md) | [🇨🇳 中文](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.md) · [🇬🇧 EN](cua-browser-clipboard-file-drop-dlp-purview-cdp-hook-vs-vdi-lockdown-vs-os-agent-selection-faq.en.md) |
 | 498 | [企业 AI Agent 间接提示注入 Honeytoken 与 Canary Credential 外传诱捕选型 FAQ：Pattern A（动态 HMAC 蜜标 + APIM 出口绊线 + Sentinel 秒级吊销）vs Pattern B（被动 DLP）vs Pattern C（静态共享 Canary）vs Pattern D（事后周检反模式），覆盖跨租户回放隔离、伪前缀抗 DoS、会话级封禁与三年风险调整 TCO](agent-honeytoken-canary-tripwire-exfiltration-detection-apim-sentinel-deception-vs-passive-dlp-vs-static-canary-selection-faq.md) | [🇨🇳 中文](agent-honeytoken-canary-tripwire-exfiltration-detection-apim-sentinel-deception-vs-passive-dlp-vs-static-canary-selection-faq.md) · [🇬🇧 EN](agent-honeytoken-canary-tripwire-exfiltration-detection-apim-sentinel-deception-vs-passive-dlp-vs-static-canary-selection-faq.en.md) |
 | 506 | [企业 Agent 控制面 Break-Glass 紧急访问选型 FAQ：Pattern A（云原生 `.onmicrosoft.com` 双托管 FIDO2 破窗 + 控制面白名单 + Event Grid->Sentinel NRT + Confidential Ledger WORM 回执）vs Pattern B（依赖联邦 SSO 的 PIM JIT）vs Pattern C（共享密码金库）vs Pattern D（常驻 Global Admin 反模式），覆盖共模锁死概率、Sev-0 爆炸半径、告警时延、审计容量与三年 TCO](agent-control-plane-break-glass-emergency-access-fido2-pim-dual-custody-confidential-ledger-vs-standing-global-admin-vs-idp-federated-sso-selection-faq.md) | [🇨🇳 中文](agent-control-plane-break-glass-emergency-access-fido2-pim-dual-custody-confidential-ledger-vs-standing-global-admin-vs-idp-federated-sso-selection-faq.md) · [🇬🇧 EN](agent-control-plane-break-glass-emergency-access-fido2-pim-dual-custody-confidential-ledger-vs-standing-global-admin-vs-idp-federated-sso-selection-faq.en.md) |
+| 518 | [企业第三方供应商风险（TPRM）安全问卷智能体选型 FAQ：Pattern A（Foundry Agent + AI Search 证据金库 + Purview 标签水印门禁 + Entra B2B 外部信任门户，推荐）vs Pattern B（OneTrust/Whistic/SecurityScorecard）vs Pattern C（M365 Copilot + SharePoint + Purview DLP）vs Pattern D（共享提示词 + 无水印邮件外发反模式），覆盖 NDA 门禁、证据时效、高风险条款升级与三年 TCO](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.md) | [🇨🇳 中文](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.md) · [🇬🇧 EN](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（64 篇）
 
