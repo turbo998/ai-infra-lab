@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（508 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（509 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **508 个架构选型、平台对比与安全治理决策专题**（共 `1016` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **509 个架构选型、平台对比与安全治理决策专题**（共 `1018` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 508 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 509 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（64 篇）
 
@@ -191,7 +191,7 @@
 | 500 | [企业推理模型 Overthinking 与 Thinking Token 预算强制选型 FAQ：Pattern A（APIM 复杂度分级 + 思考封顶 + 答案头寸保留）vs Pattern B（Foundry 托管分档）vs Pattern C（AKS 早停探针）vs Pattern D（单池 max_tokens 反模式），覆盖 `finish_reason=length` 空输出饥饿、KV-cache HBM 压力、有界恢复与三年 TCO](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) | [🇨🇳 中文](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) · [🇬🇧 EN](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) |
 | 508 | [企业 GPU 功率封顶与 DVFS 锁频选型 FAQ：Pattern A（AKS NDv5 分相 `Prefill/Decode` 动态功率与锁频 + `DCGM` 预泄压 + APIM 溢出 Foundry PTU）vs Pattern B（Foundry PTU 托管基线）vs Pattern C（静态 `500W` 功率上限）vs Pattern D（`700W` 不封顶热降频反模式），覆盖机柜 `42kW` 装箱密度、`TTFT/ITL` 抖动、`Joules/1K Tokens` 与三年 TCO](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) | [🇨🇳 中文](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) · [🇬🇧 EN](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（63 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（64 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -260,6 +260,7 @@
 | 485 | [企业跨组织 A2A mTLS 证书轮换与撤销选型 FAQ：Pattern A（`APIM` 颁发者链 + SAN 校验 + `active/next` 双槽 + `RFC 8705 cnf.x5t#S256` + `<5s` 热撤销）vs Pattern B（`SPIFFE/SPIRE` 私网短证书）vs Pattern C（`private_key_jwt + DPoP`）vs Pattern D（单指纹钉扎/未绑定 Bearer 反模式），覆盖 `47` 天轮换频率、OCSP 尾延迟与三年 TCO](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.md) | [🇨🇳 中文](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.md) · [🇬🇧 EN](cross-org-a2a-mtls-cert-rollover-ocsp-revocation-apim-keyvault-vs-spiffe-vs-static-pinning-selection-faq.en.md) |
 | 493 | [企业 APIM WebSocket/SSE 扇出与背压治理选型 FAQ：Pattern A（Redis Streams `XADD MAXLEN ~` + Web PubSub 解耦扇出 + `Last-Event-ID` 无缺口回补）vs Pattern B（APIM 无缓冲透传 + AKS BFF Ring Buffer）vs Pattern C（Event Hubs/Kafka 归档扇出）vs Pattern D（默认缓冲/无界内存队列反模式），覆盖慢消费者水位、重连时延、网关内存上界与三年 TCO](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) | [🇨🇳 中文](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) · [🇬🇧 EN](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) |
 | 501 | [企业 MCP 上游 SaaS 限流头闭环治理选型 FAQ：Pattern A（APIM Header Harvest + Azure Managed Redis 共享 AIMD + 单调冷却围栏 + P0/P1/P2 预留削峰）vs Pattern B（静态网关令牌桶）vs Pattern C（每 Pod 指数抖动重试）vs Pattern D（无协调 429 重试风暴反模式），覆盖 Retry-After / RateLimit-Remaining / RateLimit-Reset 协同治理、锁定抑制与三年 TCO](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) | [🇨🇳 中文](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) · [🇬🇧 EN](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.en.md) |
+| 509 | [企业移动漫游与 LEO 卫星链路 Agent 网关选型 FAQ：Pattern A（AFD Anycast `HTTP/3 QUIC` 连接迁移 + APIM `425` 重放围栏 + `Mcp-Session-Id/Last-Event-ID` Redis Ring Buffer 续传）vs Pattern B（区域 `HTTP/2` + 指数回退）vs Pattern C（状态化 `WebSocket` + 全上下文重水合）vs Pattern D（直连 SSE 全量重放反模式），覆盖切网停顿、Mathis 吞吐塌缩、重放副作用与三年 TCO](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) | [🇨🇳 中文](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) · [🇬🇧 EN](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（63 篇）
 
