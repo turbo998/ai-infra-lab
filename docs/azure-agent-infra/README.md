@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（522 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（523 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **522 个架构选型、平台对比与安全治理决策专题**（共 `1044` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **523 个架构选型、平台对比与安全治理决策专题**（共 `1046` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 522 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 523 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（66 篇）
 
@@ -195,7 +195,7 @@
 | 514 | [企业多模态模型服务 LoRA 热切换与 LMCache 分层 I/O 选型 FAQ：AKS NDv5 本地 NVMe RAID-0 + GPUDirect Storage cuFile（推荐）vs POSIX 页缓存回弹 vs 仅共享文件系统 vs BlobFuse2 直挂反模式，覆盖节点读取带宽、TTFT、GPU 空转率与三年 TCO](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.md) | [🇨🇳 中文](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.md) · [🇬🇧 EN](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.en.md) |
 | 522 | [企业级模型分层级联与 Frugal Routing 选型 FAQ：Pattern A（Foundry Model Router + Phi-4/GPT-4.1-mini 快速层 + GPT-4.1/o4-mini PTU 前沿升级，推荐）vs Pattern B（RouteLLM + AKS vLLM 多池）vs Pattern C（100% 前沿模型直连）vs Pattern D（静态 Regex 小模型分流反模式），覆盖置信度/Schema 升级、PTU 溢出治理与监管双重验证](enterprise-model-tier-cascading-frugal-routing-foundry-model-router-ptus-phi4-sft-vs-frontier-only-paygo-vs-oss-routellm-aks-selection-faq.md) | [🇨🇳 中文](enterprise-model-tier-cascading-frugal-routing-foundry-model-router-ptus-phi4-sft-vs-frontier-only-paygo-vs-oss-routellm-aks-selection-faq.md) · [🇬🇧 EN](enterprise-model-tier-cascading-frugal-routing-foundry-model-router-ptus-phi4-sft-vs-frontier-only-paygo-vs-oss-routellm-aks-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（65 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（66 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -266,6 +266,7 @@
 | 501 | [企业 MCP 上游 SaaS 限流头闭环治理选型 FAQ：Pattern A（APIM Header Harvest + Azure Managed Redis 共享 AIMD + 单调冷却围栏 + P0/P1/P2 预留削峰）vs Pattern B（静态网关令牌桶）vs Pattern C（每 Pod 指数抖动重试）vs Pattern D（无协调 429 重试风暴反模式），覆盖 Retry-After / RateLimit-Remaining / RateLimit-Reset 协同治理、锁定抑制与三年 TCO](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) | [🇨🇳 中文](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) · [🇬🇧 EN](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.en.md) |
 | 509 | [企业移动漫游与 LEO 卫星链路 Agent 网关选型 FAQ：Pattern A（AFD Anycast `HTTP/3 QUIC` 连接迁移 + APIM `425` 重放围栏 + `Mcp-Session-Id/Last-Event-ID` Redis Ring Buffer 续传）vs Pattern B（区域 `HTTP/2` + 指数回退）vs Pattern C（状态化 `WebSocket` + 全上下文重水合）vs Pattern D（直连 SSE 全量重放反模式），覆盖切网停顿、Mathis 吞吐塌缩、重放副作用与三年 TCO](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) | [🇨🇳 中文](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) · [🇬🇧 EN](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.en.md) |
 | 515 | [企业 IT 服务台与 JML 入离调转身份开通 Agent 选型 FAQ：Foundry Agent Service + APIM MCP Gateway + Entra ID Governance + Logic Apps 连接器（推荐）vs Copilot Studio 托管低代码方案 vs ServiceNow/Jira 原生 AI 套件 vs 开源自研点对点机器人，覆盖 OBO 最小权限、SoD 职责分离、履约时延、工单分流率与三年 TCO](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.md) | [🇨🇳 中文](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.md) · [🇬🇧 EN](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.en.md) |
+| 523 | [B2C 全渠道客服升级网关选型 FAQ：Pattern A（Foundry Agent Service + APIM 订单/退款 MCP 网关 + ACS + 现有 Helpdesk 双向同步，推荐）vs Pattern B（Zendesk AI / Intercom Fin 按解决量计费）vs Pattern C（Salesforce Service Cloud + Agentforce 全量 CRM 重构）vs Pattern D（未认证订单查询与盲目自动退款反模式），覆盖客户-订单绑定、退货窗口策略、退款欺诈节流与热上下文人工接管](b2c-omnichannel-customer-support-escalation-gateway-foundry-apim-acs-vs-zendesk-ai-intercom-fin-vs-salesforce-service-cloud-selection-faq.md) | [🇨🇳 中文](b2c-omnichannel-customer-support-escalation-gateway-foundry-apim-acs-vs-zendesk-ai-intercom-fin-vs-salesforce-service-cloud-selection-faq.md) · [🇬🇧 EN](b2c-omnichannel-customer-support-escalation-gateway-foundry-apim-acs-vs-zendesk-ai-intercom-fin-vs-salesforce-service-cloud-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（65 篇）
 
