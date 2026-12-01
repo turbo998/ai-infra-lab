@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (514 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (515 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **514 structured architecture selection guides and trade-off FAQs** (`1028` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **515 structured architecture selection guides and trade-off FAQs** (`1030` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 514 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 515 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (65 Guides)
 
@@ -193,7 +193,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 508 | [Enterprise GPU power-capping and DVFS clock-locking selection FAQ: Pattern A (AKS NDv5 phase-disaggregated `Prefill/Decode` dynamic power/clock control + `DCGM` pre-shedding + APIM spillover to Foundry PTU) vs Pattern B (Foundry PTU managed baseline) vs Pattern C (static `500W` cap) vs Pattern D (uncapped `700W` thermal-sawtooth anti-pattern), covering `42kW` rack density, `TTFT/ITL` jitter, `Joules/1K Tokens`, and three-year TCO](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) | [🇬🇧 EN](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) · [🇨🇳 中文](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) |
 | 514 | [Enterprise multimodal model-serving LoRA hot-swap and LMCache tiered I/O selection FAQ: AKS NDv5 local NVMe RAID-0 + GPUDirect Storage cuFile (recommended) vs POSIX page-cache bounce path vs shared-filesystem-only path vs BlobFuse2 direct-mount anti-pattern, covering node read bandwidth, TTFT, GPU idle ratio, and three-year TCO](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.en.md) | [🇬🇧 EN](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.en.md) · [🇨🇳 中文](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.md) |
 
-### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (64 Guides)
+### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (65 Guides)
 
 > Focuses on APIM AI Gateway governance across clouds, Remote MCP registry & schema pinning, A2A federation, tenant fairness, and token-drain defense.
 
@@ -263,6 +263,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 493 | [Enterprise APIM WebSocket/SSE fanout and backpressure governance selection FAQ: Pattern A (Redis Streams `XADD MAXLEN ~` + Web PubSub decoupled fanout + gapless `Last-Event-ID` replay) vs Pattern B (APIM unbuffered passthrough + AKS BFF ring buffer) vs Pattern C (Event Hubs/Kafka archival fanout) vs Pattern D (buffered proxy/unbounded in-memory queue anti-pattern), covering slow-consumer watermarks, reconnect latency, gateway memory bounds, and three-year TCO](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) | [🇬🇧 EN](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.en.md) · [🇨🇳 中文](apim-websocket-sse-fanout-backpressure-webpubsub-redis-vs-direct-passthrough-selection-faq.md) |
 | 501 | [Enterprise MCP upstream SaaS rate-limit header closed-loop governance selection FAQ: Pattern A (APIM header harvest + Azure Managed Redis shared AIMD + monotonic cooldown fence + P0/P1/P2 reserve shedding) vs Pattern B (static gateway token bucket) vs Pattern C (per-pod exponential jitter retry) vs Pattern D (uncoordinated 429 retry storm anti-pattern), covering Retry-After / RateLimit-Remaining / RateLimit-Reset coordination, lockout suppression, and three-year TCO](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.en.md) | [🇬🇧 EN](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.en.md) · [🇨🇳 中文](mcp-upstream-saas-ratelimit-header-closed-loop-aimd-pacing-apim-redis-vs-pod-jitter-retry-selection-faq.md) |
 | 509 | [Enterprise mobile roaming and LEO satellite agent gateway selection FAQ: Pattern A (AFD Anycast `HTTP/3 QUIC` connection migration + APIM `425` replay fence + `Mcp-Session-Id/Last-Event-ID` Redis ring-buffer resume) vs Pattern B (regional `HTTP/2` with exponential backoff) vs Pattern C (stateful `WebSocket` with full-context rehydration) vs Pattern D (direct SSE full-replay anti-pattern), covering handoff stall, Mathis throughput collapse, replay side-effects, and three-year TCO](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.en.md) | [🇬🇧 EN](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.en.md) · [🇨🇳 中文](mobile-roaming-leo-satellite-agent-gateway-afd-http3-quic-migration-apim-mcp-resume-vs-tcp-http2-sse-vs-websocket-selection-faq.md) |
+| 515 | [Enterprise IT helpdesk and Joiner-Mover-Leaver onboarding agent selection FAQ: Azure AI Foundry Agent Service + APIM MCP Gateway + Entra ID Governance + Logic Apps connectors (recommended) vs Copilot Studio managed low-code stack vs ServiceNow/Jira native AI suite vs custom open-source point-to-point bots, covering OBO least privilege, SoD controls, fulfillment latency, ticket deflection, and three-year TCO](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.en.md) | [🇬🇧 EN](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.en.md) · [🇨🇳 中文](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.md) |
 
 ### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (64 Guides)
 
