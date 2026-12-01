@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (506 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (507 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **506 structured architecture selection guides and trade-off FAQs** (`1012` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **507 structured architecture selection guides and trade-off FAQs** (`1014` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,9 +41,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 506 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 507 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (63 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (64 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -118,6 +118,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 483 | [Enterprise sandbox ephemeral NVMe scratch crypto-erase selection FAQ: Pattern A (local NVMe slicing + `dm-crypt` + XFS synchronous hard caps + key destruction) vs Pattern B (`tmpfs` bounded memory scratch) vs Pattern C (Azure Container Storage durable checkpoints) vs Pattern D (plaintext shared `emptyDir` / short-session dynamic managed-disk anti-pattern), covering overshoot elimination, `NIST SP 800-88` erase posture, and three-year TCO](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.en.md) | [🇬🇧 EN](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.en.md) · [🇨🇳 中文](sandbox-ephemeral-nvme-scratch-crypto-erase-luks2-xfs-vs-tmpfs-ram-vs-managed-disk-selection-faq.md) |
 | 491 | [Enterprise sandbox live-preview ingress selection FAQ: Pattern A (per-session wildcard subdomain gateway + Entra OIDC proxy + HMAC port-claim tickets) vs Pattern B (ACA managed ingress) vs Pattern C (Entra-locked Dev Tunnels) vs Pattern D (shared parent-domain path routing / unauthenticated reverse tunnels), covering origin isolation, websocket HMR gating, least-privilege port policy, and three-year risk-adjusted TCO](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) | [🇬🇧 EN](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) · [🇨🇳 中文](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) |
 | 499 | [Enterprise bitemporal time-travel agent-sandbox virtual-clock isolation selection FAQ: Pattern A (AKS Kata/time-namespace split-clock) vs Pattern B (libfaketime) vs Pattern C (application-layer clock injection) vs Pattern D (shared wall-clock anti-pattern), covering `T+365d` simulation, real-time mTLS/JWT validation, LIVE_PROD mutation fencing, and dual-timestamp audit integrity](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) | [🇬🇧 EN](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) · [🇨🇳 中文](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) |
+| 507 | [Enterprise CUA hardware-token and smartcard signing sandbox selection FAQ: `PKCS#11` VSOCK HSM airlock vs AVD `USB/IP` U-Key hub vs mounted `.pfx`, covering zero private-key residency, signing latency, physical-token queueing, and three-year TCO](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) | [🇬🇧 EN](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) · [🇨🇳 中文](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (63 Guides)
 
