@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (513 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (514 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **513 structured architecture selection guides and trade-off FAQs** (`1026` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **514 structured architecture selection guides and trade-off FAQs** (`1028` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 513 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 514 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (65 Guides)
 
@@ -121,7 +121,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 507 | [Enterprise CUA hardware-token and smartcard signing sandbox selection FAQ: `PKCS#11` VSOCK HSM airlock vs AVD `USB/IP` U-Key hub vs mounted `.pfx`, covering zero private-key residency, signing latency, physical-token queueing, and three-year TCO](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) | [🇬🇧 EN](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) · [🇨🇳 中文](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) |
 | 513 | [Enterprise mechanical CFD/FEA simulation agent sandbox selection FAQ: AKS HBv4 Genoa-X + FlexLM Seat Airlock (recommended) vs Azure Batch static reservation pools vs persistent CAE workstation VMs vs direct license-port exposure anti-pattern, covering memory bandwidth, solve-step duration, seat contention, TTL reclaim, and three-year TCO](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.en.md) | [🇬🇧 EN](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.en.md) · [🇨🇳 中文](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.md) |
 
-### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (64 Guides)
+### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (65 Guides)
 
 > Covers PTU vs. Serverless MaaS vs. AKS+KAITO/vLLM serving, SLM/LLM cascade routing, SFT/RFT/Multi-LoRA adaptation, and GPU fractional sharing.
 
@@ -191,6 +191,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 492 | [Enterprise multi-turn tool-schema hot-swap and prefix-cache-hit selection FAQ: Pattern A (frozen canonical stub-directory prefix + append-only tail-schema hydration with `1024/128` block alignment and session-hash affinity) vs Pattern B (epoch-pinned domain switching) vs Pattern C (full-schema prefix injection) vs Pattern D (per-turn top-K `tools[]` re-sorting anti-pattern), covering cache hit rate, TTFT, tool-selection F1, and three-year TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) | [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) · [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) |
 | 500 | [Enterprise reasoning-model overthinking and thinking-token budget-forcing selection FAQ: Pattern A (APIM complexity tiers + capped thinking budget + reserved answer headroom) vs Pattern B (Foundry managed effort tiers) vs Pattern C (AKS early-exit probe) vs Pattern D (single max_tokens anti-pattern), covering `finish_reason=length` zero-output starvation, KV-cache HBM pressure, bounded recovery, and three-year TCO](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) | [🇬🇧 EN](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) · [🇨🇳 中文](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) |
 | 508 | [Enterprise GPU power-capping and DVFS clock-locking selection FAQ: Pattern A (AKS NDv5 phase-disaggregated `Prefill/Decode` dynamic power/clock control + `DCGM` pre-shedding + APIM spillover to Foundry PTU) vs Pattern B (Foundry PTU managed baseline) vs Pattern C (static `500W` cap) vs Pattern D (uncapped `700W` thermal-sawtooth anti-pattern), covering `42kW` rack density, `TTFT/ITL` jitter, `Joules/1K Tokens`, and three-year TCO](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) | [🇬🇧 EN](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) · [🇨🇳 中文](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) |
+| 514 | [Enterprise multimodal model-serving LoRA hot-swap and LMCache tiered I/O selection FAQ: AKS NDv5 local NVMe RAID-0 + GPUDirect Storage cuFile (recommended) vs POSIX page-cache bounce path vs shared-filesystem-only path vs BlobFuse2 direct-mount anti-pattern, covering node read bandwidth, TTFT, GPU idle ratio, and three-year TCO](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.en.md) | [🇬🇧 EN](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.en.md) · [🇨🇳 中文](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.md) |
 
 ### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (64 Guides)
 
