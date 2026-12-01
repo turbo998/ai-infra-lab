@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（519 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（520 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **519 个架构选型、平台对比与安全治理决策专题**（共 `1038` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **520 个架构选型、平台对比与安全治理决策专题**（共 `1040` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 519 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 520 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（65 篇）
 
@@ -553,7 +553,7 @@
 | 512 | [高基数智能体指标序列爆炸治理与 Exemplar 下钻选型 FAQ：Pattern A（Managed Prometheus + OTel relabel + Exemplar 到 Eventhouse，推荐）vs Pattern B（日志聚合定时指标）vs Pattern C（自建 TSDB 高基数硬抗）vs Pattern D（无上限标签反模式），覆盖 active-series 预算闸门、告警稳定性与三年 TCO](high-cardinality-agent-metrics-exemplar-governance-managed-prometheus-otel-relabel-eventhouse-drilldown-vs-unbounded-labels-selection-faq.md) | [🇨🇳 中文](high-cardinality-agent-metrics-exemplar-governance-managed-prometheus-otel-relabel-eventhouse-drilldown-vs-unbounded-labels-selection-faq.md) · [🇬🇧 EN](high-cardinality-agent-metrics-exemplar-governance-managed-prometheus-otel-relabel-eventhouse-drilldown-vs-unbounded-labels-selection-faq.en.md) |
 | 519 | [企业级 Prompt 管理与 A/B 实验发布选型 FAQ：Pattern A（Azure AI Foundry Prompt Catalog + App Configuration Feature Manager + Foundry Evaluation + App Insights，推荐）vs Pattern B（Braintrust/PromptLayer/Humanloop）vs Pattern C（GitOps + Promptfoo/DeepEval + 全容器重发）vs Pattern D（代码硬编码 Prompt / 生产库热改反模式），覆盖灰度分流、黄金集门禁、契约漂移拦截、秒级回滚与三年 TCO](enterprise-prompt-management-ab-experimentation-registry-foundry-app-config-azure-monitor-vs-braintrust-promptlayer-vs-gitops-selection-faq.md) | [🇨🇳 中文](enterprise-prompt-management-ab-experimentation-registry-foundry-app-config-azure-monitor-vs-braintrust-promptlayer-vs-gitops-selection-faq.md) · [🇬🇧 EN](enterprise-prompt-management-ab-experimentation-registry-foundry-app-config-azure-monitor-vs-braintrust-promptlayer-vs-gitops-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（64 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（65 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -623,3 +623,4 @@
 | 489 | [企业 AKS 节点 `nf_conntrack` / SNAT 耗尽治理选型 FAQ：Pattern A（Azure CNI Overlay + Cilium eBPF CT + NodeLocal DNSCache + NAT Gateway + 连接池）vs Pattern B（仅 `sysctl` 扩容）vs Pattern C（集中式 Egress Proxy）vs Pattern D（`hostNetwork`/`NOTRACK` 反模式），覆盖连接风暴抑制、端口容量规划与三年风险调整 TCO](aks-node-conntrack-nf-nat-exhaustion-ebpf-ct-bypass-cilium-vs-sysctl-tuning-vs-hostnet-selection-faq.md) | [🇨🇳 中文](aks-node-conntrack-nf-nat-exhaustion-ebpf-ct-bypass-cilium-vs-sysctl-tuning-vs-hostnet-selection-faq.md) · [🇬🇧 EN](aks-node-conntrack-nf-nat-exhaustion-ebpf-ct-bypass-cilium-vs-sysctl-tuning-vs-hostnet-selection-faq.en.md) |
 | 497 | [企业多区域 Private Endpoint 零公网容灾选型 FAQ：Pattern A（APIM 区域网关 + 零 DNS 变更 + Fencing Epoch）vs Pattern B（PLS + ILB + Envoy SNI 代理）vs Pattern C（Private DNS Repoint）vs Pattern D（Vanity CNAME + 无边界 Keep-Alive 反模式），覆盖 split-brain 双写阻断、连接池黑洞窗口建模与三年风险调整 TCO](multi-region-private-endpoint-dns-failover-split-brain-apim-regional-gateway-vs-dns-zone-repoint-vs-front-door-pls-selection-faq.md) | [🇨🇳 中文](multi-region-private-endpoint-dns-failover-split-brain-apim-regional-gateway-vs-dns-zone-repoint-vs-front-door-pls-selection-faq.md) · [🇬🇧 EN](multi-region-private-endpoint-dns-failover-split-brain-apim-regional-gateway-vs-dns-zone-repoint-vs-front-door-pls-selection-faq.en.md) |
 | 505 | [企业 Coding Agent PR 合并队列选型 FAQ：Pattern A（分区推测批 + 递归二分剔毒 + AKS ARC Kata Runner + 构建图分片）vs Pattern B（单车道串行 Rebase-and-Test）vs Pattern C（预检后直合主干 + 事后回滚机器人）vs Pattern D（仅启用 up-to-date 保护导致 `O(N^2)` 重算风暴），覆盖吞吐上限、每 PR 计算放大、主干逃逸率、遥测容量与三年 TCO](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.md) | [🇨🇳 中文](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.md) · [🇬🇧 EN](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.en.md) |
+| 520 | [企业级零停机数据库 Schema 迁移智能体选型 FAQ：Pattern A（Azure Database for PostgreSQL Flexible Server + Expand-Contract Pipeline + PITR 影子干跑 + 锁超时门禁，推荐）vs Pattern B（Bytebase Enterprise / Liquibase Pro）vs Pattern C（维护窗停机 + 手工 DBA 脚本）vs Pattern D（Coding Agent/ORM 直接无边界生产 DDL 反模式），覆盖 `lock_timeout` 边界、并发索引策略、复制延迟节流、DBA 签核与三年 TCO](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.md) | [🇨🇳 中文](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.md) · [🇬🇧 EN](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.en.md) |
