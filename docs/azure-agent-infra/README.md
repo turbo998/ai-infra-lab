@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（507 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（508 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **507 个架构选型、平台对比与安全治理决策专题**（共 `1014` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **508 个架构选型、平台对比与安全治理决策专题**（共 `1016` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 507 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 508 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（64 篇）
 
@@ -119,7 +119,7 @@
 | 499 | [企业双时间轴 Time-Travel 智能体沙箱虚拟时钟隔离选型 FAQ：Pattern A（AKS Kata/Time Namespace Split-Clock）vs Pattern B（libfaketime）vs Pattern C（应用层 Clock 注入）vs Pattern D（共享系统时钟反模式），覆盖 `T+365d` 仿真、mTLS/JWT 真时钟校验、LIVE_PROD 写围栏与双时间戳审计](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) | [🇨🇳 中文](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) · [🇬🇧 EN](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) |
 | 507 | [企业 CUA 硬件令牌与智能卡签名沙箱选型 FAQ：`PKCS#11` VSOCK HSM Airlock vs AVD `USB/IP` U-Key Hub vs 容器挂载 `.pfx`，覆盖零私钥驻留、签名时延、物理令牌排队与三年 TCO](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) | [🇨🇳 中文](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) · [🇬🇧 EN](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（63 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（64 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -189,6 +189,7 @@
 | 484 | [企业长输出截断与续写拼接选型 FAQ：Pattern A（SoT 合同 DAG + `<=6K` 分段并行 + AST/省略词门禁）vs Pattern B（`finish_reason=length` 锚点续写 + KMP 去重）vs Pattern C（异步后台单通道）vs Pattern D（超长同步 + 无锚点 continue 反模式），覆盖超时治理、拼接正确性与三年 TCO](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) | [🇨🇳 中文](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) · [🇬🇧 EN](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) |
 | 492 | [企业多轮工具 Schema 热切换与前缀缓存命中选型 FAQ：Pattern A（冻结 Canonical Stub Directory Prefix + 追加式 Tail Schema Hydration，配合 `1024/128` 块对齐与会话哈希亲和）vs Pattern B（Epoch 域切换）vs Pattern C（全量 Schema 前缀注入）vs Pattern D（每轮 Top-K `tools[]` 重排反模式），覆盖缓存命中、TTFT、工具选择 F1 与三年 TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) | [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) · [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) |
 | 500 | [企业推理模型 Overthinking 与 Thinking Token 预算强制选型 FAQ：Pattern A（APIM 复杂度分级 + 思考封顶 + 答案头寸保留）vs Pattern B（Foundry 托管分档）vs Pattern C（AKS 早停探针）vs Pattern D（单池 max_tokens 反模式），覆盖 `finish_reason=length` 空输出饥饿、KV-cache HBM 压力、有界恢复与三年 TCO](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) | [🇨🇳 中文](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) · [🇬🇧 EN](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) |
+| 508 | [企业 GPU 功率封顶与 DVFS 锁频选型 FAQ：Pattern A（AKS NDv5 分相 `Prefill/Decode` 动态功率与锁频 + `DCGM` 预泄压 + APIM 溢出 Foundry PTU）vs Pattern B（Foundry PTU 托管基线）vs Pattern C（静态 `500W` 功率上限）vs Pattern D（`700W` 不封顶热降频反模式），覆盖机柜 `42kW` 装箱密度、`TTFT/ITL` 抖动、`Joules/1K Tokens` 与三年 TCO](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) | [🇨🇳 中文](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) · [🇬🇧 EN](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（63 篇）
 

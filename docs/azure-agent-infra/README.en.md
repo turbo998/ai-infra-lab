@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (507 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (508 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **507 structured architecture selection guides and trade-off FAQs** (`1014` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **508 structured architecture selection guides and trade-off FAQs** (`1016` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 507 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 508 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (64 Guides)
 
@@ -120,7 +120,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 499 | [Enterprise bitemporal time-travel agent-sandbox virtual-clock isolation selection FAQ: Pattern A (AKS Kata/time-namespace split-clock) vs Pattern B (libfaketime) vs Pattern C (application-layer clock injection) vs Pattern D (shared wall-clock anti-pattern), covering `T+365d` simulation, real-time mTLS/JWT validation, LIVE_PROD mutation fencing, and dual-timestamp audit integrity](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) | [🇬🇧 EN](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) · [🇨🇳 中文](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) |
 | 507 | [Enterprise CUA hardware-token and smartcard signing sandbox selection FAQ: `PKCS#11` VSOCK HSM airlock vs AVD `USB/IP` U-Key hub vs mounted `.pfx`, covering zero private-key residency, signing latency, physical-token queueing, and three-year TCO](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) | [🇬🇧 EN](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) · [🇨🇳 中文](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) |
 
-### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (63 Guides)
+### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (64 Guides)
 
 > Covers PTU vs. Serverless MaaS vs. AKS+KAITO/vLLM serving, SLM/LLM cascade routing, SFT/RFT/Multi-LoRA adaptation, and GPU fractional sharing.
 
@@ -189,6 +189,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 484 | [Enterprise long-output truncation and continuation-stitching selection FAQ: Pattern A (SoT contract DAG + `<=6K` bounded parallel sections + AST/elision gates) vs Pattern B (`finish_reason=length` anchor continuation + KMP dedup seam) vs Pattern C (async background single-pass) vs Pattern D (oversized synchronous decode + unanchored continue anti-pattern), covering timeout resilience, seam correctness, and three-year TCO](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) | [🇬🇧 EN](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.en.md) · [🇨🇳 中文](long-output-truncation-continuation-stitching-skeleton-dag-ast-vs-prefix-resume-vs-max-token-selection-faq.md) |
 | 492 | [Enterprise multi-turn tool-schema hot-swap and prefix-cache-hit selection FAQ: Pattern A (frozen canonical stub-directory prefix + append-only tail-schema hydration with `1024/128` block alignment and session-hash affinity) vs Pattern B (epoch-pinned domain switching) vs Pattern C (full-schema prefix injection) vs Pattern D (per-turn top-K `tools[]` re-sorting anti-pattern), covering cache hit rate, TTFT, tool-selection F1, and three-year TCO](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) | [🇬🇧 EN](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.en.md) · [🇨🇳 中文](multi-turn-tool-schema-hot-swap-kv-prefix-lazy-stub-vs-dynamic-pruning-vs-full-inject-selection-faq.md) |
 | 500 | [Enterprise reasoning-model overthinking and thinking-token budget-forcing selection FAQ: Pattern A (APIM complexity tiers + capped thinking budget + reserved answer headroom) vs Pattern B (Foundry managed effort tiers) vs Pattern C (AKS early-exit probe) vs Pattern D (single max_tokens anti-pattern), covering `finish_reason=length` zero-output starvation, KV-cache HBM pressure, bounded recovery, and three-year TCO](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) | [🇬🇧 EN](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.en.md) · [🇨🇳 中文](reasoning-model-overthinking-thinking-token-budget-forcing-foundry-effort-reserve-vs-aks-vllm-think-cap-early-exit-selection-faq.md) |
+| 508 | [Enterprise GPU power-capping and DVFS clock-locking selection FAQ: Pattern A (AKS NDv5 phase-disaggregated `Prefill/Decode` dynamic power/clock control + `DCGM` pre-shedding + APIM spillover to Foundry PTU) vs Pattern B (Foundry PTU managed baseline) vs Pattern C (static `500W` cap) vs Pattern D (uncapped `700W` thermal-sawtooth anti-pattern), covering `42kW` rack density, `TTFT/ITL` jitter, `Joules/1K Tokens`, and three-year TCO](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) | [🇬🇧 EN](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) · [🇨🇳 中文](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) |
 
 ### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (63 Guides)
 
