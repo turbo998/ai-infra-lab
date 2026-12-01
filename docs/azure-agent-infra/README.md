@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（518 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（519 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **518 个架构选型、平台对比与安全治理决策专题**（共 `1036` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **519 个架构选型、平台对比与安全治理决策专题**（共 `1038` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 518 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 519 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（65 篇）
 
@@ -481,7 +481,7 @@
 | 506 | [企业 Agent 控制面 Break-Glass 紧急访问选型 FAQ：Pattern A（云原生 `.onmicrosoft.com` 双托管 FIDO2 破窗 + 控制面白名单 + Event Grid->Sentinel NRT + Confidential Ledger WORM 回执）vs Pattern B（依赖联邦 SSO 的 PIM JIT）vs Pattern C（共享密码金库）vs Pattern D（常驻 Global Admin 反模式），覆盖共模锁死概率、Sev-0 爆炸半径、告警时延、审计容量与三年 TCO](agent-control-plane-break-glass-emergency-access-fido2-pim-dual-custody-confidential-ledger-vs-standing-global-admin-vs-idp-federated-sso-selection-faq.md) | [🇨🇳 中文](agent-control-plane-break-glass-emergency-access-fido2-pim-dual-custody-confidential-ledger-vs-standing-global-admin-vs-idp-federated-sso-selection-faq.md) · [🇬🇧 EN](agent-control-plane-break-glass-emergency-access-fido2-pim-dual-custody-confidential-ledger-vs-standing-global-admin-vs-idp-federated-sso-selection-faq.en.md) |
 | 518 | [企业第三方供应商风险（TPRM）安全问卷智能体选型 FAQ：Pattern A（Foundry Agent + AI Search 证据金库 + Purview 标签水印门禁 + Entra B2B 外部信任门户，推荐）vs Pattern B（OneTrust/Whistic/SecurityScorecard）vs Pattern C（M365 Copilot + SharePoint + Purview DLP）vs Pattern D（共享提示词 + 无水印邮件外发反模式），覆盖 NDA 门禁、证据时效、高风险条款升级与三年 TCO](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.md) | [🇨🇳 中文](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.md) · [🇬🇧 EN](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（64 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（65 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -551,6 +551,7 @@
 | 496 | [企业共享 Agent 平台联盟分摊选型 FAQ：Pattern A（两段式分摊：`W3C Baggage` 直归属 + `Shapley/Aumann-Shapley` 共享池分摊 + `FOCUS` 对账）vs Pattern B（`4CP` 同时峰值税）vs Pattern C（Root-Caller 首触全额）vs Pattern D（平摊反模式），覆盖次可加协同、Null-Player、公理校验与三年风险调整 TCO](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.md) | [🇨🇳 中文](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.md) · [🇬🇧 EN](shared-agent-platform-coalition-chargeback-aumann-shapley-focus-eventhouse-vs-root-caller-vs-coincident-peak-selection-faq.en.md) |
 | 504 | [企业 AI 平台 PTU 承诺分层阶梯与随机 Newsvendor 容量优化选型 FAQ：Pattern A（`1-Year` 基线 + `1-Month` 分层弹性 + `APIM` `PAYGO` 溢出 + `Eventhouse` 风险调整两阶段优化）vs Pattern B（历史均值静态 `1-Year` + 不设上限 `PAYGO`）vs Pattern C（`100% P99` 峰值 `1-Year` 锁定）vs Pattern D（`100%` 标准按量 + 临时峰值抢购反模式），覆盖模型代际轮换搁浅、分钟级分位状态容量、年化节省与三年 TCO](ptu-commitment-tranche-ladder-stochastic-newsvendor-sizing-eventhouse-quantile-optimizer-vs-peak-lock-vs-pure-paygo-selection-faq.md) | [🇨🇳 中文](ptu-commitment-tranche-ladder-stochastic-newsvendor-sizing-eventhouse-quantile-optimizer-vs-peak-lock-vs-pure-paygo-selection-faq.md) · [🇬🇧 EN](ptu-commitment-tranche-ladder-stochastic-newsvendor-sizing-eventhouse-quantile-optimizer-vs-peak-lock-vs-pure-paygo-selection-faq.en.md) |
 | 512 | [高基数智能体指标序列爆炸治理与 Exemplar 下钻选型 FAQ：Pattern A（Managed Prometheus + OTel relabel + Exemplar 到 Eventhouse，推荐）vs Pattern B（日志聚合定时指标）vs Pattern C（自建 TSDB 高基数硬抗）vs Pattern D（无上限标签反模式），覆盖 active-series 预算闸门、告警稳定性与三年 TCO](high-cardinality-agent-metrics-exemplar-governance-managed-prometheus-otel-relabel-eventhouse-drilldown-vs-unbounded-labels-selection-faq.md) | [🇨🇳 中文](high-cardinality-agent-metrics-exemplar-governance-managed-prometheus-otel-relabel-eventhouse-drilldown-vs-unbounded-labels-selection-faq.md) · [🇬🇧 EN](high-cardinality-agent-metrics-exemplar-governance-managed-prometheus-otel-relabel-eventhouse-drilldown-vs-unbounded-labels-selection-faq.en.md) |
+| 519 | [企业级 Prompt 管理与 A/B 实验发布选型 FAQ：Pattern A（Azure AI Foundry Prompt Catalog + App Configuration Feature Manager + Foundry Evaluation + App Insights，推荐）vs Pattern B（Braintrust/PromptLayer/Humanloop）vs Pattern C（GitOps + Promptfoo/DeepEval + 全容器重发）vs Pattern D（代码硬编码 Prompt / 生产库热改反模式），覆盖灰度分流、黄金集门禁、契约漂移拦截、秒级回滚与三年 TCO](enterprise-prompt-management-ab-experimentation-registry-foundry-app-config-azure-monitor-vs-braintrust-promptlayer-vs-gitops-selection-faq.md) | [🇨🇳 中文](enterprise-prompt-management-ab-experimentation-registry-foundry-app-config-azure-monitor-vs-braintrust-promptlayer-vs-gitops-selection-faq.md) · [🇬🇧 EN](enterprise-prompt-management-ab-experimentation-registry-foundry-app-config-azure-monitor-vs-braintrust-promptlayer-vs-gitops-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（64 篇）
 
