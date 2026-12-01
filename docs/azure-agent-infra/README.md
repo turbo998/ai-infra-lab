@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（512 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（513 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **512 个架构选型、平台对比与安全治理决策专题**（共 `1024` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **513 个架构选型、平台对比与安全治理决策专题**（共 `1026` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,9 +41,9 @@
 
 ---
 
-## 三、全量 512 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 513 篇架构选型决策指南分类索引（8 大架构域）
 
-### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（64 篇）
+### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（65 篇）
 
 > 解决“Agent 代码跑在哪里、不可信代码与 GUI 操作如何硬件级隔离、Spot/预留算力如何弹性供给”的核心底座选型。
 
@@ -118,6 +118,7 @@
 | 491 | [企业沙箱 Live Preview 入口选型 FAQ：Pattern A（每会话通配子域名网关 + Entra OIDC 代理 + HMAC 端口申领票据）vs Pattern B（ACA 托管入口）vs Pattern C（Entra 锁定 Dev Tunnels）vs Pattern D（共享父域路径/匿名反向隧道反模式），覆盖 origin 隔离、WebSocket HMR 门禁、端口最小授权与三年风险调整 TCO](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) | [🇨🇳 中文](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.md) · [🇬🇧 EN](sandbox-live-preview-ingress-wildcard-origin-entra-proxy-agc-envoy-vs-aca-ingress-vs-dev-tunnels-selection-faq.en.md) |
 | 499 | [企业双时间轴 Time-Travel 智能体沙箱虚拟时钟隔离选型 FAQ：Pattern A（AKS Kata/Time Namespace Split-Clock）vs Pattern B（libfaketime）vs Pattern C（应用层 Clock 注入）vs Pattern D（共享系统时钟反模式），覆盖 `T+365d` 仿真、mTLS/JWT 真时钟校验、LIVE_PROD 写围栏与双时间戳审计](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) | [🇨🇳 中文](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.md) · [🇬🇧 EN](bitemporal-time-travel-agent-sandbox-virtual-clock-isolation-aks-kata-kvm-rtc-vs-libfaketime-vdso-vs-injected-clock-selection-faq.en.md) |
 | 507 | [企业 CUA 硬件令牌与智能卡签名沙箱选型 FAQ：`PKCS#11` VSOCK HSM Airlock vs AVD `USB/IP` U-Key Hub vs 容器挂载 `.pfx`，覆盖零私钥驻留、签名时延、物理令牌排队与三年 TCO](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) | [🇨🇳 中文](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) · [🇬🇧 EN](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) |
+| 513 | [企业机械 CFD/FEA 仿真智能体沙箱选型 FAQ：AKS HBv4 Genoa-X + FlexLM Seat Airlock（推荐）vs Azure Batch 静态许可预留池 vs 持久 CAE 工作站 VM vs 直连许可证端口反模式，覆盖内存带宽、求解步耗时、座席争抢、TTL 回收与三年 TCO](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.md) | [🇨🇳 中文](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.md) · [🇬🇧 EN](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.en.md) |
 
 ### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（64 篇）
 
