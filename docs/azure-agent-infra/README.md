@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（543 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（544 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **543 个架构选型、平台对比与安全治理决策专题**（共 `1086` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **544 个架构选型、平台对比与安全治理决策专题**（共 `1088` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 543 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 544 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（68 篇）
 
@@ -574,7 +574,7 @@
 | 535 | [隐私保真合成评测数据集工厂选型 FAQ：Pattern A（Purview 去标识预过滤 + Foundry Simulator + 差分隐私与成员推断守卫，推荐）vs Pattern B（Gretel / MOSTLY AI 商业平台）vs Pattern C（自建 OSS SDV + 无约束改写）vs Pattern D（掩码生产日志直接复制反模式），覆盖预算阈值、轨迹契约、隐私签核与三年 TCO](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) | [🇨🇳 中文](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) · [🇬🇧 EN](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.en.md) |
 | 543 | [持续对抗红队与越狱发布门禁选型 FAQ：Pattern A（Foundry + PyRIT + Prompt Shields，推荐）vs Pattern B（Lakera / Mindgard 商业套件）vs Pattern C（Garak/Promptfoo 单轮扫描）vs Pattern D（年度渗透报告反模式），覆盖 OWASP 分类覆盖、ASR 阈值与并发配额门禁](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.md) | [🇨🇳 中文](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.md) · [🇬🇧 EN](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（67 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（68 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -647,3 +647,4 @@
 | 520 | [企业级零停机数据库 Schema 迁移智能体选型 FAQ：Pattern A（Azure Database for PostgreSQL Flexible Server + Expand-Contract Pipeline + PITR 影子干跑 + 锁超时门禁，推荐）vs Pattern B（Bytebase Enterprise / Liquibase Pro）vs Pattern C（维护窗停机 + 手工 DBA 脚本）vs Pattern D（Coding Agent/ORM 直接无边界生产 DDL 反模式），覆盖 `lock_timeout` 边界、并发索引策略、复制延迟节流、DBA 签核与三年 TCO](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.md) | [🇨🇳 中文](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.md) · [🇬🇧 EN](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.en.md) |
 | 528 | [多业务单元 AI Agent CoE 与 Landing Zone 平台选型 FAQ：Pattern A（ALZ Hub-and-Spoke + 中央 APIM AI Gateway + 共享 PTU 池 + 联邦 BU Foundry 项目 + GitHub/Bicep 黄金模板，推荐）vs Pattern B（每 BU 独立订阅与独立供应商栈）vs Pattern C（单一共享 Monolith 工作区无 BU 隔离）vs Pattern D（封闭单供应商 Agent PaaS 锁定反模式），覆盖跨 BU 隔离、配额与溢出门禁、ARB Tier-1 审查与三年 TCO](multi-business-unit-ai-agent-center-of-excellence-landing-zone-foundry-hub-apim-alz-bicep-vs-isolated-bu-accounts-vs-single-monolith-selection-faq.md) | [🇨🇳 中文](multi-business-unit-ai-agent-center-of-excellence-landing-zone-foundry-hub-apim-alz-bicep-vs-isolated-bu-accounts-vs-single-monolith-selection-faq.md) · [🇬🇧 EN](multi-business-unit-ai-agent-center-of-excellence-landing-zone-foundry-hub-apim-alz-bicep-vs-isolated-bu-accounts-vs-single-monolith-selection-faq.en.md) |
 | 536 | [云工作负载智能降配与 IaC 优先 FinOps 治理选型 FAQ：Pattern A（Azure Advisor + Resource Graph + FOCUS + Bicep/Terraform what-if PR，推荐）vs Pattern B（Turbonomic / CAST AI 商业优化套件）vs Pattern C（命令式自动降配脚本）vs Pattern D（季度 CSV 人工推进反模式），覆盖承诺偏移、SLO 余量、并发队列门禁与三年 TCO](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.md) | [🇨🇳 中文](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.md) · [🇬🇧 EN](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.en.md) |
+| 544 | [网络恢复洁净室验证与持续演练选型 FAQ：Pattern A（Azure Backup + WORM + Sentinel + AIOps，推荐）vs Pattern B（Rubrik / Commvault 商业套件）vs Pattern C（人工 DR 脚本）vs Pattern D（仅看备份绿灯反模式），覆盖 DORA 连续验证、RTO/RPO 门禁与三年 TCO](cyber-recovery-clean-room-restore-verification-aiops-agent-azure-backup-immutable-vault-aca-sandbox-vs-rubrik-commvault-vs-untested-backup-selection-faq.md) | [🇨🇳 中文](cyber-recovery-clean-room-restore-verification-aiops-agent-azure-backup-immutable-vault-aca-sandbox-vs-rubrik-commvault-vs-untested-backup-selection-faq.md) · [🇬🇧 EN](cyber-recovery-clean-room-restore-verification-aiops-agent-azure-backup-immutable-vault-aca-sandbox-vs-rubrik-commvault-vs-untested-backup-selection-faq.en.md) |
