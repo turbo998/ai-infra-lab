@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（539 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（540 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **539 个架构选型、平台对比与安全治理决策专题**（共 `1078` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **540 个架构选型、平台对比与安全治理决策专题**（共 `1080` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 539 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 540 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（68 篇）
 
@@ -274,7 +274,7 @@
 | 531 | [B2B 电商目录定价库存 MCP 网关选型 FAQ：Pattern A（Entra B2B 声明绑定 APIM MCP 网关 + 确定性 ERP 合同价/ATP + 报价锁，推荐）vs Pattern B（commercetools / Salesforce B2B 原生 AI 套件）vs Pattern C（前台 GraphQL/BFF 直连智能体）vs Pattern D（缓存价库存向量检索自动下单反模式），覆盖跨账户价盘隔离、实时 ATP 承诺与毛利底线治理三年 TCO](b2b-ecommerce-catalog-pricing-inventory-mcp-gateway-apim-dynamics-shopify-sap-vs-commercetools-native-ai-vs-graphql-direct-selection-faq.md) | [🇨🇳 中文](b2b-ecommerce-catalog-pricing-inventory-mcp-gateway-apim-dynamics-shopify-sap-vs-commercetools-native-ai-vs-graphql-direct-selection-faq.md) · [🇬🇧 EN](b2b-ecommerce-catalog-pricing-inventory-mcp-gateway-apim-dynamics-shopify-sap-vs-commercetools-native-ai-vs-graphql-direct-selection-faq.en.md) |
 | 539 | [企业差旅报销与合规审计选型 FAQ：Pattern A（Content Understanding + APIM OBO MCP + SAP Concur/ERP + Amex 对账，推荐）vs Pattern B（Navan / Expensify 一体化 SaaS）vs Pattern C（直连脚本 + 基础 OCR）vs Pattern D（小额盲批抽样反模式），覆盖 FCPA 升级、重复票据拦截与三年 TCO](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) | [🇨🇳 中文](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) · [🇬🇧 EN](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（67 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（68 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -347,6 +347,7 @@
 | 516 | [企业跨平台 Wiki 联邦检索与 RAG 安全裁剪选型 FAQ：Pattern A（Azure AI Search Hybrid + Graph Connectors + Foundry Agentic Retrieval，推荐）vs Pattern B（M365 Copilot Declarative Agents + Graph Connectors）vs Pattern C（Glean/Coveo 企业搜索）vs Pattern D（LlamaIndex + Qdrant 后置过滤反模式），覆盖 ACL 嵌套组裁剪、归档抑制、引用深链与席位/用量三年 TCO 拐点](enterprise-wiki-rag-federation-sharepoint-confluence-notion-ai-search-graph-connectors-vs-glean-vs-oss-llamaindex-selection-faq.md) | [🇨🇳 中文](enterprise-wiki-rag-federation-sharepoint-confluence-notion-ai-search-graph-connectors-vs-glean-vs-oss-llamaindex-selection-faq.md) · [🇬🇧 EN](enterprise-wiki-rag-federation-sharepoint-confluence-notion-ai-search-graph-connectors-vs-glean-vs-oss-llamaindex-selection-faq.en.md) |
 | 524 | [企业级 Customer 360 个性化智能体数据平面选型 FAQ：Pattern A（Fabric OneLake Zero-Copy + Cosmos DiskANN + AI Search + Foundry Agent，推荐）vs Pattern B（Salesforce Data Cloud + Marketing Cloud Personalization）vs Pattern C（Segment CDP + 云数仓 + 独立向量库）vs Pattern D（夜间 T+1 批量 CSV + 未校验个性化反模式），覆盖同意/抑制门禁、画像新鲜度、库存约束、触达频控与 VIP 留存人审](enterprise-customer-360-personalization-agent-data-plane-fabric-onelake-cosmos-diskann-ai-search-vs-salesforce-data-cloud-vs-segment-cdp-selection-faq.md) | [🇨🇳 中文](enterprise-customer-360-personalization-agent-data-plane-fabric-onelake-cosmos-diskann-ai-search-vs-salesforce-data-cloud-vs-segment-cdp-selection-faq.md) · [🇬🇧 EN](enterprise-customer-360-personalization-agent-data-plane-fabric-onelake-cosmos-diskann-ai-search-vs-salesforce-data-cloud-vs-segment-cdp-selection-faq.en.md) |
 | 532 | [企业级产品 PIM 多语言目录增强与合规 RAG 选型 FAQ：Pattern A（Golden SKU 属性锁 + AI Search 本地法规语料 RAG + Foundry 多模态包装核验，推荐）vs Pattern B（Akeneo/Salsify 企业 PIM 原生 AI 套件）vs Pattern C（AKS 自建开源翻译与 VLM 批处理）vs Pattern D（自由文案生成 + 代理表格反模式），覆盖受监管主张拦截、规格漂移防护、多区域同步节流与三年 TCO](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.md) | [🇨🇳 中文](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.md) · [🇬🇧 EN](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.en.md) |
+| 540 | [企业 CLM 合同红线与条款回退选型 FAQ：Pattern A（Foundry + Azure AI Search + Cosmos DB + Word OOXML Track Changes，推荐）vs Pattern B（Ironclad / Icertis 商业 CLM）vs Pattern C（通用向量聊天）vs Pattern D（自由 LLM 改写反模式），覆盖 DPA 豁免升级与责任上限门禁](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.md) | [🇨🇳 中文](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.md) · [🇬🇧 EN](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（67 篇）
 
