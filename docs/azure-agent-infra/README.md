@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（529 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（530 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **529 个架构选型、平台对比与安全治理决策专题**（共 `1058` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **530 个架构选型、平台对比与安全治理决策专题**（共 `1060` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 529 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 530 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（67 篇）
 
@@ -122,7 +122,7 @@
 | 521 | [企业级 RPA 向 Agentic Automation Runtime 演进选型 FAQ：Pattern A（Azure AI Foundry Agent Service + API-first MCP 路由 + ACA Dynamic Sessions/AKS 隔离 Playwright 临时沙箱 + Zero-Secret Credential Proxy，推荐）vs Pattern B（Power Automate Hosted RPA Bots + Copilot Studio Computer Use）vs Pattern C（UiPath Cloud Robots / Automation Anywhere 企业套件）vs Pattern D（共享持久 VM + 明文凭据机器人反模式），覆盖 API-first 降级治理、任务级浏览器隔离、DOM grounding、不可逆提交 HITL 与三年 TCO](enterprise-rpa-to-agentic-automation-runtime-aca-dynamic-sessions-playwright-foundry-vs-uipath-cloud-robots-vs-power-automate-hosted-rpa-selection-faq.md) | [🇨🇳 中文](enterprise-rpa-to-agentic-automation-runtime-aca-dynamic-sessions-playwright-foundry-vs-uipath-cloud-robots-vs-power-automate-hosted-rpa-selection-faq.md) · [🇬🇧 EN](enterprise-rpa-to-agentic-automation-runtime-aca-dynamic-sessions-playwright-foundry-vs-uipath-cloud-robots-vs-power-automate-hosted-rpa-selection-faq.en.md) |
 | 529 | [生物制药 Cheminformatics 分子对接智能体沙箱选型 FAQ：Pattern A（Azure AI Foundry + 零外连 CPU Airlock + Burst GPU Docking 池 + MedChem 下单签核，推荐）vs Pattern B（Schrödinger LiveDesign + Glide/FEP+ 商业套件）vs Pattern C（常驻 GPU 工作站 VM + 手工流水线）vs Pattern D（共享 JupyterHub + 未验证分子直连 CRO 反模式），覆盖 RDKit 价态与 PAINS 门禁、生物安全拦截、批量对接节流与三年 TCO](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.md) | [🇨🇳 中文](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.md) · [🇬🇧 EN](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（66 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（67 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -195,6 +195,7 @@
 | 508 | [企业 GPU 功率封顶与 DVFS 锁频选型 FAQ：Pattern A（AKS NDv5 分相 `Prefill/Decode` 动态功率与锁频 + `DCGM` 预泄压 + APIM 溢出 Foundry PTU）vs Pattern B（Foundry PTU 托管基线）vs Pattern C（静态 `500W` 功率上限）vs Pattern D（`700W` 不封顶热降频反模式），覆盖机柜 `42kW` 装箱密度、`TTFT/ITL` 抖动、`Joules/1K Tokens` 与三年 TCO](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) | [🇨🇳 中文](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.md) · [🇬🇧 EN](gpu-power-capping-dvfs-clock-locking-prefill-decode-aks-ndv5-dcgm-kepler-vs-static-power-limit-vs-foundry-ptu-selection-faq.en.md) |
 | 514 | [企业多模态模型服务 LoRA 热切换与 LMCache 分层 I/O 选型 FAQ：AKS NDv5 本地 NVMe RAID-0 + GPUDirect Storage cuFile（推荐）vs POSIX 页缓存回弹 vs 仅共享文件系统 vs BlobFuse2 直挂反模式，覆盖节点读取带宽、TTFT、GPU 空转率与三年 TCO](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.md) | [🇨🇳 中文](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.md) · [🇬🇧 EN](gpudirect-storage-cufile-nvme-vram-multimodal-tensor-streaming-aks-ndv5-gds-raid0-vs-posix-pagecache-vs-blobfuse-selection-faq.en.md) |
 | 522 | [企业级模型分层级联与 Frugal Routing 选型 FAQ：Pattern A（Foundry Model Router + Phi-4/GPT-4.1-mini 快速层 + GPT-4.1/o4-mini PTU 前沿升级，推荐）vs Pattern B（RouteLLM + AKS vLLM 多池）vs Pattern C（100% 前沿模型直连）vs Pattern D（静态 Regex 小模型分流反模式），覆盖置信度/Schema 升级、PTU 溢出治理与监管双重验证](enterprise-model-tier-cascading-frugal-routing-foundry-model-router-ptus-phi4-sft-vs-frontier-only-paygo-vs-oss-routellm-aks-selection-faq.md) | [🇨🇳 中文](enterprise-model-tier-cascading-frugal-routing-foundry-model-router-ptus-phi4-sft-vs-frontier-only-paygo-vs-oss-routellm-aks-selection-faq.md) · [🇬🇧 EN](enterprise-model-tier-cascading-frugal-routing-foundry-model-router-ptus-phi4-sft-vs-frontier-only-paygo-vs-oss-routellm-aks-selection-faq.en.md) |
+| 530 | [工业视觉缺陷检测 VLM 边云协同服务选型 FAQ：Pattern A（边缘 TensorRT/ONNX 确定性反射 + 异步 Foundry VLM 升级，推荐）vs Pattern B（Cognex / LandingAI 商业视觉套件）vs Pattern C（100% 云端 Frontier VLM 帧流）vs Pattern D（静态阈值 + 未签核云端直连 PLC 停线反模式），覆盖 `<25ms` P99 产线动作、升级缓冲节流与三年 TCO](industrial-vision-defect-inspection-vlm-edge-cloud-serving-iot-ops-onnx-triton-foundry-vlm-vs-cognex-landingai-vs-cloud-only-vlm-selection-faq.md) | [🇨🇳 中文](industrial-vision-defect-inspection-vlm-edge-cloud-serving-iot-ops-onnx-triton-foundry-vlm-vs-cognex-landingai-vs-cloud-only-vlm-selection-faq.md) · [🇬🇧 EN](industrial-vision-defect-inspection-vlm-edge-cloud-serving-iot-ops-onnx-triton-foundry-vlm-vs-cognex-landingai-vs-cloud-only-vlm-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（66 篇）
 
