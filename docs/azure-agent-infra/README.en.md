@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (528 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (529 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **528 structured architecture selection guides and trade-off FAQs** (`1056` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **529 structured architecture selection guides and trade-off FAQs** (`1058` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,9 +41,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 528 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 529 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (66 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (67 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -121,6 +121,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 507 | [Enterprise CUA hardware-token and smartcard signing sandbox selection FAQ: `PKCS#11` VSOCK HSM airlock vs AVD `USB/IP` U-Key hub vs mounted `.pfx`, covering zero private-key residency, signing latency, physical-token queueing, and three-year TCO](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) | [🇬🇧 EN](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.en.md) · [🇨🇳 中文](cua-hardware-token-smartcard-sandbox-pkcs11-vsock-hsm-airlock-vs-avd-usbip-dongle-hub-vs-mounted-pfx-selection-faq.md) |
 | 513 | [Enterprise mechanical CFD/FEA simulation agent sandbox selection FAQ: AKS HBv4 Genoa-X + FlexLM Seat Airlock (recommended) vs Azure Batch static reservation pools vs persistent CAE workstation VMs vs direct license-port exposure anti-pattern, covering memory bandwidth, solve-step duration, seat contention, TTL reclaim, and three-year TCO](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.en.md) | [🇬🇧 EN](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.en.md) · [🇨🇳 中文](mechanical-cfd-fea-simulation-agent-sandbox-aks-hbv4-genoa-x-flexlm-seat-airlock-vs-persistent-cae-vm-vs-direct-license-selection-faq.md) |
 | 521 | [Enterprise RPA-to-agentic automation runtime selection FAQ: Pattern A (Azure AI Foundry Agent Service + API-first MCP routing + ephemeral ACA Dynamic Sessions or AKS isolated Playwright sandbox with zero-secret credential proxy, recommended) vs Pattern B (Power Automate Hosted RPA Bots + Copilot Studio Computer Use) vs Pattern C (UiPath Cloud Robots / Automation Anywhere enterprise suite) vs Pattern D (shared persistent VM bots with plaintext credentials anti-pattern), covering API-first fallback policy, per-run browser isolation, DOM grounding, irreversible-commit HITL gate, and three-year TCO](enterprise-rpa-to-agentic-automation-runtime-aca-dynamic-sessions-playwright-foundry-vs-uipath-cloud-robots-vs-power-automate-hosted-rpa-selection-faq.en.md) | [🇬🇧 EN](enterprise-rpa-to-agentic-automation-runtime-aca-dynamic-sessions-playwright-foundry-vs-uipath-cloud-robots-vs-power-automate-hosted-rpa-selection-faq.en.md) · [🇨🇳 中文](enterprise-rpa-to-agentic-automation-runtime-aca-dynamic-sessions-playwright-foundry-vs-uipath-cloud-robots-vs-power-automate-hosted-rpa-selection-faq.md) |
+| 529 | [Biopharma cheminformatics molecular docking agent sandbox selection FAQ: Pattern A (Azure AI Foundry + zero-egress CPU airlock + burst GPU docking pool + medicinal chemistry order signoff, recommended) vs Pattern B (Schrodinger LiveDesign + Glide/FEP+ commercial suite) vs Pattern C (persistent GPU workstation VMs + manual pipelines) vs Pattern D (shared JupyterHub with unvalidated molecules sent to CRO anti-pattern), covering RDKit valence and PAINS gates, biosecurity blocking, docking batch throttling, and three-year TCO](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.en.md) | [🇬🇧 EN](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.en.md) · [🇨🇳 中文](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (66 Guides)
 
