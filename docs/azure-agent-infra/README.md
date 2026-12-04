@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（550 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（551 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **550 个架构选型、平台对比与安全治理决策专题**（共 `1100` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **551 个架构选型、平台对比与安全治理决策专题**（共 `1102` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 550 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 551 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（69 篇）
 
@@ -505,7 +505,7 @@
 | 542 | [航天国防出口管制技术数据智能体选型 FAQ：Pattern A（Azure Government + Purview ABAC + Managed HSM，推荐）vs Pattern B（archTIS/VERA 文档叠加）vs Pattern C（空气隔离孤岛）vs Pattern D（全球商用 RAG 后置遮罩反模式），覆盖 ITAR/EAR/CMMC 主权合规门禁](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.md) | [🇨🇳 中文](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.md) · [🇬🇧 EN](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.en.md) |
 | 550 | [代理行跨境清算 SWIFT CSCF 与 ISO 20022 支付修复机密计算智能体选型 FAQ：Pattern A（Confidential Enclave + Managed HSM + Entra 四眼审批，推荐）vs Pattern B（Bottomline / EastNets 托管平台）vs Pattern C（共享堡垒机人工修复）vs Pattern D（多租户公共 LLM 直改报文反模式），覆盖 OFAC 复筛、LAU 签名与 `<15 min` 截止窗口治理](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) | [🇨🇳 中文](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) · [🇬🇧 EN](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（68 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（69 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -579,6 +579,7 @@
 | 527 | [企业 AI Agent ROI 价值遥测与业务 KPI 归因选型 FAQ：Pattern A（Application Insights OTel Outcome Events + Fabric Eventhouse/Power BI 对照组归因 + Viva 隐私聚合遥测，推荐）vs Pattern B（Amplitude/Mixpanel 商业分析 + 数仓同步）vs Pattern C（季度人工问卷 + 财务表格汇总）vs Pattern D（Token/调用量看板直接等价 FTE 节省反模式），覆盖 7 天回开校验、隐私聚合 k>=10、方差审查与 CFO 签核门禁](enterprise-ai-agent-roi-value-telemetry-business-kpi-attribution-fabric-eventhouse-appinsights-foundry-vs-bi-surveys-vs-token-only-dashboards-selection-faq.md) | [🇨🇳 中文](enterprise-ai-agent-roi-value-telemetry-business-kpi-attribution-fabric-eventhouse-appinsights-foundry-vs-bi-surveys-vs-token-only-dashboards-selection-faq.md) · [🇬🇧 EN](enterprise-ai-agent-roi-value-telemetry-business-kpi-attribution-fabric-eventhouse-appinsights-foundry-vs-bi-surveys-vs-token-only-dashboards-selection-faq.en.md) |
 | 535 | [隐私保真合成评测数据集工厂选型 FAQ：Pattern A（Purview 去标识预过滤 + Foundry Simulator + 差分隐私与成员推断守卫，推荐）vs Pattern B（Gretel / MOSTLY AI 商业平台）vs Pattern C（自建 OSS SDV + 无约束改写）vs Pattern D（掩码生产日志直接复制反模式），覆盖预算阈值、轨迹契约、隐私签核与三年 TCO](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) | [🇨🇳 中文](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) · [🇬🇧 EN](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.en.md) |
 | 543 | [持续对抗红队与越狱发布门禁选型 FAQ：Pattern A（Foundry + PyRIT + Prompt Shields，推荐）vs Pattern B（Lakera / Mindgard 商业套件）vs Pattern C（Garak/Promptfoo 单轮扫描）vs Pattern D（年度渗透报告反模式），覆盖 OWASP 分类覆盖、ASR 阈值与并发配额门禁](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.md) | [🇨🇳 中文](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.md) · [🇬🇧 EN](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.en.md) |
+| 551 | [企业基座模型退役与零回归迁移工厂选型 FAQ：Pattern A（Azure AI Foundry 生命周期注册 + APIM Shadow + PTU 互换编排，推荐）vs Pattern B（Portkey / Martian 第三方网关）vs Pattern C（分散团队手工迁移）vs Pattern D（未固定别名自动升级或退役日盲切反模式），覆盖 JSON/Tool 契约一致性、黄金集回归、P99 预算与零停机治理](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.md) | [🇨🇳 中文](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.md) · [🇬🇧 EN](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（68 篇）
 
