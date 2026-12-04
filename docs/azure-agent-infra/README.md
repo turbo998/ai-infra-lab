@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（532 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（533 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **532 个架构选型、平台对比与安全治理决策专题**（共 `1064` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **533 个架构选型、平台对比与安全治理决策专题**（共 `1066` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 532 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 533 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（67 篇）
 
@@ -345,7 +345,7 @@
 | 524 | [企业级 Customer 360 个性化智能体数据平面选型 FAQ：Pattern A（Fabric OneLake Zero-Copy + Cosmos DiskANN + AI Search + Foundry Agent，推荐）vs Pattern B（Salesforce Data Cloud + Marketing Cloud Personalization）vs Pattern C（Segment CDP + 云数仓 + 独立向量库）vs Pattern D（夜间 T+1 批量 CSV + 未校验个性化反模式），覆盖同意/抑制门禁、画像新鲜度、库存约束、触达频控与 VIP 留存人审](enterprise-customer-360-personalization-agent-data-plane-fabric-onelake-cosmos-diskann-ai-search-vs-salesforce-data-cloud-vs-segment-cdp-selection-faq.md) | [🇨🇳 中文](enterprise-customer-360-personalization-agent-data-plane-fabric-onelake-cosmos-diskann-ai-search-vs-salesforce-data-cloud-vs-segment-cdp-selection-faq.md) · [🇬🇧 EN](enterprise-customer-360-personalization-agent-data-plane-fabric-onelake-cosmos-diskann-ai-search-vs-salesforce-data-cloud-vs-segment-cdp-selection-faq.en.md) |
 | 532 | [企业级产品 PIM 多语言目录增强与合规 RAG 选型 FAQ：Pattern A（Golden SKU 属性锁 + AI Search 本地法规语料 RAG + Foundry 多模态包装核验，推荐）vs Pattern B（Akeneo/Salsify 企业 PIM 原生 AI 套件）vs Pattern C（AKS 自建开源翻译与 VLM 批处理）vs Pattern D（自由文案生成 + 代理表格反模式），覆盖受监管主张拦截、规格漂移防护、多区域同步节流与三年 TCO](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.md) | [🇨🇳 中文](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.md) · [🇬🇧 EN](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.en.md) |
 
-### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（66 篇）
+### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（67 篇）
 
 > 涵盖 Microsoft Agent Framework (MAF) 演进、长周期审批编排（Durable Functions / Logic Apps / Temporal）、实时语音 WebRTC 与企业渠道接入。
 
@@ -417,6 +417,7 @@
 | 511 | [实时协同浏览 WebRTC 可视化支持智能体选型 FAQ：Pattern A（ACS 页签级流 + 预编码 DOM/Canvas 脱敏 + 非执行型激光覆盖层 + 客户点击确认令牌，推荐）vs Pattern B（整机远程接管）vs Pattern C（截图异步往返）vs Pattern D（未脱敏流与静默合成动作反模式），覆盖动作同意可追溯、越权防护与三年 TCO](live-cobrowse-webrtc-visual-support-agent-acs-dom-redaction-laser-overlay-click-confirm-vs-remote-desktop-takeover-vs-screenshot-upload-selection-faq.md) | [🇨🇳 中文](live-cobrowse-webrtc-visual-support-agent-acs-dom-redaction-laser-overlay-click-confirm-vs-remote-desktop-takeover-vs-screenshot-upload-selection-faq.md) · [🇬🇧 EN](live-cobrowse-webrtc-visual-support-agent-acs-dom-redaction-laser-overlay-click-confirm-vs-remote-desktop-takeover-vs-screenshot-upload-selection-faq.en.md) |
 | 517 | [企业应付账款三单匹配与收款到款财务运营智能体选型 FAQ：Pattern A（Azure AI Foundry + Azure AI Content Understanding + Durable Functions + APIM ERP MCP，推荐）vs Pattern B（UiPath/Automation Anywhere Agentic RPA）vs Pattern C（Power Automate + AI Builder + Copilot for Finance）vs Pattern D（无状态脚本直写 ERP 反模式），覆盖发票抽取置信度、差异容差、IBAN 变更防欺诈、SoD 审计与三年 TCO](enterprise-accounts-payable-invoice-order-to-cash-agent-foundry-cu-durable-erp-mcp-vs-uipath-agentic-rpa-vs-power-automate-selection-faq.md) | [🇨🇳 中文](enterprise-accounts-payable-invoice-order-to-cash-agent-foundry-cu-durable-erp-mcp-vs-uipath-agentic-rpa-vs-power-automate-selection-faq.md) · [🇬🇧 EN](enterprise-accounts-payable-invoice-order-to-cash-agent-foundry-cu-durable-erp-mcp-vs-uipath-agentic-rpa-vs-power-automate-selection-faq.en.md) |
 | 525 | [企业级人才招聘与结构化面试智能体选型 FAQ：Pattern A（Foundry + M365/Teams 结构化面试智能体 + APIM Workday/Greenhouse ATS MCP 网关 + Purview 盲筛与量表守卫，推荐）vs Pattern B（Eightfold / HireVue 商业招聘智能套件）vs Pattern C（Copilot Studio + Power Automate 基础 ATS 同步）vs Pattern D（未经审计原始简历提示词排序自动淘汰反模式），覆盖告知同意、公平门槛、偏差审计与签核链治理](enterprise-talent-acquisition-recruiting-interview-copilot-foundry-m365-teams-workday-greenhouse-mcp-vs-hirevue-eightfold-selection-faq.md) | [🇨🇳 中文](enterprise-talent-acquisition-recruiting-interview-copilot-foundry-m365-teams-workday-greenhouse-mcp-vs-hirevue-eightfold-selection-faq.md) · [🇬🇧 EN](enterprise-talent-acquisition-recruiting-interview-copilot-foundry-m365-teams-workday-greenhouse-mcp-vs-hirevue-eightfold-selection-faq.en.md) |
+| 533 | [董事会财务叙事多智能体工作台选型 FAQ：Pattern A（Fabric 认证语义指标锁 + Foundry 方差归因与桥接智能体 + M365 Copilot 董事会材料发布，推荐）vs Pattern B（ThoughtSpot/Tableau Pulse 商业 BI 叙事套件）vs Pattern C（自建 SQL + Python 幻灯片流水线）vs Pattern D（手工表格导出与无约束聊天拼装反模式），覆盖跨页对账偏差门禁、MNPI 边界与 Controller 签核链治理三年 TCO](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.md) | [🇨🇳 中文](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.md) · [🇬🇧 EN](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.en.md) |
 
 ### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（66 篇）
 
