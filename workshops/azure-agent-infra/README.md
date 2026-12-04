@@ -1,9 +1,9 @@
 # Azure AI Agent Infrastructure Playbook：从四层全栈架构、六大计算运行时到 AKSClaw 与 E2B on Azure 生产实践
 
-> 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[🧭 537 篇架构选型决策 FAQ (`../../docs/azure-agent-infra/README.md`)](../../docs/azure-agent-infra/README.md)** | **[🛠️ 客户工作坊手册 (`workshop-runbook.zh-CN.md`)](workshop-runbook.zh-CN.md)** | **[📊 7-Card 评测报告 (`test-report.md`)](test-report.md)** | **[🖥️ 交互式选型台 (`selector.html`)](selector.html)**
+> 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[🧭 538 篇架构选型决策 FAQ (`../../docs/azure-agent-infra/README.md`)](../../docs/azure-agent-infra/README.md)** | **[🛠️ 客户工作坊手册 (`workshop-runbook.zh-CN.md`)](workshop-runbook.zh-CN.md)** | **[📊 7-Card 评测报告 (`test-report.md`)](test-report.md)** | **[🖥️ 交互式选型台 (`selector.html`)](selector.html)**
 
 - **更新日期**：2026-10-18
-- **关联选型库计数**：`537 FAQs / 1074` 双语文档（对应 `docs/azure-agent-infra/`）
+- **关联选型库计数**：`538 FAQs / 1076` 双语文档（对应 `docs/azure-agent-infra/`）
 - **定位（Solution Architect 视角）**：面向 Cloud & AI Solution Architect 的全栈方案设计、平台选型权衡、代际算力实测对比、多租户零信任治理与客户现场落地手册（28 章全栈手册 + 23 套生产级 IaC 蓝图 + 确定性容量测算器）
 - **核心覆盖范围**：
   - **L1 Build（Agent Harness 编排层）**：Microsoft Agent Framework (MAF)、GitHub Copilot SDK、LangGraph / AutoGen / CrewAI、OpenClaw / Hermes、MCP & A2A 开放协议
@@ -566,10 +566,10 @@ sequenceDiagram
 
 | 排空策略与集群配比 (100,000 并发沙箱 · 256 台 `D96as_v7`) | On-Demand 基座 / Spot 节点 / 缓冲池 | 单节点待排空载荷 (`391` 沙箱) | ① 快照刷盘耗时 (Azure Boost 32Gbps) | ② HorizonDB Checkpoint 屏障 | ③ 保底热池批次恢复 (`4 × 132ms`) | **单节点总排空耗时** | **30s 抢占窗口安全性** | **月度算力总成本 (`USD/mo`)** | **净算力节省率** |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
-| **`60% Spot + 40% On-Demand` (增量脏页 + ZSTD 推荐)** | `102` 按需 + `154` Spot + `7` 缓冲 | **`5,255.0 MiB` (`13.4 MiB/sbx`)** | `1,663.0 ms` | `210.0 ms` | `528ms` | **`2.40 s`** | **✅ 安全 (`余量 27.6s`)** | **`$537,288 / mo`** | **`-40.6%`** |
+| **`60% Spot + 40% On-Demand` (增量脏页 + ZSTD 推荐)** | `102` 按需 + `154` Spot + `7` 缓冲 | **`5,255.0 MiB` (`13.4 MiB/sbx`)** | `1,663.0 ms` | `210.0 ms` | `528ms` | **`2.40 s`** | **✅ 安全 (`余量 27.6s`)** | **`$537288 / mo`** | **`-40.6%`** |
 | **`70% Spot + 30% On-Demand` (激进弹性挡)** | `77` 按需 + `179` Spot + `8` 缓冲 | **`5,255.0 MiB` (`13.4 MiB/sbx`)** | `1,663.0 ms` | `210.0 ms` | `528ms` | **`2.40 s`** | **✅ 安全 (`余量 27.6s`)** | **`$477,244 / mo`** | **`-47.2%`** |
 | `100% Pure On-Demand` (纯按需基线) | `256` 按需 + `0` Spot + `0` 缓冲 | — | — | — | — | `0.00 s` | ✅ 无抢占 | `$904,192 / mo` | `0.0%` |
-| `60% Spot` 但**未开启增量脏页 (全量 `2 GiB` RAM 转储反模式)** | `102` 按需 + `154` Spot + `7` 缓冲 | `800,768.0 MiB` (`2,048 MiB/sbx`) | `347,935.6 ms` | `210.0 ms` | `528ms` | **`348.67 s`** | **❌ 超时 11.6 倍 (会话丢失)** | `$537,288 / mo` | 不可用 |
+| `60% Spot` 但**未开启增量脏页 (全量 `2 GiB` RAM 转储反模式)** | `102` 按需 + `154` Spot + `7` 缓冲 | `800,768.0 MiB` (`2,048 MiB/sbx`) | `347,935.6 ms` | `210.0 ms` | `528ms` | **`348.67 s`** | **❌ 超时 11.6 倍 (会话丢失)** | `$537288 / mo` | 不可用 |
 
 ### 11.2 基于 `Entra Agent ID + Sponsor OID` 的双重身份计费分摊（Dual-Attribution Chargeback）与异常熔断
 
