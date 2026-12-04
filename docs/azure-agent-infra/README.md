@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（538 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（539 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **538 个架构选型、平台对比与安全治理决策专题**（共 `1076` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **539 个架构选型、平台对比与安全治理决策专题**（共 `1078` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 538 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 539 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（68 篇）
 
@@ -199,7 +199,7 @@
 | 530 | [工业视觉缺陷检测 VLM 边云协同服务选型 FAQ：Pattern A（边缘 TensorRT/ONNX 确定性反射 + 异步 Foundry VLM 升级，推荐）vs Pattern B（Cognex / LandingAI 商业视觉套件）vs Pattern C（100% 云端 Frontier VLM 帧流）vs Pattern D（静态阈值 + 未签核云端直连 PLC 停线反模式），覆盖 `<25ms` P99 产线动作、升级缓冲节流与三年 TCO](industrial-vision-defect-inspection-vlm-edge-cloud-serving-iot-ops-onnx-triton-foundry-vlm-vs-cognex-landingai-vs-cloud-only-vlm-selection-faq.md) | [🇨🇳 中文](industrial-vision-defect-inspection-vlm-edge-cloud-serving-iot-ops-onnx-triton-foundry-vlm-vs-cognex-landingai-vs-cloud-only-vlm-selection-faq.md) · [🇬🇧 EN](industrial-vision-defect-inspection-vlm-edge-cloud-serving-iot-ops-onnx-triton-foundry-vlm-vs-cognex-landingai-vs-cloud-only-vlm-selection-faq.en.md) |
 | 538 | [个性化推荐多阶段 Serving 选型 FAQ：Pattern A（Two-Tower + DiskANN Top-500 + Triton/ONNX Runtime Top-50 + SLM Top-12，推荐）vs Pattern B（Amazon Personalize / Vertex AI Search for Retail 托管 API）vs Pattern C（自研参数服务器 GPU 集群）vs Pattern D（纯大模型 listwise 直排反模式），覆盖 28,000 QPS、<45ms P99、断路器与三年 TCO](personalized-recommendation-two-tower-llm-reranking-serving-aks-triton-onnx-foundry-slm-vs-aws-personalize-vertex-recs-vs-pure-llm-listwise-selection-faq.md) | [🇨🇳 中文](personalized-recommendation-two-tower-llm-reranking-serving-aks-triton-onnx-foundry-slm-vs-aws-personalize-vertex-recs-vs-pure-llm-listwise-selection-faq.md) · [🇬🇧 EN](personalized-recommendation-two-tower-llm-reranking-serving-aks-triton-onnx-foundry-slm-vs-aws-personalize-vertex-recs-vs-pure-llm-listwise-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（67 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（68 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -272,6 +272,7 @@
 | 515 | [企业 IT 服务台与 JML 入离调转身份开通 Agent 选型 FAQ：Foundry Agent Service + APIM MCP Gateway + Entra ID Governance + Logic Apps 连接器（推荐）vs Copilot Studio 托管低代码方案 vs ServiceNow/Jira 原生 AI 套件 vs 开源自研点对点机器人，覆盖 OBO 最小权限、SoD 职责分离、履约时延、工单分流率与三年 TCO](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.md) | [🇨🇳 中文](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.md) · [🇬🇧 EN](enterprise-it-helpdesk-onboarding-agent-foundry-apim-mcp-entra-iga-vs-servicenow-now-assist-vs-copilot-studio-jira-rovo-selection-faq.en.md) |
 | 523 | [B2C 全渠道客服升级网关选型 FAQ：Pattern A（Foundry Agent Service + APIM 订单/退款 MCP 网关 + ACS + 现有 Helpdesk 双向同步，推荐）vs Pattern B（Zendesk AI / Intercom Fin 按解决量计费）vs Pattern C（Salesforce Service Cloud + Agentforce 全量 CRM 重构）vs Pattern D（未认证订单查询与盲目自动退款反模式），覆盖客户-订单绑定、退货窗口策略、退款欺诈节流与热上下文人工接管](b2c-omnichannel-customer-support-escalation-gateway-foundry-apim-acs-vs-zendesk-ai-intercom-fin-vs-salesforce-service-cloud-selection-faq.md) | [🇨🇳 中文](b2c-omnichannel-customer-support-escalation-gateway-foundry-apim-acs-vs-zendesk-ai-intercom-fin-vs-salesforce-service-cloud-selection-faq.md) · [🇬🇧 EN](b2c-omnichannel-customer-support-escalation-gateway-foundry-apim-acs-vs-zendesk-ai-intercom-fin-vs-salesforce-service-cloud-selection-faq.en.md) |
 | 531 | [B2B 电商目录定价库存 MCP 网关选型 FAQ：Pattern A（Entra B2B 声明绑定 APIM MCP 网关 + 确定性 ERP 合同价/ATP + 报价锁，推荐）vs Pattern B（commercetools / Salesforce B2B 原生 AI 套件）vs Pattern C（前台 GraphQL/BFF 直连智能体）vs Pattern D（缓存价库存向量检索自动下单反模式），覆盖跨账户价盘隔离、实时 ATP 承诺与毛利底线治理三年 TCO](b2b-ecommerce-catalog-pricing-inventory-mcp-gateway-apim-dynamics-shopify-sap-vs-commercetools-native-ai-vs-graphql-direct-selection-faq.md) | [🇨🇳 中文](b2b-ecommerce-catalog-pricing-inventory-mcp-gateway-apim-dynamics-shopify-sap-vs-commercetools-native-ai-vs-graphql-direct-selection-faq.md) · [🇬🇧 EN](b2b-ecommerce-catalog-pricing-inventory-mcp-gateway-apim-dynamics-shopify-sap-vs-commercetools-native-ai-vs-graphql-direct-selection-faq.en.md) |
+| 539 | [企业差旅报销与合规审计选型 FAQ：Pattern A（Content Understanding + APIM OBO MCP + SAP Concur/ERP + Amex 对账，推荐）vs Pattern B（Navan / Expensify 一体化 SaaS）vs Pattern C（直连脚本 + 基础 OCR）vs Pattern D（小额盲批抽样反模式），覆盖 FCPA 升级、重复票据拦截与三年 TCO](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) | [🇨🇳 中文](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) · [🇬🇧 EN](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（67 篇）
 
