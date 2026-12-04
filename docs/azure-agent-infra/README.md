@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（555 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（556 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **555 个架构选型、平台对比与安全治理决策专题**（共 `1110` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **556 个架构选型、平台对比与安全治理决策专题**（共 `1112` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 555 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 556 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（70 篇）
 
@@ -280,7 +280,7 @@
 | 547 | [跨境关务 HTS 归类与原产地判定智能体选型 FAQ：Pattern A（APIM MCP + SAP GTS + ACE 推荐）vs Pattern B（Avalara / Descartes）vs Pattern C（人工经纪+表格）vs Pattern D（无约束直连申报反模式），覆盖 USMCA RVC、关务风险阻断与审计证据闭环](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.md) | [🇨🇳 中文](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.md) · [🇬🇧 EN](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.en.md) |
 | 555 | [汽车 Catena-X 主权数据空间选型 FAQ：Pattern A（APIM + Eclipse EDC + ODRL + Entra Verified ID + AAS 守卫，推荐）vs Pattern B（Cofinity-X / SiGREEN 托管商业套件）vs Pattern C（季度 Excel 门户）vs Pattern D（跨企原始 ERP/PLM 直连反模式），覆盖 PCF 主数据占比、电池护照双签批与三年 TCO](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.md) | [🇨🇳 中文](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.md) · [🇬🇧 EN](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（69 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（70 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -355,6 +355,7 @@
 | 532 | [企业级产品 PIM 多语言目录增强与合规 RAG 选型 FAQ：Pattern A（Golden SKU 属性锁 + AI Search 本地法规语料 RAG + Foundry 多模态包装核验，推荐）vs Pattern B（Akeneo/Salsify 企业 PIM 原生 AI 套件）vs Pattern C（AKS 自建开源翻译与 VLM 批处理）vs Pattern D（自由文案生成 + 代理表格反模式），覆盖受监管主张拦截、规格漂移防护、多区域同步节流与三年 TCO](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.md) | [🇨🇳 中文](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.md) · [🇬🇧 EN](enterprise-product-pim-multilingual-catalog-enrichment-rag-foundry-ai-search-cosmos-vs-akeneo-salsify-ai-vs-manual-spreadsheet-selection-faq.en.md) |
 | 540 | [企业 CLM 合同红线与条款回退选型 FAQ：Pattern A（Foundry + Azure AI Search + Cosmos DB + Word OOXML Track Changes，推荐）vs Pattern B（Ironclad / Icertis 商业 CLM）vs Pattern C（通用向量聊天）vs Pattern D（自由 LLM 改写反模式），覆盖 DPA 豁免升级与责任上限门禁](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.md) | [🇨🇳 中文](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.md) · [🇬🇧 EN](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.en.md) |
 | 548 | [跨国税务转让定价与 OECD Pillar Two 工作底稿智能体选型 FAQ：Pattern A（Microsoft Fabric + Azure AI Search + Foundry 推荐）vs Pattern B（Thomson Reuters ONESOURCE / Vertex）vs Pattern C（区域顾问 + Excel 孤岛）vs Pattern D（无约束 LLM 直算直报反模式），覆盖 GloBE ETR 复算、Top-up Tax 风险阈值与审计引用闭环](multinational-tax-transfer-pricing-oecd-pillar-two-workpaper-rag-fabric-ai-search-foundry-vs-thomson-reuters-onesource-vertex-vs-excel-silo-selection-faq.md) | [🇨🇳 中文](multinational-tax-transfer-pricing-oecd-pillar-two-workpaper-rag-fabric-ai-search-foundry-vs-thomson-reuters-onesource-vertex-vs-excel-silo-selection-faq.md) · [🇬🇧 EN](multinational-tax-transfer-pricing-oecd-pillar-two-workpaper-rag-fabric-ai-search-foundry-vs-thomson-reuters-onesource-vertex-vs-excel-silo-selection-faq.en.md) |
+| 556 | [流程工业 DEXPI P&ID 拓扑与 LOTO 隔离边界 Graph-RAG 选型 FAQ：Pattern A（DEXPI + Gremlin + Azure AI Search + 确定性守卫，推荐）vs Pattern B（AVEVA / SmartPlant 商业工程平台）vs Pattern C（平面 OCR PDF 向量检索）vs Pattern D（无拓扑治理图像直出反模式），覆盖跨页 OPC 连续性、DBB 校核、PTW 双签批与三年 TCO](process-plant-pid-dexpi-valve-line-topology-loto-isolation-graph-rag-ai-search-cosmos-gremlin-foundry-vs-aveva-hexagon-smartplant-vs-flat-pdf-rag-selection-faq.md) | [🇨🇳 中文](process-plant-pid-dexpi-valve-line-topology-loto-isolation-graph-rag-ai-search-cosmos-gremlin-foundry-vs-aveva-hexagon-smartplant-vs-flat-pdf-rag-selection-faq.md) · [🇬🇧 EN](process-plant-pid-dexpi-valve-line-topology-loto-isolation-graph-rag-ai-search-cosmos-gremlin-foundry-vs-aveva-hexagon-smartplant-vs-flat-pdf-rag-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（69 篇）
 
