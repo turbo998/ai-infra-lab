@@ -1,9 +1,9 @@
 # Azure AI Agent Infrastructure Playbook：从四层全栈架构、六大计算运行时到 AKSClaw 与 E2B on Azure 生产实践
 
-> 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[🧭 533 篇架构选型决策 FAQ (`../../docs/azure-agent-infra/README.md`)](../../docs/azure-agent-infra/README.md)** | **[🛠️ 客户工作坊手册 (`workshop-runbook.zh-CN.md`)](workshop-runbook.zh-CN.md)** | **[📊 7-Card 评测报告 (`test-report.md`)](test-report.md)** | **[🖥️ 交互式选型台 (`selector.html`)](selector.html)**
+> 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[🧭 534 篇架构选型决策 FAQ (`../../docs/azure-agent-infra/README.md`)](../../docs/azure-agent-infra/README.md)** | **[🛠️ 客户工作坊手册 (`workshop-runbook.zh-CN.md`)](workshop-runbook.zh-CN.md)** | **[📊 7-Card 评测报告 (`test-report.md`)](test-report.md)** | **[🖥️ 交互式选型台 (`selector.html`)](selector.html)**
 
 - **更新日期**：2026-10-18
-- **关联选型库计数**：`533 FAQs / 1066` 双语文档（对应 `docs/azure-agent-infra/`）
+- **关联选型库计数**：`534 FAQs / 1068` 双语文档（对应 `docs/azure-agent-infra/`）
 - **定位（Solution Architect 视角）**：面向 Cloud & AI Solution Architect 的全栈方案设计、平台选型权衡、代际算力实测对比、多租户零信任治理与客户现场落地手册（28 章全栈手册 + 23 套生产级 IaC 蓝图 + 确定性容量测算器）
 - **核心覆盖范围**：
   - **L1 Build（Agent Harness 编排层）**：Microsoft Agent Framework (MAF)、GitHub Copilot SDK、LangGraph / AutoGen / CrewAI、OpenClaw / Hermes、MCP & A2A 开放协议
@@ -359,7 +359,7 @@ sequenceDiagram
 | Azure VM SKU | 处理器代际与核心架构 | 规格 (vCPU / RAM) | Base Sandbox 启动延迟 | Code-Interpreter V1 启动延迟 | 按量付费价格参考 (Linux) | 架构评测结论 |
 |---|---|---|---:|---:|---|---|
 | **`Standard_D96as_v7`** | **5th Gen AMD EPYC 9005 (Turin, 最高 4.5GHz) + Azure Boost** | 96 vCPU / 384 GiB | **`108 ms`** 🏆 | **`132 ms`** 🏆 | 待区域全面 GA 公布 | **全场最优**：相比上代 AMD v6 提速 **54.8% / 48.2%**，相比 Intel v6 提速 **6.9% / 17.0%** |
-| **`Standard_D96s_v6`** | 4th Gen Intel Xeon Platinum 8473C (Emerald Rapids) | 96 vCPU / 384 GiB | `116 ms` | `159 ms` | `$4.838 / hr`<br>(`$3,533 / mo` @ 730h) | 性能稳健，可作为 v7 尚未覆盖区域的生产主力机型 |
+| **`Standard_D96s_v6`** | 4th Gen Intel Xeon Platinum 8473C (Emerald Rapids) | 96 vCPU / 384 GiB | `116 ms` | `159 ms` | `$4.838 / hr`<br>(`$3,534 / mo` @ 730h) | 性能稳健，可作为 v7 尚未覆盖区域的生产主力机型 |
 | **`Standard_D96as_v6`** | 4th Gen AMD EPYC 9V74 (Genoa) | 96 vCPU / 384 GiB | `239 ms` | `255 ms` | 见区域价表 | UFFD/NBD 密集页中断下延迟显著偏高，建议直接升级至 **v7** |
 
 **为什么 `Dasv7 / Easv7` 对高密 MicroVM 沙箱具有决定性优势（Slide 18）？**
