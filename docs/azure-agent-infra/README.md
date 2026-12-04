@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（535 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（536 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **535 个架构选型、平台对比与安全治理决策专题**（共 `1070` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **536 个架构选型、平台对比与安全治理决策专题**（共 `1072` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 535 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 536 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（67 篇）
 
@@ -567,7 +567,7 @@
 | 527 | [企业 AI Agent ROI 价值遥测与业务 KPI 归因选型 FAQ：Pattern A（Application Insights OTel Outcome Events + Fabric Eventhouse/Power BI 对照组归因 + Viva 隐私聚合遥测，推荐）vs Pattern B（Amplitude/Mixpanel 商业分析 + 数仓同步）vs Pattern C（季度人工问卷 + 财务表格汇总）vs Pattern D（Token/调用量看板直接等价 FTE 节省反模式），覆盖 7 天回开校验、隐私聚合 k>=10、方差审查与 CFO 签核门禁](enterprise-ai-agent-roi-value-telemetry-business-kpi-attribution-fabric-eventhouse-appinsights-foundry-vs-bi-surveys-vs-token-only-dashboards-selection-faq.md) | [🇨🇳 中文](enterprise-ai-agent-roi-value-telemetry-business-kpi-attribution-fabric-eventhouse-appinsights-foundry-vs-bi-surveys-vs-token-only-dashboards-selection-faq.md) · [🇬🇧 EN](enterprise-ai-agent-roi-value-telemetry-business-kpi-attribution-fabric-eventhouse-appinsights-foundry-vs-bi-surveys-vs-token-only-dashboards-selection-faq.en.md) |
 | 535 | [隐私保真合成评测数据集工厂选型 FAQ：Pattern A（Purview 去标识预过滤 + Foundry Simulator + 差分隐私与成员推断守卫，推荐）vs Pattern B（Gretel / MOSTLY AI 商业平台）vs Pattern C（自建 OSS SDV + 无约束改写）vs Pattern D（掩码生产日志直接复制反模式），覆盖预算阈值、轨迹契约、隐私签核与三年 TCO](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) | [🇨🇳 中文](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) · [🇬🇧 EN](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（66 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（67 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -639,3 +639,4 @@
 | 505 | [企业 Coding Agent PR 合并队列选型 FAQ：Pattern A（分区推测批 + 递归二分剔毒 + AKS ARC Kata Runner + 构建图分片）vs Pattern B（单车道串行 Rebase-and-Test）vs Pattern C（预检后直合主干 + 事后回滚机器人）vs Pattern D（仅启用 up-to-date 保护导致 `O(N^2)` 重算风暴），覆盖吞吐上限、每 PR 计算放大、主干逃逸率、遥测容量与三年 TCO](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.md) | [🇨🇳 中文](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.md) · [🇬🇧 EN](coding-agent-pr-merge-queue-speculative-batch-bisect-aks-arc-runners-vs-serial-rebase-vs-trunk-revert-selection-faq.en.md) |
 | 520 | [企业级零停机数据库 Schema 迁移智能体选型 FAQ：Pattern A（Azure Database for PostgreSQL Flexible Server + Expand-Contract Pipeline + PITR 影子干跑 + 锁超时门禁，推荐）vs Pattern B（Bytebase Enterprise / Liquibase Pro）vs Pattern C（维护窗停机 + 手工 DBA 脚本）vs Pattern D（Coding Agent/ORM 直接无边界生产 DDL 反模式），覆盖 `lock_timeout` 边界、并发索引策略、复制延迟节流、DBA 签核与三年 TCO](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.md) | [🇨🇳 中文](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.md) · [🇬🇧 EN](zero-downtime-database-schema-migration-agent-postgres-expand-contract-lock-timeout-gate-vs-direct-ddl-vs-maintenance-downtime-selection-faq.en.md) |
 | 528 | [多业务单元 AI Agent CoE 与 Landing Zone 平台选型 FAQ：Pattern A（ALZ Hub-and-Spoke + 中央 APIM AI Gateway + 共享 PTU 池 + 联邦 BU Foundry 项目 + GitHub/Bicep 黄金模板，推荐）vs Pattern B（每 BU 独立订阅与独立供应商栈）vs Pattern C（单一共享 Monolith 工作区无 BU 隔离）vs Pattern D（封闭单供应商 Agent PaaS 锁定反模式），覆盖跨 BU 隔离、配额与溢出门禁、ARB Tier-1 审查与三年 TCO](multi-business-unit-ai-agent-center-of-excellence-landing-zone-foundry-hub-apim-alz-bicep-vs-isolated-bu-accounts-vs-single-monolith-selection-faq.md) | [🇨🇳 中文](multi-business-unit-ai-agent-center-of-excellence-landing-zone-foundry-hub-apim-alz-bicep-vs-isolated-bu-accounts-vs-single-monolith-selection-faq.md) · [🇬🇧 EN](multi-business-unit-ai-agent-center-of-excellence-landing-zone-foundry-hub-apim-alz-bicep-vs-isolated-bu-accounts-vs-single-monolith-selection-faq.en.md) |
+| 536 | [云工作负载智能降配与 IaC 优先 FinOps 治理选型 FAQ：Pattern A（Azure Advisor + Resource Graph + FOCUS + Bicep/Terraform what-if PR，推荐）vs Pattern B（Turbonomic / CAST AI 商业优化套件）vs Pattern C（命令式自动降配脚本）vs Pattern D（季度 CSV 人工推进反模式），覆盖承诺偏移、SLO 余量、并发队列门禁与三年 TCO](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.md) | [🇨🇳 中文](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.md) · [🇬🇧 EN](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.en.md) |
