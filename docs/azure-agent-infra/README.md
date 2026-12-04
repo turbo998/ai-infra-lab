@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（548 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（549 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **548 个架构选型、平台对比与安全治理决策专题**（共 `1096` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **549 个架构选型、平台对比与安全治理决策专题**（共 `1098` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 548 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 549 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（69 篇）
 
@@ -353,7 +353,7 @@
 | 540 | [企业 CLM 合同红线与条款回退选型 FAQ：Pattern A（Foundry + Azure AI Search + Cosmos DB + Word OOXML Track Changes，推荐）vs Pattern B（Ironclad / Icertis 商业 CLM）vs Pattern C（通用向量聊天）vs Pattern D（自由 LLM 改写反模式），覆盖 DPA 豁免升级与责任上限门禁](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.md) | [🇨🇳 中文](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.md) · [🇬🇧 EN](enterprise-clm-contract-redlining-playbook-fallback-rag-foundry-ai-search-word-addin-vs-ironclad-icertis-ai-vs-unconstrained-llm-edit-selection-faq.en.md) |
 | 548 | [跨国税务转让定价与 OECD Pillar Two 工作底稿智能体选型 FAQ：Pattern A（Microsoft Fabric + Azure AI Search + Foundry 推荐）vs Pattern B（Thomson Reuters ONESOURCE / Vertex）vs Pattern C（区域顾问 + Excel 孤岛）vs Pattern D（无约束 LLM 直算直报反模式），覆盖 GloBE ETR 复算、Top-up Tax 风险阈值与审计引用闭环](multinational-tax-transfer-pricing-oecd-pillar-two-workpaper-rag-fabric-ai-search-foundry-vs-thomson-reuters-onesource-vertex-vs-excel-silo-selection-faq.md) | [🇨🇳 中文](multinational-tax-transfer-pricing-oecd-pillar-two-workpaper-rag-fabric-ai-search-foundry-vs-thomson-reuters-onesource-vertex-vs-excel-silo-selection-faq.md) · [🇬🇧 EN](multinational-tax-transfer-pricing-oecd-pillar-two-workpaper-rag-fabric-ai-search-foundry-vs-thomson-reuters-onesource-vertex-vs-excel-silo-selection-faq.en.md) |
 
-### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（68 篇）
+### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（69 篇）
 
 > 涵盖 Microsoft Agent Framework (MAF) 演进、长周期审批编排（Durable Functions / Logic Apps / Temporal）、实时语音 WebRTC 与企业渠道接入。
 
@@ -427,6 +427,7 @@
 | 525 | [企业级人才招聘与结构化面试智能体选型 FAQ：Pattern A（Foundry + M365/Teams 结构化面试智能体 + APIM Workday/Greenhouse ATS MCP 网关 + Purview 盲筛与量表守卫，推荐）vs Pattern B（Eightfold / HireVue 商业招聘智能套件）vs Pattern C（Copilot Studio + Power Automate 基础 ATS 同步）vs Pattern D（未经审计原始简历提示词排序自动淘汰反模式），覆盖告知同意、公平门槛、偏差审计与签核链治理](enterprise-talent-acquisition-recruiting-interview-copilot-foundry-m365-teams-workday-greenhouse-mcp-vs-hirevue-eightfold-selection-faq.md) | [🇨🇳 中文](enterprise-talent-acquisition-recruiting-interview-copilot-foundry-m365-teams-workday-greenhouse-mcp-vs-hirevue-eightfold-selection-faq.md) · [🇬🇧 EN](enterprise-talent-acquisition-recruiting-interview-copilot-foundry-m365-teams-workday-greenhouse-mcp-vs-hirevue-eightfold-selection-faq.en.md) |
 | 533 | [董事会财务叙事多智能体工作台选型 FAQ：Pattern A（Fabric 认证语义指标锁 + Foundry 方差归因与桥接智能体 + M365 Copilot 董事会材料发布，推荐）vs Pattern B（ThoughtSpot/Tableau Pulse 商业 BI 叙事套件）vs Pattern C（自建 SQL + Python 幻灯片流水线）vs Pattern D（手工表格导出与无约束聊天拼装反模式），覆盖跨页对账偏差门禁、MNPI 边界与 Controller 签核链治理三年 TCO](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.md) | [🇨🇳 中文](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.md) · [🇬🇧 EN](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.en.md) |
 | 541 | [企业 IT CAB 发布就绪与爆炸半径多智能体治理选型 FAQ：Pattern A（Foundry + ServiceNow + GitHub Actions + Azure Monitor，推荐）vs Pattern B（Harness / LaunchDarkly 商业套件）vs Pattern C（静态清单）vs Pattern D（手工橡皮图章 CAB 反模式），覆盖 SOX 职责分离与错误预算门禁](enterprise-it-cab-release-readiness-blast-radius-multi-agent-foundry-github-servicenow-monitor-vs-harness-launchdarkly-vs-rubber-stamp-cab-selection-faq.md) | [🇨🇳 中文](enterprise-it-cab-release-readiness-blast-radius-multi-agent-foundry-github-servicenow-monitor-vs-harness-launchdarkly-vs-rubber-stamp-cab-selection-faq.md) · [🇬🇧 EN](enterprise-it-cab-release-readiness-blast-radius-multi-agent-foundry-github-servicenow-monitor-vs-harness-launchdarkly-vs-rubber-stamp-cab-selection-faq.en.md) |
+| 549 | [全球多国家薪酬、工时考勤与集体协议预放款审计多智能体选型 FAQ：Pattern A（Azure AI Foundry + Durable Functions + Workday/ADP GlobalView，推荐）vs Pattern B（Deel / Papaya Global）vs Pattern C（人工抽查 + 事后 retro）vs Pattern D（无约束 LLM 直改 ACH/SEPA 资金文件反模式），覆盖 FLSA 加班重算、CBA 合规门禁与资金锁窗前差异阻断](global-payroll-time-attendance-collective-bargaining-compliance-multi-agent-workday-adp-foundry-vs-deel-papaya-ai-vs-manual-payroll-retro-selection-faq.md) | [🇨🇳 中文](global-payroll-time-attendance-collective-bargaining-compliance-multi-agent-workday-adp-foundry-vs-deel-papaya-ai-vs-manual-payroll-retro-selection-faq.md) · [🇬🇧 EN](global-payroll-time-attendance-collective-bargaining-compliance-multi-agent-workday-adp-foundry-vs-deel-papaya-ai-vs-manual-payroll-retro-selection-faq.en.md) |
 
 ### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（68 篇）
 
