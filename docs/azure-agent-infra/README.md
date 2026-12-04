@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（541 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（542 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **541 个架构选型、平台对比与安全治理决策专题**（共 `1082` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **542 个架构选型、平台对比与安全治理决策专题**（共 `1084` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 541 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 542 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（68 篇）
 
@@ -424,7 +424,7 @@
 | 533 | [董事会财务叙事多智能体工作台选型 FAQ：Pattern A（Fabric 认证语义指标锁 + Foundry 方差归因与桥接智能体 + M365 Copilot 董事会材料发布，推荐）vs Pattern B（ThoughtSpot/Tableau Pulse 商业 BI 叙事套件）vs Pattern C（自建 SQL + Python 幻灯片流水线）vs Pattern D（手工表格导出与无约束聊天拼装反模式），覆盖跨页对账偏差门禁、MNPI 边界与 Controller 签核链治理三年 TCO](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.md) | [🇨🇳 中文](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.md) · [🇬🇧 EN](executive-board-briefing-financial-narrative-copilot-m365-fabric-foundry-verified-metrics-vs-thoughtspot-tableau-pulse-vs-slide-copy-selection-faq.en.md) |
 | 541 | [企业 IT CAB 发布就绪与爆炸半径多智能体治理选型 FAQ：Pattern A（Foundry + ServiceNow + GitHub Actions + Azure Monitor，推荐）vs Pattern B（Harness / LaunchDarkly 商业套件）vs Pattern C（静态清单）vs Pattern D（手工橡皮图章 CAB 反模式），覆盖 SOX 职责分离与错误预算门禁](enterprise-it-cab-release-readiness-blast-radius-multi-agent-foundry-github-servicenow-monitor-vs-harness-launchdarkly-vs-rubber-stamp-cab-selection-faq.md) | [🇨🇳 中文](enterprise-it-cab-release-readiness-blast-radius-multi-agent-foundry-github-servicenow-monitor-vs-harness-launchdarkly-vs-rubber-stamp-cab-selection-faq.md) · [🇬🇧 EN](enterprise-it-cab-release-readiness-blast-radius-multi-agent-foundry-github-servicenow-monitor-vs-harness-launchdarkly-vs-rubber-stamp-cab-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（67 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（68 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -497,6 +497,7 @@
 | 518 | [企业第三方供应商风险（TPRM）安全问卷智能体选型 FAQ：Pattern A（Foundry Agent + AI Search 证据金库 + Purview 标签水印门禁 + Entra B2B 外部信任门户，推荐）vs Pattern B（OneTrust/Whistic/SecurityScorecard）vs Pattern C（M365 Copilot + SharePoint + Purview DLP）vs Pattern D（共享提示词 + 无水印邮件外发反模式），覆盖 NDA 门禁、证据时效、高风险条款升级与三年 TCO](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.md) | [🇨🇳 中文](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.md) · [🇬🇧 EN](third-party-vendor-risk-tprm-security-questionnaire-agent-foundry-purview-entra-b2b-vs-onetrust-whistic-vs-m365-copilot-selection-faq.en.md) |
 | 526 | [金融机构 KYC/AML/EDD 开户治理智能体选型 FAQ：Pattern A（Foundry Agent + Content Understanding + AI Search 制裁实体图谱 + Purview + Confidential Ledger，推荐）vs Pattern B（Actimize / Moody's 商业 CLM 套件）vs Pattern C（离岸 BPO + OCR + 规则脚本）vs Pattern D（公共网页搜索 LLM 直出摘要反模式），覆盖权威注册源认证、UBO 穿透阈值、制裁拦截、配额节流与 MLRO 四眼复核](financial-kyc-aml-edd-onboarding-agent-governance-foundry-cu-purview-confidential-ledger-vs-actimize-moodys-kyc-vs-manual-bpo-selection-faq.md) | [🇨🇳 中文](financial-kyc-aml-edd-onboarding-agent-governance-foundry-cu-purview-confidential-ledger-vs-actimize-moodys-kyc-vs-manual-bpo-selection-faq.md) · [🇬🇧 EN](financial-kyc-aml-edd-onboarding-agent-governance-foundry-cu-purview-confidential-ledger-vs-actimize-moodys-kyc-vs-manual-bpo-selection-faq.en.md) |
 | 534 | [企业法律保全与 eDiscovery 诉讼留存智能体选型 FAQ：Pattern A（Purview Custodian Hold + Immutable Blob WORM + Confidential Ledger，推荐）vs Pattern B（RelativityOne / Everlaw 商业平台批量导入）vs Pattern C（自建导出脚本 + 可变存储）vs Pattern D（滚动 TTL + 传票后人工打包反模式），覆盖 FRCP 37(e) 风险抑制、链路证明与双律师签核三年 TCO](enterprise-legal-hold-ediscovery-litigation-preservation-agent-purview-ediscovery-confidential-ledger-cosmos-vs-relativity-everlaw-vs-manual-export-selection-faq.md) | [🇨🇳 中文](enterprise-legal-hold-ediscovery-litigation-preservation-agent-purview-ediscovery-confidential-ledger-cosmos-vs-relativity-everlaw-vs-manual-export-selection-faq.md) · [🇬🇧 EN](enterprise-legal-hold-ediscovery-litigation-preservation-agent-purview-ediscovery-confidential-ledger-cosmos-vs-relativity-everlaw-vs-manual-export-selection-faq.en.md) |
+| 542 | [航天国防出口管制技术数据智能体选型 FAQ：Pattern A（Azure Government + Purview ABAC + Managed HSM，推荐）vs Pattern B（archTIS/VERA 文档叠加）vs Pattern C（空气隔离孤岛）vs Pattern D（全球商用 RAG 后置遮罩反模式），覆盖 ITAR/EAR/CMMC 主权合规门禁](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.md) | [🇨🇳 中文](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.md) · [🇬🇧 EN](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（67 篇）
 
