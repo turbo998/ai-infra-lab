@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（552 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（553 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **552 个架构选型、平台对比与安全治理决策专题**（共 `1104` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **553 个架构选型、平台对比与安全治理决策专题**（共 `1106` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,9 +41,9 @@
 
 ---
 
-## 三、全量 552 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 553 篇架构选型决策指南分类索引（8 大架构域）
 
-### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（69 篇）
+### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（70 篇）
 
 > 解决“Agent 代码跑在哪里、不可信代码与 GUI 操作如何硬件级隔离、Spot/预留算力如何弹性供给”的核心底座选型。
 
@@ -123,6 +123,7 @@
 | 529 | [生物制药 Cheminformatics 分子对接智能体沙箱选型 FAQ：Pattern A（Azure AI Foundry + 零外连 CPU Airlock + Burst GPU Docking 池 + MedChem 下单签核，推荐）vs Pattern B（Schrödinger LiveDesign + Glide/FEP+ 商业套件）vs Pattern C（常驻 GPU 工作站 VM + 手工流水线）vs Pattern D（共享 JupyterHub + 未验证分子直连 CRO 反模式），覆盖 RDKit 价态与 PAINS 门禁、生物安全拦截、批量对接节流与三年 TCO](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.md) | [🇨🇳 中文](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.md) · [🇬🇧 EN](biopharma-cheminformatics-molecular-docking-agent-sandbox-aks-kata-rdkit-gpu-bionemo-vs-schrodinger-live-design-vs-shared-jupyter-selection-faq.en.md) |
 | 537 | [地质采矿与储层模拟智能体沙箱选型 FAQ：Pattern A（Azure AI Foundry + 临时 HBv4 MPI 沙箱 + OPM Flow 预筛 + FlexLM 商业求解座席气闸，推荐）vs Pattern B（SLB Delfi / DecisionSpace 商业云）vs Pattern C（常驻 HPC VM + 直连 FlexLM）vs Pattern D（纯神经外推反模式），覆盖 PRMS 报送、守恒误差、断裂裕度与三年 TCO](geotechnical-mining-reservoir-simulation-agent-sandbox-aks-hbv4-opm-eclipse-license-airlock-vs-slb-delfi-cloud-vs-persistent-hpc-vm-selection-faq.md) | [🇨🇳 中文](geotechnical-mining-reservoir-simulation-agent-sandbox-aks-hbv4-opm-eclipse-license-airlock-vs-slb-delfi-cloud-vs-persistent-hpc-vm-selection-faq.md) · [🇬🇧 EN](geotechnical-mining-reservoir-simulation-agent-sandbox-aks-hbv4-opm-eclipse-license-airlock-vs-slb-delfi-cloud-vs-persistent-hpc-vm-selection-faq.en.md) |
 | 545 | [汽车与风机气动 CFD 智能体求解沙箱选型 FAQ：Pattern A（AKS HBv4 + OpenFOAM + Ansys Fluent token airlock，推荐）vs Pattern B（Rescale / SimScale SaaS）vs Pattern C（固定工作站农场）vs Pattern D（共享 NFS 无门禁直跑反模式），覆盖 TISAX 隔离、网格质量门禁与三年 TCO](automotive-aerodynamics-cfd-meshing-solver-agent-sandbox-aks-hbv4-openfoam-ansys-fluent-airlock-vs-rescale-simscale-vs-shared-workstation-selection-faq.md) | [🇨🇳 中文](automotive-aerodynamics-cfd-meshing-solver-agent-sandbox-aks-hbv4-openfoam-ansys-fluent-airlock-vs-rescale-simscale-vs-shared-workstation-selection-faq.md) · [🇬🇧 EN](automotive-aerodynamics-cfd-meshing-solver-agent-sandbox-aks-hbv4-openfoam-ansys-fluent-airlock-vs-rescale-simscale-vs-shared-workstation-selection-faq.en.md) |
+| 553 | [生物制药 GxP 临床生物统计验证沙箱选型 FAQ：Pattern A（Digest 固定 AKS/AML GxP 沙箱 + CDISC WORM 留痕 + 双程序 QC 守卫，推荐）vs Pattern B（Posit / SAS Viya 商业 SCE）vs Pattern C（VDI/笔记本手工 QC）vs Pattern D（联网动态安装与揭盲风险反模式），覆盖 21 CFR Part 11 电子签名、锁库门禁与三年 TCO](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.md) | [🇨🇳 中文](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.md) · [🇬🇧 EN](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.en.md) |
 
 ### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（69 篇）
 
