@@ -6,7 +6,7 @@
 
 ## 1) Executive Summary + Key Platform Capabilities & Official References
 
-本指南聚焦多区域 Agent 的联合韧性演练：AOAI PTU 429 棕断 + Cosmos DB 区域故障转移 + AKS/ACA 沙箱故障注入并发发生时，系统是否仍满足 SLO。
+本指南聚焦多区域 Agent 的联合韧性演练与稳定性验证：AOAI PTU 429 棕断 + Cosmos DB 区域故障转移 + AKS/ACA 沙箱故障注入并发发生时，系统是否仍满足 SLO。
 
 核心结论：
 - 单一组件恢复并不代表端到端恢复；
