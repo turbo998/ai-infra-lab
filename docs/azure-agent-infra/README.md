@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（561 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（562 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **561 个架构选型、平台对比与安全治理决策专题**（共 `1122` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **562 个架构选型、平台对比与安全治理决策专题**（共 `1124` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 561 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 562 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（71 篇）
 
@@ -126,7 +126,7 @@
 | 553 | [生物制药 GxP 临床生物统计验证沙箱选型 FAQ：Pattern A（Digest 固定 AKS/AML GxP 沙箱 + CDISC WORM 留痕 + 双程序 QC 守卫，推荐）vs Pattern B（Posit / SAS Viya 商业 SCE）vs Pattern C（VDI/笔记本手工 QC）vs Pattern D（联网动态安装与揭盲风险反模式），覆盖 21 CFR Part 11 电子签名、锁库门禁与三年 TCO](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.md) | [🇨🇳 中文](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.md) · [🇬🇧 EN](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.en.md) |
 | 561 | [生物制药蛋白设计 GPU 沙箱与合成前生物安全闸门选型 FAQ：Route A（AKS ND H200 v5 + Kata + Managed Lustre + IGSC Airlock，推荐）vs Route B（Cradle / LatchBio）vs Route C（Shared Slurm + 非隔离 Conda）vs Route D（未筛查直连合成反模式），覆盖 CDR 序列主权、OpenMM/GROMACS 定制与三年 TCO](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.md) | [🇨🇳 中文](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.md) · [🇬🇧 EN](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（70 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（71 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -203,6 +203,7 @@
 | 538 | [个性化推荐多阶段 Serving 选型 FAQ：Pattern A（Two-Tower + DiskANN Top-500 + Triton/ONNX Runtime Top-50 + SLM Top-12，推荐）vs Pattern B（Amazon Personalize / Vertex AI Search for Retail 托管 API）vs Pattern C（自研参数服务器 GPU 集群）vs Pattern D（纯大模型 listwise 直排反模式），覆盖 28,000 QPS、<45ms P99、断路器与三年 TCO](personalized-recommendation-two-tower-llm-reranking-serving-aks-triton-onnx-foundry-slm-vs-aws-personalize-vertex-recs-vs-pure-llm-listwise-selection-faq.md) | [🇨🇳 中文](personalized-recommendation-two-tower-llm-reranking-serving-aks-triton-onnx-foundry-slm-vs-aws-personalize-vertex-recs-vs-pure-llm-listwise-selection-faq.md) · [🇬🇧 EN](personalized-recommendation-two-tower-llm-reranking-serving-aks-triton-onnx-foundry-slm-vs-aws-personalize-vertex-recs-vs-pure-llm-listwise-selection-faq.en.md) |
 | 546 | [多语码语音识别与语音智能体选型 FAQ：Pattern A（Azure AI Speech + Custom Speech + AKS Whisper LoRA 推荐）vs Pattern B（Deepgram / AssemblyAI）vs Pattern C（单体 Whisper）vs Pattern D（通用 ASR 直连自治反模式），覆盖跨语码 CER、流式时延与 PCI 脱敏治理](multilingual-code-switching-asr-custom-speech-whisper-lora-serving-azure-speech-aks-vllm-audio-vs-deepgram-assemblyai-vs-generic-asr-selection-faq.md) | [🇨🇳 中文](multilingual-code-switching-asr-custom-speech-whisper-lora-serving-azure-speech-aks-vllm-audio-vs-deepgram-assemblyai-vs-generic-asr-selection-faq.md) · [🇬🇧 EN](multilingual-code-switching-asr-custom-speech-whisper-lora-serving-azure-speech-aks-vllm-audio-vs-deepgram-assemblyai-vs-generic-asr-selection-faq.en.md) |
 | 554 | [零售视觉搜索多模态嵌入与分层 GPU 服务选型 FAQ：Pattern A（AKS Triton + TensorRT SigLIP + Azure AI Search + 门控 Qwen2.5-VL 重排，推荐）vs Pattern B（Vertex / Algolia 商业搜索）vs Pattern C（离线标签 + 词法 BM25）vs Pattern D（每查询全量 Frontier VLM 反模式），覆盖 `<180ms` P95、库存门禁、安全治理与三年 TCO](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) | [🇨🇳 中文](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) · [🇬🇧 EN](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) |
+| 562 | [电力交易与新能源集群天气 AI 选型 FAQ：Route A（AKS NDv5 + Triton + ADX + GRIB2/Zarr + CRPS/P10-P90 门禁，推荐）vs Route B（Spire / Tomorrow.io）vs Route C（CPU WRF 批处理）vs Route D（无报价区间约束反模式），覆盖 `<90s` 关闸前 `50-member` 刷新、节点同化主权与三年 TCO](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) | [🇨🇳 中文](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) · [🇬🇧 EN](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（70 篇）
 
