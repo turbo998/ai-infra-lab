@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（559 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（560 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **559 个架构选型、平台对比与安全治理决策专题**（共 `1118` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **560 个架构选型、平台对比与安全治理决策专题**（共 `1120` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 559 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 560 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（70 篇）
 
@@ -588,7 +588,7 @@
 | 551 | [企业基座模型退役与零回归迁移工厂选型 FAQ：Pattern A（Azure AI Foundry 生命周期注册 + APIM Shadow + PTU 互换编排，推荐）vs Pattern B（Portkey / Martian 第三方网关）vs Pattern C（分散团队手工迁移）vs Pattern D（未固定别名自动升级或退役日盲切反模式），覆盖 JSON/Tool 契约一致性、黄金集回归、P99 预算与零停机治理](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.md) | [🇨🇳 中文](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.md) · [🇬🇧 EN](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.en.md) |
 | 559 | [多业务单元 Agent FinOps 异常失控止血与归因选型 FAQ：Route A（APIM + Eventhouse + FOCUS 对账 + `<45s` kill-switch，推荐）vs Route B（CloudZero / Vantage / Cloudability）vs Route C（T+24h CSV + 定时脚本）vs Route D（月账单复盘震惊反模式），覆盖 PTU/PAYG 混合归因、CUSUM 异常检测与三年 TCO](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) | [🇨🇳 中文](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) · [🇬🇧 EN](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（69 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（70 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -663,3 +663,4 @@
 | 536 | [云工作负载智能降配与 IaC 优先 FinOps 治理选型 FAQ：Pattern A（Azure Advisor + Resource Graph + FOCUS + Bicep/Terraform what-if PR，推荐）vs Pattern B（Turbonomic / CAST AI 商业优化套件）vs Pattern C（命令式自动降配脚本）vs Pattern D（季度 CSV 人工推进反模式），覆盖承诺偏移、SLO 余量、并发队列门禁与三年 TCO](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.md) | [🇨🇳 中文](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.md) · [🇬🇧 EN](cloud-workload-rightsizing-finops-remediation-aiops-agent-azure-advisor-arg-bicep-pr-vs-turbonomic-cast-ai-vs-auto-resize-cron-selection-faq.en.md) |
 | 544 | [网络恢复洁净室验证与持续演练选型 FAQ：Pattern A（Azure Backup + WORM + Sentinel + AIOps，推荐）vs Pattern B（Rubrik / Commvault 商业套件）vs Pattern C（人工 DR 脚本）vs Pattern D（仅看备份绿灯反模式），覆盖 DORA 连续验证、RTO/RPO 门禁与三年 TCO](cyber-recovery-clean-room-restore-verification-aiops-agent-azure-backup-immutable-vault-aca-sandbox-vs-rubrik-commvault-vs-untested-backup-selection-faq.md) | [🇨🇳 中文](cyber-recovery-clean-room-restore-verification-aiops-agent-azure-backup-immutable-vault-aca-sandbox-vs-rubrik-commvault-vs-untested-backup-selection-faq.md) · [🇬🇧 EN](cyber-recovery-clean-room-restore-verification-aiops-agent-azure-backup-immutable-vault-aca-sandbox-vs-rubrik-commvault-vs-untested-backup-selection-faq.en.md) |
 | 552 | [企业 SAP S/4HANA 关键业务高可用切换防护选型 FAQ：Pattern A（ACSS + Pacemaker/STONITH + Azure NetApp Files AzAcSnap 预切换守卫，推荐）vs Pattern B（SIOS / Veritas InfoScale 商业套件）vs Pattern C（人工 Basis SSH 切换）vs Pattern D（无围栏盲切反模式），覆盖 HSR 零滞后门禁、双审批治理、并发波次节流与三年 TCO](sap-s4hana-ha-pacemaker-anf-snapshot-aiops-failover-guard-acss-stonith-monitor-vs-sios-infoscale-vs-manual-basis-failover-selection-faq.md) | [🇨🇳 中文](sap-s4hana-ha-pacemaker-anf-snapshot-aiops-failover-guard-acss-stonith-monitor-vs-sios-infoscale-vs-manual-basis-failover-selection-faq.md) · [🇬🇧 EN](sap-s4hana-ha-pacemaker-anf-snapshot-aiops-failover-guard-acss-stonith-monitor-vs-sios-infoscale-vs-manual-basis-failover-selection-faq.en.md) |
+| 560 | [混合身份 Tier-0 漂移收敛与林恢复选型 FAQ：Route A（Defender for Identity + Sentinel + Azure Arc + 不可变恢复金库 + 洁净室验证，推荐）vs Route B（Semperis / Quest）vs Route C（系统状态备份 + 手工 DSRM）vs Route D（域控快照回滚反模式），覆盖 DCSync 风险收敛、KRBTGT 双重重置与三年 TCO](hybrid-ad-entra-tier0-drift-forest-recovery-aiops-sentinel-arc-immutable-vs-semperis-quest-vs-manual-dsrm-selection-faq.md) | [🇨🇳 中文](hybrid-ad-entra-tier0-drift-forest-recovery-aiops-sentinel-arc-immutable-vs-semperis-quest-vs-manual-dsrm-selection-faq.md) · [🇬🇧 EN](hybrid-ad-entra-tier0-drift-forest-recovery-aiops-sentinel-arc-immutable-vs-semperis-quest-vs-manual-dsrm-selection-faq.en.md) |
