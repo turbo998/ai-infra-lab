@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide #557 Trade Finance Workbench</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #0b1220; color: #e6edf7; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    p { line-height: 1.55; color: #b7c5dd; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { background: #111a2b; border: 1px solid #293955; border-radius: 12px; padding: 16px; }
+    label { display: block; font-size: 13px; color: #9fb3d5; margin-bottom: 6px; }
+    input { width: 100%; background: #0a1322; color: #e6edf7; border: 1px solid #35507a; border-radius: 8px; padding: 10px; }
+    button { margin-top: 12px; background: #2f81f7; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #2f405f; padding: 8px; text-align: left; font-size: 13px; }
+    th { background: #1a2740; }
+    .pill { display: inline-block; background: #203150; color: #a9c5ff; border: 1px solid #35507a; border-radius: 999px; padding: 4px 10px; font-size: 12px; margin-right: 8px; }
+    .ok { color: #3dd68c; font-weight: 700; }
+    .warn { color: #ffcc66; font-weight: 700; }
+    .bad { color: #ff7b72; font-weight: 700; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Trade Finance UCP 600 Selection Workbench (Guide #557)</h1>
+    <p>
+      Interactive calculator for annual LC workload sizing, five-banking-day SLA pressure, and three-year TCO comparison
+      across Pattern A/B/C/D. Use this workbench together with the bilingual FAQ for architecture workshops.
+    </p>
+    <div>
+      <span class="pill">UCP 600</span>
+      <span class="pill">ISBP 821</span>
+      <span class="pill">MT700 / MT707 / MT734</span>
+      <span class="pill">Foundry + Durable Functions + Finastra</span>
+    </div>
+    <div class="grid" style="margin-top:16px;">
+      <div class="card">
+        <h2>Workload Inputs</h2>
+        <label for="annual">Annual LC presentations</label>
+        <input id="annual" type="number" value="120000">
+        <label for="pages" style="margin-top:10px;">Average pages per presentation</label>
+        <input id="pages" type="number" value="95">
+        <label for="peak" style="margin-top:10px;">Peak multiplier</label>
+        <input id="peak" type="number" step="0.1" value="2.6">
+        <label for="lanes" style="margin-top:10px;">Parallel extraction lanes</label>
+        <input id="lanes" type="number" value="48">
+        <label for="secPerPage" style="margin-top:10px;">Seconds per page extraction</label>
+        <input id="secPerPage" type="number" step="0.01" value="0.42">
+        <button onclick="calculate()">Recalculate</button>
+      </div>
+      <div class="card">
+        <h2>SLA and Risk Snapshot</h2>
+        <table>
+          <tr><th>Metric</th><th>Value</th></tr>
+          <tr><td>Daily average presentations</td><td id="dailyAvg"></td></tr>
+          <tr><td>Peak day presentations</td><td id="dailyPeak"></td></tr>
+          <tr><td>Pages per hour capacity</td><td id="pagesPerHour"></td></tr>
+          <tr><td>Presentations per hour capacity</td><td id="casesPerHour"></td></tr>
+          <tr><td>Estimated queue pressure</td><td id="pressure"></td></tr>
+          <tr><td>Five-banking-day risk state</td><td id="riskState"></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h2>3-Year TCO Comparison (USD million)</h2>
+      <table>
+        <tr><th>Pattern</th><th>Total</th><th>Multiplier vs A</th><th>Interpretation</th></tr>
+        <tr><td>A: Foundry + CU + Durable + Finastra</td><td>2.250</td><td>1.00x</td><td class="ok">Recommended baseline</td></tr>
+        <tr><td>B: Traydstream / Surecomp SaaS</td><td>3.938</td><td>1.75x</td><td class="warn">Fast onboarding, higher scale cost</td></tr>
+        <tr><td>C: Manual desk</td><td>4.703</td><td>2.09x</td><td class="warn">High labor and backlog exposure</td></tr>
+        <tr><td>D: Unconstrained frontier model</td><td>7.155</td><td>3.18x</td><td class="bad">Operational and legal anti-pattern</td></tr>
+      </table>
+    </div>
+  </div>
+  <script>
+    function fmt(n){ return Number(n).toLocaleString(undefined, {maximumFractionDigits:2}); }
+    function calculate() {
+      const annual = Number(document.getElementById("annual").value);
+      const pages = Number(document.getElementById("pages").value);
+      const peak = Number(document.getElementById("peak").value);
+      const lanes = Number(document.getElementById("lanes").value);
+      const secPerPage = Number(document.getElementById("secPerPage").value);
+
+      const dailyAvg = annual / 250;
+      const dailyPeak = dailyAvg * peak;
+      const pagesPerHour = lanes * (3600 / secPerPage) * 0.71;
+      const casesPerHour = pagesPerHour / pages;
+      const pressure = dailyPeak / Math.max(casesPerHour * 16, 1);
+
+      document.getElementById("dailyAvg").textContent = fmt(dailyAvg);
+      document.getElementById("dailyPeak").textContent = fmt(dailyPeak);
+      document.getElementById("pagesPerHour").textContent = fmt(pagesPerHour);
+      document.getElementById("casesPerHour").textContent = fmt(casesPerHour);
+      document.getElementById("pressure").textContent = pressure > 1 ? `High (${fmt(pressure)}x)` : `Controlled (${fmt(pressure)}x)`;
+      document.getElementById("riskState").textContent = pressure > 1.2 ? "At-risk" : (pressure > 0.9 ? "Watch" : "Healthy");
+      document.getElementById("riskState").className = pressure > 1.2 ? "bad" : (pressure > 0.9 ? "warn" : "ok");
+    }
+    calculate();
+  </script>
+</body>
+</html>

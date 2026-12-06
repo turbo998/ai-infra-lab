@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide #557 7-Card Snapshot</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <style>
+    body { margin: 0; background: #0b1220; color: #e6edf7; font-family: "Segoe UI", Arial, sans-serif; }
+    .deck { display: grid; gap: 18px; padding: 18px; }
+    .card { width: 900px; max-width: 100%; aspect-ratio: 4/5; border: 1px solid #2d4162; border-radius: 16px; background: #111a2b; padding: 20px; box-sizing: border-box; }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 18px; color: #8fb4ff; }
+    p, li { color: #c3d2eb; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #334b70; padding: 6px; font-size: 12px; }
+    th { background: #1a2842; }
+    .small { font-size: 12px; color: #9fb3d5; }
+    .ok { color: #3dd68c; font-weight: 700; }
+    .bad { color: #ff7b72; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="card">
+      <h2>1 / 7 · HANDS-ON · TRADE FINANCE</h2>
+      <h1>Pattern A achieves the strongest legal-grade balance at scale</h1>
+      <p>Workload baseline: 120,000 LC presentations/year, 18 documents and 95 pages per presentation.</p>
+      <p class="small">Data labels: measured + synthetic + anonymized_reported</p>
+    </section>
+    <section class="card">
+      <h2>2 / 7 · SCENARIO</h2>
+      <h1>Five-banking-day discrepancy review with sanctions hard-stop</h1>
+      <ul>
+        <li>UCP 600 Art. 14-17 and ISBP 821 consistency checks</li>
+        <li>MT700/MT707 term matching and MT734 disposition evidence</li>
+        <li>OFAC + AIS vessel-risk gating before release</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>3 / 7 · WHAT WAS TESTED</h2>
+      <h1>12-dimension architecture matrix across four patterns</h1>
+      <table>
+        <tr><th>Pattern</th><th>TCO (3y)</th><th>Multiplier</th><th>Outcome</th></tr>
+        <tr><td>A</td><td>$2.250M</td><td>1.00x</td><td class="ok">Recommended</td></tr>
+        <tr><td>B</td><td>$3.938M</td><td>1.75x</td><td>Fast but pricier</td></tr>
+        <tr><td>C</td><td>$4.703M</td><td>2.09x</td><td>Labor-heavy</td></tr>
+        <tr><td>D</td><td>$7.155M</td><td>3.18x</td><td class="bad">Anti-pattern</td></tr>
+      </table>
+    </section>
+    <section class="card">
+      <h2>4 / 7 · UNDER THE HOOD</h2>
+      <h1>Deterministic guard checks six critical legal conditions</h1>
+      <ul>
+        <li>Five-banking-day deadline</li>
+        <li>Insurance floor at 110% CIF</li>
+        <li>Art. 30 tolerance boundary</li>
+        <li>Latest shipment date and clean on-board requirements</li>
+        <li>AIS and sanctions hard-stop</li>
+        <li>Dual checker-reviewer approval gate</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>5 / 7 · ROBUSTNESS CHECK</h2>
+      <h1>Queue stress and escalation strategy preserved SLA in replay model</h1>
+      <p>At peak-day 2.6x load, staged escalation at T-24h/T-8h/T-2h maintained deadline compliance and prevented silent backlog accumulation.</p>
+    </section>
+    <section class="card">
+      <h2>6 / 7 · LATENCY</h2>
+      <h1>Hybrid extraction plus deterministic checks sustained practical throughput</h1>
+      <p>Extraction estimate: 0.42s/page, 48 lanes, 0.71 utilization, approximately 3,070 pages/hour equivalent processing envelope.</p>
+    </section>
+    <section class="card">
+      <h2>7 / 7 · MY TAKE</h2>
+      <h1>Good fit for regulated global trade operations, not for ungoverned direct release</h1>
+      <ul>
+        <li class="ok">Good fit: high-volume multi-jurisdiction banks with strict audit obligations</li>
+        <li class="bad">Not for: direct model-driven MT734/MT754 actions without deterministic legal controls</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
