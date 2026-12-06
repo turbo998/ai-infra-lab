@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（562 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（563 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **562 个架构选型、平台对比与安全治理决策专题**（共 `1124` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **563 个架构选型、平台对比与安全治理决策专题**（共 `1126` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 562 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 563 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（71 篇）
 
@@ -205,7 +205,7 @@
 | 554 | [零售视觉搜索多模态嵌入与分层 GPU 服务选型 FAQ：Pattern A（AKS Triton + TensorRT SigLIP + Azure AI Search + 门控 Qwen2.5-VL 重排，推荐）vs Pattern B（Vertex / Algolia 商业搜索）vs Pattern C（离线标签 + 词法 BM25）vs Pattern D（每查询全量 Frontier VLM 反模式），覆盖 `<180ms` P95、库存门禁、安全治理与三年 TCO](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) | [🇨🇳 中文](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) · [🇬🇧 EN](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) |
 | 562 | [电力交易与新能源集群天气 AI 选型 FAQ：Route A（AKS NDv5 + Triton + ADX + GRIB2/Zarr + CRPS/P10-P90 门禁，推荐）vs Route B（Spire / Tomorrow.io）vs Route C（CPU WRF 批处理）vs Route D（无报价区间约束反模式），覆盖 `<90s` 关闸前 `50-member` 刷新、节点同化主权与三年 TCO](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) | [🇨🇳 中文](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) · [🇬🇧 EN](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（70 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（71 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -281,6 +281,7 @@
 | 539 | [企业差旅报销与合规审计选型 FAQ：Pattern A（Content Understanding + APIM OBO MCP + SAP Concur/ERP + Amex 对账，推荐）vs Pattern B（Navan / Expensify 一体化 SaaS）vs Pattern C（直连脚本 + 基础 OCR）vs Pattern D（小额盲批抽样反模式），覆盖 FCPA 升级、重复票据拦截与三年 TCO](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) | [🇨🇳 中文](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) · [🇬🇧 EN](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.en.md) |
 | 547 | [跨境关务 HTS 归类与原产地判定智能体选型 FAQ：Pattern A（APIM MCP + SAP GTS + ACE 推荐）vs Pattern B（Avalara / Descartes）vs Pattern C（人工经纪+表格）vs Pattern D（无约束直连申报反模式），覆盖 USMCA RVC、关务风险阻断与审计证据闭环](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.md) | [🇨🇳 中文](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.md) · [🇬🇧 EN](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.en.md) |
 | 555 | [汽车 Catena-X 主权数据空间选型 FAQ：Pattern A（APIM + Eclipse EDC + ODRL + Entra Verified ID + AAS 守卫，推荐）vs Pattern B（Cofinity-X / SiGREEN 托管商业套件）vs Pattern C（季度 Excel 门户）vs Pattern D（跨企原始 ERP/PLM 直连反模式），覆盖 PCF 主数据占比、电池护照双签批与三年 TCO](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.md) | [🇨🇳 中文](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.md) · [🇬🇧 EN](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.en.md) |
+| 563 | [资本市场 15c3-5 预交易风控与 FIX 4.4 Kill-Switch MCP 网关选型 FAQ：Route A（APIM SHGW + Managed Redis 原子授信 + QuickFIX Airlock，推荐）vs Route B（Broadridge / Fidessa）vs Route C（EOD/T+1 批处理）vs Route D（无独立门禁直连反模式），覆盖 `P99<8ms` 门禁、跨 desk 原子状态与三年 TCO](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.md) | [🇨🇳 中文](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.md) · [🇬🇧 EN](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（70 篇）
 

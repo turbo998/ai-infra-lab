@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (562 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (563 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **562 structured architecture selection guides and trade-off FAQs** (`1124` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **563 structured architecture selection guides and trade-off FAQs** (`1126` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 562 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 563 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (71 Guides)
 
@@ -205,7 +205,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 554 | [Retail visual-search multimodal embedding and tiered GPU serving selection FAQ: Pattern A (AKS Triton + TensorRT SigLIP + Azure AI Search + gated Qwen2.5-VL reranker, recommended) vs Pattern B (Vertex / Algolia commercial search) vs Pattern C (offline tagging + lexical BM25) vs Pattern D (frontier VLM on every query anti-pattern), covering `<180ms` P95, inventory gating, safety governance, and three-year TCO](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) | [🇬🇧 EN](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) · [🇨🇳 中文](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) |
 | 562 | [Power trading and renewable ensemble weather AI selection FAQ: Route A (AKS NDv5 + Triton + ADX + GRIB2/Zarr + CRPS/P10-P90 gates, recommended) vs Route B (Spire / Tomorrow.io) vs Route C (CPU WRF batch) vs Route D (uncollared deterministic bid anti-pattern), covering `<90s` pre-closure `50-member` refresh, node assimilation sovereignty, and three-year TCO](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) | [🇬🇧 EN](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) · [🇨🇳 中文](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) |
 
-### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (70 Guides)
+### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (71 Guides)
 
 > Focuses on APIM AI Gateway governance across clouds, Remote MCP registry & schema pinning, A2A federation, tenant fairness, and token-drain defense.
 
@@ -281,6 +281,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 539 | [Corporate travel expense policy-audit selection FAQ: Pattern A (Content Understanding + APIM OBO MCP + SAP Concur/ERP + Amex reconciliation, recommended) vs Pattern B (Navan / Expensify integrated SaaS) vs Pattern C (direct scripts + basic OCR) vs Pattern D (blind low-value auto-approval anti-pattern), covering FCPA escalation, duplicate-receipt blocking, and 3-year TCO](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.en.md) | [🇬🇧 EN](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.en.md) · [🇨🇳 中文](corporate-travel-expense-audit-policy-mcp-gateway-apim-concur-amex-foundry-cu-vs-navan-expensify-ai-vs-manual-receipt-audit-selection-faq.md) |
 | 547 | [Cross-border customs HTS classification and origin-decision agent selection FAQ: Pattern A (APIM MCP + SAP GTS + ACE recommended) vs Pattern B (Avalara / Descartes) vs Pattern C (manual broker + spreadsheets) vs Pattern D (unconstrained direct filing anti-pattern), covering USMCA RVC, customs risk gates, and audit-evidence closure](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.en.md) | [🇬🇧 EN](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.en.md) · [🇨🇳 中文](cross-border-customs-hts-tariff-classification-origin-mcp-gateway-apim-gts-ace-foundry-vs-avalara-descartes-vs-spreadsheet-broker-selection-faq.md) |
 | 555 | [Automotive Catena-X sovereign dataspace selection FAQ: Pattern A (APIM + Eclipse EDC + ODRL + Entra Verified ID + AAS guard, recommended) vs Pattern B (Cofinity-X / SiGREEN managed commercial suites) vs Pattern C (quarterly spreadsheet portal process) vs Pattern D (direct cross-company raw ERP/PLM access anti-pattern), covering PCF primary-data share, battery-passport dual sign-off, and three-year TCO](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.en.md) | [🇬🇧 EN](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.en.md) · [🇨🇳 中文](automotive-catena-x-edc-dataspace-pcf-battery-passport-a2a-gateway-apim-odrl-entra-verified-id-vs-cofinity-sigreen-vs-spreadsheet-portal-selection-faq.md) |
+| 563 | [Capital markets 15c3-5 pre-trade risk and FIX 4.4 kill-switch MCP gateway selection FAQ: Route A (APIM SHGW + Managed Redis atomic exposure + QuickFIX airlock, recommended) vs Route B (Broadridge / Fidessa) vs Route C (EOD/T+1 batch) vs Route D (no independent deterministic gate anti-pattern), covering `P99<8ms` pre-trade controls, cross-desk atomic state, and three-year TCO](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.en.md) | [🇬🇧 EN](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.en.md) · [🇨🇳 中文](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.md) |
 
 ### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (70 Guides)
 
