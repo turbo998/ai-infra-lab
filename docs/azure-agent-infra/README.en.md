@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (569 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (570 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **569 structured architecture selection guides and trade-off FAQs** (`1138` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **570 structured architecture selection guides and trade-off FAQs** (`1140` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 569 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 570 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (72 Guides)
 
@@ -128,7 +128,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 561 | [Biologics protein engineering GPU sandbox and pre-synthesis biosecurity airlock selection FAQ: Route A (AKS ND H200 v5 + Kata + Managed Lustre + IGSC airlock, recommended) vs Route B (Cradle / LatchBio) vs Route C (shared Slurm + unisolated Conda) vs Route D (unscreened synthesis dispatch anti-pattern), covering CDR sovereignty, OpenMM/GROMACS customization, and three-year TCO](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) | [🇬🇧 EN](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) · [🇨🇳 中文](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.md) |
 | 569 | [Quant PIT walk-forward backtest sandbox selection FAQ: Route A (AKS Kata VM-isolated ephemeral sandboxes + ADLS Point-in-Time bitemporal airlock + Ray/Polars vectorized engine + Deflated Sharpe gate, recommended) vs Route B (BQuant / QuantConnect) vs Route C (shared long-lived research VMs/JupyterHub) vs Route D (ungated latest-snapshot lookahead anti-pattern), covering `240,000` monthly jobs, `1.8 PiB` data plane, and three-year TCO](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) | [🇬🇧 EN](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) · [🇨🇳 中文](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.md) |
 
-### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (71 Guides)
+### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (72 Guides)
 
 > Covers PTU vs. Serverless MaaS vs. AKS+KAITO/vLLM serving, SLM/LLM cascade routing, SFT/RFT/Multi-LoRA adaptation, and GPU fractional sharing.
 
@@ -205,6 +205,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 546 | [Multilingual code-switching ASR and voice-agent platform selection FAQ: Pattern A (Azure AI Speech + Custom Speech + AKS Whisper LoRA recommended) vs Pattern B (Deepgram / AssemblyAI) vs Pattern C (monolithic Whisper) vs Pattern D (generic ASR direct autonomous execution anti-pattern), covering code-switch CER, streaming latency, and PCI redaction governance](multilingual-code-switching-asr-custom-speech-whisper-lora-serving-azure-speech-aks-vllm-audio-vs-deepgram-assemblyai-vs-generic-asr-selection-faq.en.md) | [🇬🇧 EN](multilingual-code-switching-asr-custom-speech-whisper-lora-serving-azure-speech-aks-vllm-audio-vs-deepgram-assemblyai-vs-generic-asr-selection-faq.en.md) · [🇨🇳 中文](multilingual-code-switching-asr-custom-speech-whisper-lora-serving-azure-speech-aks-vllm-audio-vs-deepgram-assemblyai-vs-generic-asr-selection-faq.md) |
 | 554 | [Retail visual-search multimodal embedding and tiered GPU serving selection FAQ: Pattern A (AKS Triton + TensorRT SigLIP + Azure AI Search + gated Qwen2.5-VL reranker, recommended) vs Pattern B (Vertex / Algolia commercial search) vs Pattern C (offline tagging + lexical BM25) vs Pattern D (frontier VLM on every query anti-pattern), covering `<180ms` P95, inventory gating, safety governance, and three-year TCO](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) | [🇬🇧 EN](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) · [🇨🇳 中文](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) |
 | 562 | [Power trading and renewable ensemble weather AI selection FAQ: Route A (AKS NDv5 + Triton + ADX + GRIB2/Zarr + CRPS/P10-P90 gates, recommended) vs Route B (Spire / Tomorrow.io) vs Route C (CPU WRF batch) vs Route D (uncollared deterministic bid anti-pattern), covering `<90s` pre-closure `50-member` refresh, node assimilation sovereignty, and three-year TCO](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) | [🇬🇧 EN](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) · [🇨🇳 中文](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) |
+| 570 | [Digital pathology DICOM WSI gigapixel serving selection FAQ: Route A (AKS + Triton two-stage ensemble + DALI/cuCIM decode + GigaPath/UNI encoding + Azure Health Data Services, recommended) vs Route B (Paige / PathAI) vs Route C (CPU OpenSlide serial decode + unbatched GPU) vs Route D (`1024x1024` thumbnail anti-pattern), covering `180,000` slides/month, `42,000` tiles/slide, `2.4 PiB`, and STAT `P95 < 18s`](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.en.md) | [🇬🇧 EN](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.en.md) · [🇨🇳 中文](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.md) |
 
 ### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (71 Guides)
 
