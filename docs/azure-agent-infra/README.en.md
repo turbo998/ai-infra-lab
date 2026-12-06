@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (568 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (569 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **568 structured architecture selection guides and trade-off FAQs** (`1136` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **569 structured architecture selection guides and trade-off FAQs** (`1138` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,9 +41,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 568 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 569 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (71 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (72 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -126,6 +126,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 545 | [Automotive and wind-turbine aerodynamics CFD solver-agent sandbox selection FAQ: Pattern A (AKS HBv4 + OpenFOAM + Ansys Fluent token airlock, recommended) vs Pattern B (Rescale / SimScale SaaS) vs Pattern C (fixed workstation farms) vs Pattern D (shared NFS ungated direct launch anti-pattern), covering TISAX isolation, mesh quality gates, and three-year TCO](automotive-aerodynamics-cfd-meshing-solver-agent-sandbox-aks-hbv4-openfoam-ansys-fluent-airlock-vs-rescale-simscale-vs-shared-workstation-selection-faq.en.md) | [🇬🇧 EN](automotive-aerodynamics-cfd-meshing-solver-agent-sandbox-aks-hbv4-openfoam-ansys-fluent-airlock-vs-rescale-simscale-vs-shared-workstation-selection-faq.en.md) · [🇨🇳 中文](automotive-aerodynamics-cfd-meshing-solver-agent-sandbox-aks-hbv4-openfoam-ansys-fluent-airlock-vs-rescale-simscale-vs-shared-workstation-selection-faq.md) |
 | 553 | [Biopharma GxP clinical biostatistics validated sandbox selection FAQ: Pattern A (digest-pinned AKS/AML GxP sandbox + CDISC WORM lineage + dual-programming QC guard, recommended) vs Pattern B (Posit / SAS Viya commercial SCE) vs Pattern C (VDI/laptop manual QC) vs Pattern D (mutable internet package install and unblinding-risk anti-pattern), covering 21 CFR Part 11 e-signature controls, database-lock gates, and three-year TCO](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.en.md) | [🇬🇧 EN](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.en.md) · [🇨🇳 中文](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.md) |
 | 561 | [Biologics protein engineering GPU sandbox and pre-synthesis biosecurity airlock selection FAQ: Route A (AKS ND H200 v5 + Kata + Managed Lustre + IGSC airlock, recommended) vs Route B (Cradle / LatchBio) vs Route C (shared Slurm + unisolated Conda) vs Route D (unscreened synthesis dispatch anti-pattern), covering CDR sovereignty, OpenMM/GROMACS customization, and three-year TCO](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) | [🇬🇧 EN](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) · [🇨🇳 中文](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.md) |
+| 569 | [Quant PIT walk-forward backtest sandbox selection FAQ: Route A (AKS Kata VM-isolated ephemeral sandboxes + ADLS Point-in-Time bitemporal airlock + Ray/Polars vectorized engine + Deflated Sharpe gate, recommended) vs Route B (BQuant / QuantConnect) vs Route C (shared long-lived research VMs/JupyterHub) vs Route D (ungated latest-snapshot lookahead anti-pattern), covering `240,000` monthly jobs, `1.8 PiB` data plane, and three-year TCO](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) | [🇬🇧 EN](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) · [🇨🇳 中文](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (71 Guides)
 
