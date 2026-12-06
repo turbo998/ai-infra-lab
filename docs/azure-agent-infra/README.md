@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（557 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（558 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **557 个架构选型、平台对比与安全治理决策专题**（共 `1114` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **558 个架构选型、平台对比与安全治理决策专题**（共 `1116` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 557 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 558 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（70 篇）
 
@@ -434,7 +434,7 @@
 | 549 | [全球多国家薪酬、工时考勤与集体协议预放款审计多智能体选型 FAQ：Pattern A（Azure AI Foundry + Durable Functions + Workday/ADP GlobalView，推荐）vs Pattern B（Deel / Papaya Global）vs Pattern C（人工抽查 + 事后 retro）vs Pattern D（无约束 LLM 直改 ACH/SEPA 资金文件反模式），覆盖 FLSA 加班重算、CBA 合规门禁与资金锁窗前差异阻断](global-payroll-time-attendance-collective-bargaining-compliance-multi-agent-workday-adp-foundry-vs-deel-papaya-ai-vs-manual-payroll-retro-selection-faq.md) | [🇨🇳 中文](global-payroll-time-attendance-collective-bargaining-compliance-multi-agent-workday-adp-foundry-vs-deel-papaya-ai-vs-manual-payroll-retro-selection-faq.md) · [🇬🇧 EN](global-payroll-time-attendance-collective-bargaining-compliance-multi-agent-workday-adp-foundry-vs-deel-papaya-ai-vs-manual-payroll-retro-selection-faq.en.md) |
 | 557 | [全球贸易融资信用证（LC）不符点审单多智能体选型 FAQ：Pattern A（Foundry + Azure AI Content Understanding + Durable Functions + Finastra，推荐）vs Pattern B（Traydstream / Surecomp 商业 SaaS）vs Pattern C（传统人工审单台）vs Pattern D（无约束前沿模型直发 SWIFT 反模式），覆盖 UCP 600/ISBP 821、MT700/MT707/MT734、AIS+OFAC 制裁阻断与三年 TCO](trade-finance-ucp600-lc-discrepancy-multi-agent-foundry-cu-durable-finastra-vs-surecomp-traydstream-vs-manual-desk-selection-faq.md) | [🇨🇳 中文](trade-finance-ucp600-lc-discrepancy-multi-agent-foundry-cu-durable-finastra-vs-surecomp-traydstream-vs-manual-desk-selection-faq.md) · [🇬🇧 EN](trade-finance-ucp600-lc-discrepancy-multi-agent-foundry-cu-durable-finastra-vs-surecomp-traydstream-vs-manual-desk-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（69 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（70 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -509,6 +509,7 @@
 | 534 | [企业法律保全与 eDiscovery 诉讼留存智能体选型 FAQ：Pattern A（Purview Custodian Hold + Immutable Blob WORM + Confidential Ledger，推荐）vs Pattern B（RelativityOne / Everlaw 商业平台批量导入）vs Pattern C（自建导出脚本 + 可变存储）vs Pattern D（滚动 TTL + 传票后人工打包反模式），覆盖 FRCP 37(e) 风险抑制、链路证明与双律师签核三年 TCO](enterprise-legal-hold-ediscovery-litigation-preservation-agent-purview-ediscovery-confidential-ledger-cosmos-vs-relativity-everlaw-vs-manual-export-selection-faq.md) | [🇨🇳 中文](enterprise-legal-hold-ediscovery-litigation-preservation-agent-purview-ediscovery-confidential-ledger-cosmos-vs-relativity-everlaw-vs-manual-export-selection-faq.md) · [🇬🇧 EN](enterprise-legal-hold-ediscovery-litigation-preservation-agent-purview-ediscovery-confidential-ledger-cosmos-vs-relativity-everlaw-vs-manual-export-selection-faq.en.md) |
 | 542 | [航天国防出口管制技术数据智能体选型 FAQ：Pattern A（Azure Government + Purview ABAC + Managed HSM，推荐）vs Pattern B（archTIS/VERA 文档叠加）vs Pattern C（空气隔离孤岛）vs Pattern D（全球商用 RAG 后置遮罩反模式），覆盖 ITAR/EAR/CMMC 主权合规门禁](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.md) | [🇨🇳 中文](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.md) · [🇬🇧 EN](aerospace-defense-ear-itar-export-control-technical-data-agent-azure-gov-purview-abac-mhsm-vs-archtis-vera-vs-unfiltered-global-rag-selection-faq.en.md) |
 | 550 | [代理行跨境清算 SWIFT CSCF 与 ISO 20022 支付修复机密计算智能体选型 FAQ：Pattern A（Confidential Enclave + Managed HSM + Entra 四眼审批，推荐）vs Pattern B（Bottomline / EastNets 托管平台）vs Pattern C（共享堡垒机人工修复）vs Pattern D（多租户公共 LLM 直改报文反模式），覆盖 OFAC 复筛、LAU 签名与 `<15 min` 截止窗口治理](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) | [🇨🇳 中文](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) · [🇬🇧 EN](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.en.md) |
+| 558 | [电力公用事业 NERC CIP ESP/SCADA 零信任智能体证据与补丁建议选型 FAQ：Route A（Azure Arc + Data Diode + Purview BCSI + Managed HSM，推荐）vs Route B（Claroty / Dragos 商业套件）vs Route C（Jump Host + RDP 人工基线）vs Route D（跨 ESP 入站云端直连反模式），覆盖 CIP-005/CIP-010/CIP-013、站点级漂移闭环与三年 TCO](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.md) | [🇨🇳 中文](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.md) · [🇬🇧 EN](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（69 篇）
 
