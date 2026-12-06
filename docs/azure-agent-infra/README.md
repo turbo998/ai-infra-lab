@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（558 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（559 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **558 个架构选型、平台对比与安全治理决策专题**（共 `1116` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **559 个架构选型、平台对比与安全治理决策专题**（共 `1118` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 558 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 559 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（70 篇）
 
@@ -511,7 +511,7 @@
 | 550 | [代理行跨境清算 SWIFT CSCF 与 ISO 20022 支付修复机密计算智能体选型 FAQ：Pattern A（Confidential Enclave + Managed HSM + Entra 四眼审批，推荐）vs Pattern B（Bottomline / EastNets 托管平台）vs Pattern C（共享堡垒机人工修复）vs Pattern D（多租户公共 LLM 直改报文反模式），覆盖 OFAC 复筛、LAU 签名与 `<15 min` 截止窗口治理](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) | [🇨🇳 中文](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) · [🇬🇧 EN](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.en.md) |
 | 558 | [电力公用事业 NERC CIP ESP/SCADA 零信任智能体证据与补丁建议选型 FAQ：Route A（Azure Arc + Data Diode + Purview BCSI + Managed HSM，推荐）vs Route B（Claroty / Dragos 商业套件）vs Route C（Jump Host + RDP 人工基线）vs Route D（跨 ESP 入站云端直连反模式），覆盖 CIP-005/CIP-010/CIP-013、站点级漂移闭环与三年 TCO](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.md) | [🇨🇳 中文](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.md) · [🇬🇧 EN](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（69 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（70 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -586,6 +586,7 @@
 | 535 | [隐私保真合成评测数据集工厂选型 FAQ：Pattern A（Purview 去标识预过滤 + Foundry Simulator + 差分隐私与成员推断守卫，推荐）vs Pattern B（Gretel / MOSTLY AI 商业平台）vs Pattern C（自建 OSS SDV + 无约束改写）vs Pattern D（掩码生产日志直接复制反模式），覆盖预算阈值、轨迹契约、隐私签核与三年 TCO](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) | [🇨🇳 中文](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.md) · [🇬🇧 EN](privacy-preserving-synthetic-eval-dataset-generation-foundry-simulator-differential-privacy-purview-vs-gretel-mostly-ai-vs-prod-log-copy-selection-faq.en.md) |
 | 543 | [持续对抗红队与越狱发布门禁选型 FAQ：Pattern A（Foundry + PyRIT + Prompt Shields，推荐）vs Pattern B（Lakera / Mindgard 商业套件）vs Pattern C（Garak/Promptfoo 单轮扫描）vs Pattern D（年度渗透报告反模式），覆盖 OWASP 分类覆盖、ASR 阈值与并发配额门禁](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.md) | [🇨🇳 中文](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.md) · [🇬🇧 EN](continuous-adversarial-redteaming-jailbreak-ci-release-gate-foundry-pyrit-prompt-shields-vs-lakera-mindgard-vs-oneoff-pentest-selection-faq.en.md) |
 | 551 | [企业基座模型退役与零回归迁移工厂选型 FAQ：Pattern A（Azure AI Foundry 生命周期注册 + APIM Shadow + PTU 互换编排，推荐）vs Pattern B（Portkey / Martian 第三方网关）vs Pattern C（分散团队手工迁移）vs Pattern D（未固定别名自动升级或退役日盲切反模式），覆盖 JSON/Tool 契约一致性、黄金集回归、P99 预算与零停机治理](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.md) | [🇨🇳 中文](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.md) · [🇬🇧 EN](foundation-model-deprecation-sunset-zero-regression-migration-factory-foundry-eval-apim-shadow-vs-portkey-martian-vs-last-minute-cutover-selection-faq.en.md) |
+| 559 | [多业务单元 Agent FinOps 异常失控止血与归因选型 FAQ：Route A（APIM + Eventhouse + FOCUS 对账 + `<45s` kill-switch，推荐）vs Route B（CloudZero / Vantage / Cloudability）vs Route C（T+24h CSV + 定时脚本）vs Route D（月账单复盘震惊反模式），覆盖 PTU/PAYG 混合归因、CUSUM 异常检测与三年 TCO](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) | [🇨🇳 中文](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) · [🇬🇧 EN](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（69 篇）
 
