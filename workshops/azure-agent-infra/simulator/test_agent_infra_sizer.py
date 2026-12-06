@@ -547,7 +547,7 @@ class TestAgentInfraSizer(unittest.TestCase):
             for p in faq_dir.glob("*.en.md")
             if p.name != "README.en.md"
         }
-        self.assertEqual(len(zh_faqs), 565)
+        self.assertEqual(len(zh_faqs), 566)
         self.assertEqual(zh_faqs, en_faqs)
 
         link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -605,7 +605,7 @@ class TestAgentInfraSizer(unittest.TestCase):
                 cjk_count = len(re.findall(r"[\u4e00-\u9fff]", text))
                 self.assertGreaterEqual(
                     cjk_count,
-                    565,
+                    566,
                     f"CJK floor violation in {md_file.name}: {cjk_count}",
                 )
             self.assertIsNone(
