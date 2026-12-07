@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (590 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (591 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **590 structured architecture selection guides and trade-off FAQs** (`1180` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **591 structured architecture selection guides and trade-off FAQs** (`1182` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 590 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 591 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (74 Guides)
 
@@ -535,7 +535,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 582 | [FedRAMP High / DoD IL5 CUI cross-domain agent selection FAQ: Route A (`Azure Government` + `Managed HSM` + `Microsoft Purview`, recommended) vs Route B (`Palantir FedStart`) vs Route C (manual air-gapped transfer) vs Route D (commercial multi-tenant regex redaction anti-pattern)](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) | [🇬🇧 EN](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) · [🇨🇳 中文](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) |
 | 590 | [Healthcare `42 CFR Part 2` `SUD` segmented-consent governance selection FAQ: Route A (`Azure Health Data Services` + `Microsoft Purview` + `Microsoft Entra` + `Azure AI Foundry`, recommended) vs Route B (`Epic` / `Oracle Health`) vs Route C (manual `HIM ROI` queue) vs Route D (flat EHR vector RAG anti-pattern), covering `68` hospitals, `4.2M` `FHIR` records, `310,000` `SUD` episodes, `0` unauthorized redisclosures, and `P95 <= 1.4s` consent segmentation](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) | [🇬🇧 EN](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) · [🇨🇳 中文](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) |
 
-### 3.7 LLMOps Evaluation, Release Engineering, FinOps & SaaS Monetization (73 Guides)
+### 3.7 LLMOps Evaluation, Release Engineering, FinOps & SaaS Monetization (74 Guides)
 
 > Covers Foundry Eval + PyRIT CI/CD gates, shadow mirroring & canary flags, Semantic vs. Prompt Caching vs. Batch FinOps, and B2B SaaS metering.
 
@@ -614,6 +614,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 567 | [Medical-device regulated SaMD update selection FAQ: Route A (Foundry stratified subgroup eval gate + ADLS WORM immutable DHF + dual QA/RA sign-off, recommended) vs Route B (Greenlight / Jama commercial eQMS and ALM suites) vs Route C (manual Word/Excel/SharePoint DHF) vs Route D (hot swaps outside approved PCCP boundary anti-pattern), covering `42` yearly updates, `18` health systems, `1,200,000` validation cases, and three-year TCO](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.en.md) | [🇬🇧 EN](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.en.md) · [🇨🇳 中文](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.md) |
 | 575 | [Enterprise RAG chunking and embedding Pareto evaluation selection FAQ: Route A (Foundry + Azure AI Search + Bootstrap significance gate + APIM shadow replay and alias cutover, recommended) vs Route B (Arize / Galileo commercial evaluation suites) vs Route C (small-sample notebook evaluation) vs Route D (eyeball vibe anti-pattern), covering `48M` chunks, `19` languages, `1.2B` annual queries, `85` quarterly candidates, and `12,000` stratified Q-Rels](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) | [🇬🇧 EN](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) · [🇨🇳 中文](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) |
 | 583 | [Multi-turn tool-use pass^k world-mock evaluation selection FAQ: Route A (`Azure AI Foundry` + `ACA Dynamic Sessions` + `SPRT`, recommended) vs Route B (`Patronus AI` / `Braintrust`) vs Route C (single-turn static QA) vs Route D (shared sandbox + LLM judge anti-pattern)](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.en.md) | [🇬🇧 EN](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.en.md) · [🇨🇳 中文](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.md) |
+| 591 | [Regulated localization `XCOMET`/`MQM` + `TBX` release-gate selection FAQ: Route A (`Azure AI Foundry` + `Azure AI Translator` + deterministic dosage/negation gate, recommended) vs Route B (`Phrase` / `RWS Trados`) vs Route C (`BLEU`/`chrF++` only) vs Route D (ungated zero-shot direct publish), covering `34` target languages, `28,000` dossiers/year, and `P95 <= 4.5s` gate latency](regulated-localization-xcomet-mqm-terminology-eval-gate-foundry-translator-tbx-vs-phrase-rws-trados-vs-bleu-only-selection-faq.en.md) | [🇬🇧 EN](regulated-localization-xcomet-mqm-terminology-eval-gate-foundry-translator-tbx-vs-phrase-rws-trados-vs-bleu-only-selection-faq.en.md) · [🇨🇳 中文](regulated-localization-xcomet-mqm-terminology-eval-gate-foundry-translator-tbx-vs-phrase-rws-trados-vs-bleu-only-selection-faq.md) |
 
 ### 3.8 Autonomous Cloud Ops (AIOps), Multi-Region BCDR & Enterprise Landing Zones (73 Guides)
 
