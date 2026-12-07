@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（579 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（580 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **579 个架构选型、平台对比与安全治理决策专题**（共 `1158` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **580 个架构选型、平台对比与安全治理决策专题**（共 `1160` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 579 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 580 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（73 篇）
 
@@ -289,7 +289,7 @@
 | 571 | [医疗支付 CMS-0057-F 事前授权选型 FAQ：Route A（APIM + MCP 网关 + Azure Health Data Services FHIR R4 + 确定性 CQL + Medical Director 签核，推荐）vs Route B（Availity / Cohere）vs Route C（传真/门户人工审单）vs Route D（无审计自治 LLM 拒赔反模式），覆盖 `6.8M` members、`420,000` 月请求、`140` provider EHR、`CRD P95 < 1.5s` 与 `72h/7d` SLA](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.md) | [🇨🇳 中文](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.md) · [🇬🇧 EN](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.en.md) |
 | 579 | [海运 DCSA eBL 与港口贸易金融协同选型 FAQ：Route A（`Azure API Management` + `Entra Verified ID` + `Azure Confidential Ledger` + `Cosmos DB` + `Service Bus`，推荐）vs Route B（`CargoX` / `WaveBL` 闭环网络）vs Route C（纸质提单快递）vs Route D（无原子锁并发背书反模式），覆盖 `2.4M` 年 eBL、`160` 港口、`85` 银行与 `P95 <= 450 ms` 货权转让约束](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) | [🇨🇳 中文](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) · [🇬🇧 EN](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（72 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（73 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -367,6 +367,7 @@
 | 556 | [流程工业 DEXPI P&ID 拓扑与 LOTO 隔离边界 Graph-RAG 选型 FAQ：Pattern A（DEXPI + Gremlin + Azure AI Search + 确定性守卫，推荐）vs Pattern B（AVEVA / SmartPlant 商业工程平台）vs Pattern C（平面 OCR PDF 向量检索）vs Pattern D（无拓扑治理图像直出反模式），覆盖跨页 OPC 连续性、DBB 校核、PTW 双签批与三年 TCO](process-plant-pid-dexpi-valve-line-topology-loto-isolation-graph-rag-ai-search-cosmos-gremlin-foundry-vs-aveva-hexagon-smartplant-vs-flat-pdf-rag-selection-faq.md) | [🇨🇳 中文](process-plant-pid-dexpi-valve-line-topology-loto-isolation-graph-rag-ai-search-cosmos-gremlin-foundry-vs-aveva-hexagon-smartplant-vs-flat-pdf-rag-selection-faq.md) · [🇬🇧 EN](process-plant-pid-dexpi-valve-line-topology-loto-isolation-graph-rag-ai-search-cosmos-gremlin-foundry-vs-aveva-hexagon-smartplant-vs-flat-pdf-rag-selection-faq.en.md) |
 | 564 | [半导体 300mm 晶圆厂 KLARF 良率多模态 RAG 选型 FAQ：Route A（Fabric Eventhouse + AKS GPU `ViT/DINOv2` + Azure AI Search + 确定性 `Western Electric/Cpk` 门禁，推荐）vs Route B（KLA Klarity / Exensio）vs Route C（lot CSV + 夜间批处理）vs Route D（无门禁外发反模式），覆盖 `4` fabs、`1,800` tools、`4,200,000` wafers/year、`<90s` 根因关联与三年 TCO](semiconductor-wafer-klarf-yield-multimodal-rag-fabric-eventhouse-ai-search-aks-vs-kla-klarity-vs-lot-csv-selection-faq.md) | [🇨🇳 中文](semiconductor-wafer-klarf-yield-multimodal-rag-fabric-eventhouse-ai-search-aks-vs-kla-klarity-vs-lot-csv-selection-faq.md) · [🇬🇧 EN](semiconductor-wafer-klarf-yield-multimodal-rag-fabric-eventhouse-ai-search-aks-vs-kla-klarity-vs-lot-csv-selection-faq.en.md) |
 | 572 | [上游能源 OSDU 多模态地学解释 RAG 选型 FAQ：Route A（Azure Data Manager for Energy + Azure AI Search + Fabric + 确定性 `MD->TVDSS`/`CRS`/JV 权限门禁，推荐）vs Route B（SLB Petrel / DS365）vs Route C（`SMB`/`NAS` 桌面孤岛）vs Route D（平面 PDF/ASCII 粗切片反模式），覆盖 `3.6 PiB`、`48,000` 井、`14` JV 区块、`1.9M` 文档与检索 `P95 < 2.2s`](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.md) | [🇨🇳 中文](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.md) · [🇬🇧 EN](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.en.md) |
+| 580 | [制药 QC 稳定性审计与多模态 RAG 选型 FAQ：Route A（`Microsoft Fabric` + `Azure AI Search` + `Azure AI Foundry` + `ICH Q1E` 确定性核验 + `QP` 签核门禁，推荐）vs Route B（`Waters Empower` / `LabVantage` 闭环）vs Route C（CSV/PDF 导出）vs Route D（无谱系通用 LLM 反模式），覆盖 `28` 实验室、`4,600` 仪器与 `P95 <= 1.8 s` 联检约束](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.md) | [🇨🇳 中文](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.md) · [🇬🇧 EN](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（72 篇）
 
