@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（594 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（595 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **594 个架构选型、平台对比与安全治理决策专题**（共 `1188` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **595 个架构选型、平台对比与安全治理决策专题**（共 `1190` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 594 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 595 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（75 篇）
 
@@ -213,7 +213,7 @@
 | 586 | [电力与铁路走廊 LiDAR 点云 3D GPU 服务选型 FAQ：Route A（`AKS` GPU 池 + `COPC` 流式范围读取 + `PDAL` 坐标与弧垂归一 + `Triton` `PointTransformerV3` + `NERC FAC-003` 门禁，推荐）vs Route B（`ArcGIS` / `Fugro` 商业套件）vs Route C（CPU `laspy` 粗粒度批处理）vs Route D（2D RGB 视觉估距反模式），覆盖每月 `85,000` 公里走廊、`280B` 点与 `<=15 min/100km` 风暴应急 SLA](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.md) | [🇨🇳 中文](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.md) · [🇬🇧 EN](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.en.md) |
 | 594 | [病理 `WSI` 千兆像素 GPU 服务选型 FAQ：Route A（`AKS` + `Triton Inference Server` + `TensorRT` + `MONAI` + `Azure Health Data Services`，推荐）vs Route B（`Paige` / `Sectra`）vs Route C（手工 ROI + CPU/T4）vs Route D（`OpenSlide` 全片解码反模式），覆盖 `42` 家实验室、日 `95,000` 张切片与 `P95 <= 6.5s`](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) | [🇨🇳 中文](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) · [🇬🇧 EN](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（74 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（75 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -293,6 +293,7 @@
 | 571 | [医疗支付 CMS-0057-F 事前授权选型 FAQ：Route A（APIM + MCP 网关 + Azure Health Data Services FHIR R4 + 确定性 CQL + Medical Director 签核，推荐）vs Route B（Availity / Cohere）vs Route C（传真/门户人工审单）vs Route D（无审计自治 LLM 拒赔反模式），覆盖 `6.8M` members、`420,000` 月请求、`140` provider EHR、`CRD P95 < 1.5s` 与 `72h/7d` SLA](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.md) | [🇨🇳 中文](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.md) · [🇬🇧 EN](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.en.md) |
 | 579 | [海运 DCSA eBL 与港口贸易金融协同选型 FAQ：Route A（`Azure API Management` + `Entra Verified ID` + `Azure Confidential Ledger` + `Cosmos DB` + `Service Bus`，推荐）vs Route B（`CargoX` / `WaveBL` 闭环网络）vs Route C（纸质提单快递）vs Route D（无原子锁并发背书反模式），覆盖 `2.4M` 年 eBL、`160` 港口、`85` 银行与 `P95 <= 450 ms` 货权转让约束](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) | [🇨🇳 中文](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) · [🇬🇧 EN](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) |
 | 587 | [商用 EV 车队与公共充电 `OCPP 2.0.1` / `ISO 15118-20` / `OpenADR 3.0` `V2G` 选型 FAQ：Route A（`Azure API Management` + `Azure IoT Operations` + `Azure Event Grid` + `MCP` 策略门禁，推荐）vs Route B（`Driivz` / `AMPECO`）vs Route C（`OCPP 1.6J` polling/webhook）vs Route D（无热限与离场 SoC 门禁反模式），覆盖 `140,000` 连接器、`4,200` 站点、`<=800ms` 合约证书握手与 `P99 <= 2.0s` 调度目标](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) | [🇨🇳 中文](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) · [🇬🇧 EN](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) |
+| 595 | [电信 `5G SA` `3GPP` `CAMARA` `NEF` `CAPIF` 能力暴露选型 FAQ：Route A（`Azure API Management` + `Microsoft Entra` + `Azure Event Grid` + 信令气闸，推荐）vs Route B（`Amdocs` / `Nokia`）vs Route C（`TM Forum` 工单门户）vs Route D（核心网 `NEF/PCF/UDM` 直连反模式），覆盖 `65,000,000` 订阅用户、`4,800` 租户与 `P99 <= 85 ms` QoD 准入目标](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) | [🇨🇳 中文](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) · [🇬🇧 EN](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（74 篇）
 
