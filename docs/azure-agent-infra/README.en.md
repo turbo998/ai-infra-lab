@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (587 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (588 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **587 structured architecture selection guides and trade-off FAQs** (`1174` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **588 structured architecture selection guides and trade-off FAQs** (`1176` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 587 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 588 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (74 Guides)
 
@@ -292,7 +292,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 579 | [Maritime DCSA eBL and port trade-finance orchestration selection FAQ: Route A (`Azure API Management` + `Entra Verified ID` + `Azure Confidential Ledger` + `Cosmos DB` + `Service Bus`, recommended) vs Route B (`CargoX` / `WaveBL` closed networks) vs Route C (paper BL courier flow) vs Route D (concurrent endorsement without atomic lock), covering `2.4M` eBL/year, `160` ports, `85` banks, and `P95 <= 450 ms` transfer objective](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) | [🇬🇧 EN](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) · [🇨🇳 中文](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) |
 | 587 | [Commercial EV fleet and public charging `OCPP 2.0.1` / `ISO 15118-20` / `OpenADR 3.0` `V2G` selection FAQ: Route A (`Azure API Management` + `Azure IoT Operations` + `Azure Event Grid` + `MCP` policy gates, recommended) vs Route B (`Driivz` / `AMPECO`) vs Route C (`OCPP 1.6J` polling/webhook) vs Route D (ungated charge/V2G dispatch anti-pattern), covering `140,000` connectors, `4,200` sites, `<=800ms` contract-certificate handshake, and `P99 <= 2.0s` dispatch objective](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) | [🇬🇧 EN](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) · [🇨🇳 中文](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) |
 
-### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (73 Guides)
+### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (74 Guides)
 
 > Addresses session state & episodic memory (Cosmos DB vs. Redis vs. PostgreSQL/SQL), Hybrid RAG / GraphRAG / Fabric IQ ontology, and multimodal IDP.
 
@@ -371,6 +371,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 564 | [Semiconductor 300mm fab KLARF yield multimodal RAG selection FAQ: Route A (Fabric Eventhouse + AKS GPU `ViT/DINOv2` + Azure AI Search + deterministic `Western Electric/Cpk` gate, recommended) vs Route B (KLA Klarity / Exensio) vs Route C (lot CSV plus nightly batch) vs Route D (ungated externalization anti-pattern), covering `4` fabs, `1,800` tools, `4,200,000` wafers/year, `<90s` root-cause correlation, and three-year TCO](semiconductor-wafer-klarf-yield-multimodal-rag-fabric-eventhouse-ai-search-aks-vs-kla-klarity-vs-lot-csv-selection-faq.en.md) | [🇬🇧 EN](semiconductor-wafer-klarf-yield-multimodal-rag-fabric-eventhouse-ai-search-aks-vs-kla-klarity-vs-lot-csv-selection-faq.en.md) · [🇨🇳 中文](semiconductor-wafer-klarf-yield-multimodal-rag-fabric-eventhouse-ai-search-aks-vs-kla-klarity-vs-lot-csv-selection-faq.md) |
 | 572 | [Upstream energy OSDU multimodal subsurface interpretation RAG selection FAQ: Route A (Azure Data Manager for Energy + Azure AI Search + Fabric + deterministic `MD->TVDSS`/`CRS`/JV entitlement gate, recommended) vs Route B (SLB Petrel / DS365) vs Route C (`SMB`/`NAS` desktop viewer silos) vs Route D (naive flat PDF / raw ASCII `LAS` chunking anti-pattern), covering `3.6 PiB`, `48,000` wellbores, `14` JV asset blocks, `1.9M` documents, and `P95 < 2.2s` stratigraphic retrieval](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.en.md) | [🇬🇧 EN](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.en.md) · [🇨🇳 中文](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.md) |
 | 580 | [Pharma QC stability CDS/LIMS audit RAG selection FAQ: Route A (`Microsoft Fabric` + `Azure AI Search` + `Azure AI Foundry` + deterministic `ICH Q1E` verifier + `QP` release gate, recommended) vs Route B (`Waters Empower` / `LabVantage` closed stack) vs Route C (CSV/PDF export workflow) vs Route D (ungoverned multimodal LLM)](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.en.md) | [🇬🇧 EN](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.en.md) · [🇨🇳 中文](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.md) |
+| 588 | [M&A `Clean Team` VDR antitrust redaction RAG selection FAQ: Route A (`Azure AI Search` + `Azure AI Foundry` + `Microsoft Purview` + `Datasite` delta sync, recommended) vs Route B (`Intralinks` + `Litera`) vs Route C (manual review + spreadsheets) vs Route D (shared-drive flat-index RAG), covering `42` active deals/year, `180,000` contracts/deal, `0` pre-close CSI leakage objective, `>=99.2%` `Change of Control` recall, and `P95 <= 1.6s` trimmed retrieval](ma-clean-team-vdr-antitrust-redaction-rag-foundry-ai-search-purview-datasite-vs-intralinks-litera-vs-shared-drive-selection-faq.en.md) | [🇬🇧 EN](ma-clean-team-vdr-antitrust-redaction-rag-foundry-ai-search-purview-datasite-vs-intralinks-litera-vs-shared-drive-selection-faq.en.md) · [🇨🇳 中文](ma-clean-team-vdr-antitrust-redaction-rag-foundry-ai-search-purview-datasite-vs-intralinks-litera-vs-shared-drive-selection-faq.md) |
 
 ### 3.5 Multi-Agent Orchestration, Durable Workflows, Realtime Voice & Channels (73 Guides)
 
