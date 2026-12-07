@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Clinical Trial ICH E6(R3) RBQM Multi-Agent Selection Architecture</title>
+  <desc id="desc">Swimlane architecture separating control plane, data plane, and blinding firewall for sponsor and CRO governance.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0b1020; }
+      .lane1 { fill: #12233f; stroke: #60a5fa; stroke-width: 2; }
+      .lane2 { fill: #102a2a; stroke: #34d399; stroke-width: 2; }
+      .lane3 { fill: #2a1b2a; stroke: #f472b6; stroke-width: 2; }
+      .card { fill: #111827; stroke: #93c5fd; stroke-width: 2; rx: 12; ry: 12; }
+      .card2 { fill: #0f172a; stroke: #6ee7b7; stroke-width: 2; rx: 12; ry: 12; }
+      .card3 { fill: #1f1633; stroke: #f9a8d4; stroke-width: 2; rx: 12; ry: 12; }
+      .text { fill: #e5e7eb; font-family: Segoe UI, Arial, sans-serif; font-size: 22px; }
+      .small { fill: #cbd5e1; font-family: Segoe UI, Arial, sans-serif; font-size: 18px; }
+      .title { fill: #f8fafc; font-family: Segoe UI, Arial, sans-serif; font-size: 30px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1800" height="1200" class="bg"/>
+  <text x="60" y="70" class="title">Flagship #11: ICH E6(R3) RBQM Multi-Agent Selection Architecture</text>
+  <rect x="40" y="110" width="1720" height="300" class="lane1"/>
+  <rect x="40" y="430" width="1720" height="300" class="lane2"/>
+  <rect x="40" y="750" width="1720" height="380" class="lane3"/>
+  <text x="70" y="150" class="text">Control Plane and Governance</text>
+  <text x="70" y="470" class="text">Data Plane and Signal Processing</text>
+  <text x="70" y="790" class="text">Blinding Firewall and Human Signoff</text>
+  <rect x="110" y="190" width="340" height="90" class="card"/>
+  <text x="130" y="225" class="small">APIM MCP Gateway Policy Gate</text>
+  <text x="130" y="255" class="small">Identity, quota, and boundary enforcement</text>
+  <rect x="520" y="190" width="380" height="90" class="card"/>
+  <text x="540" y="225" class="small">Durable Functions Orchestrator</text>
+  <text x="540" y="255" class="small">Stateful escalation and compensation</text>
+  <rect x="970" y="190" width="360" height="90" class="card"/>
+  <text x="990" y="225" class="small">Azure AI Foundry Agent Service</text>
+  <text x="990" y="255" class="small">Structured interpretation summaries</text>
+  <rect x="1380" y="190" width="320" height="90" class="card"/>
+  <text x="1400" y="225" class="small">Confidential Ledger</text>
+  <text x="1400" y="255" class="small">21 CFR Part 11 immutable trail</text>
+  <rect x="110" y="510" width="360" height="95" class="card2"/>
+  <text x="130" y="545" class="small">Medidata Rave EDC stream</text>
+  <text x="130" y="575" class="small">eCRF and query lifecycle payloads</text>
+  <rect x="540" y="510" width="360" height="95" class="card2"/>
+  <text x="560" y="545" class="small">Veeva Vault CTMS and eTMF events</text>
+  <text x="560" y="575" class="small">Monitoring and document metadata</text>
+  <rect x="970" y="510" width="360" height="95" class="card2"/>
+  <text x="990" y="545" class="small">Deterministic RBQM scoring engine</text>
+  <text x="990" y="575" class="small">Mahalanobis and Poisson-Gamma risk</text>
+  <rect x="1380" y="510" width="320" height="95" class="card2"/>
+  <text x="1400" y="545" class="small">QTL breach solver</text>
+  <text x="1400" y="575" class="small">ICF versus first-procedure verifier</text>
+  <rect x="130" y="850" width="420" height="110" class="card3"/>
+  <text x="150" y="890" class="small">Blinded role scope partition</text>
+  <text x="150" y="920" class="small">No randomization-table crossover</text>
+  <rect x="650" y="850" width="500" height="110" class="card3"/>
+  <text x="670" y="890" class="small">Lead CRA plus Medical Monitor signoff</text>
+  <text x="670" y="920" class="small">Mandatory before high-impact closure</text>
+  <rect x="1240" y="850" width="420" height="110" class="card3"/>
+  <text x="1260" y="890" class="small">Regulatory evidence package</text>
+  <text x="1260" y="920" class="small">CDISC lineage plus closure rationale</text>
+  <text x="90" y="1080" class="small">Scale anchor: 18 trials, 1450 sites, 42000 subjects, 6.8M eCRF events, 1.9M ePRO events per year</text>
+  <text x="90" y="1110" class="small">Target posture: deterministic gates, strict blinding firewall, dual signoff, replayable closure chain, and bounded P95 escalation latency</text>
+</svg>

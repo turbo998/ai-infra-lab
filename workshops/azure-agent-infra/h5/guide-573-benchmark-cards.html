@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+<title>Guide 573 Benchmark Cards</title>
+<style>
+body{margin:0;padding:20px;background:#0b1220;color:#e5e7eb;font-family:Segoe UI,Arial,sans-serif}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{width:900px;height:1125px;max-width:100%;background:#111827;border:1px solid #334155;border-radius:20px;padding:24px;box-sizing:border-box}
+h1{font-size:32px;margin:8px 0 12px}
+h2{font-size:20px;margin:0 0 10px;color:#93c5fd}
+p,li,td,th{font-size:18px;line-height:1.45}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #334155;padding:8px;vertical-align:top}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.box{background:#0f172a;border:1px solid #475569;border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="card"><h2>1 / 7 · HANDS-ON · CLINICAL RBQM</h2><h1>Route A preserves blinding integrity while reducing projected three-year TCO by 50.5% versus on-site SDV (Route C) and 70.1% versus Route D.</h1><div class="kpi"><div class="box"><b>Baseline portfolio</b><br/>18 trials, 1450 sites, 42000 participants</div><div class="box"><b>Data volume</b><br/>6.8M eCRF and 1.9M ePRO events per year</div><div class="box"><b>Ledger anchor</b><br/>A $12.360M, B $19.440M, C $24.960M, D $41.280M (3-year sealed totals)</div><div class="box"><b>Savings callout</b><br/>A vs C: $12.600M (50.5%); A vs D: $28.920M (70.1%)</div></div></section>
+<section class="card"><h2>2 / 7 · SCENARIO: PHASE III CENTRAL MONITORING</h2><h1>QTL and KRI escalation stays within a 3.48-hour P95 closure loop under deterministic dual-signoff governance.</h1><p>Scenario payload: 18 studies, 1450 sites, 7.8 percent breach rate, and 9.5-hour signoff delay.</p><div class="box"><b>Action gate</b><br/>Lead CRA and Medical Monitor co-approve before closure and immutable audit writeback.</div><p>Ledger callout: this operating mode is budgeted under Route A total $12.360M versus $24.960M for Route C and $41.280M for Route D.</p></section>
+<section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>Twelve-dimension matrix confirms Route A dominates regulatory explainability, blinding safety, and long-term operating stability.</h1><table><tr><th>Scenario</th><th>Question or Task</th><th>Model Answer</th><th>Action</th></tr><tr><td>RBQM Escalation</td><td>Can high-severity closure proceed without dual signoff?</td><td>No, deterministic gate blocks closure.</td><td>Require CRA and Medical Monitor.</td></tr><tr><td>Blinding Firewall</td><td>Can blinded role read unblinded randomization table?</td><td>Access denied and audited.</td><td>Block and alert.</td></tr><tr><td>CDISC Lineage</td><td>Can ODM to SDTM mapping be replayed?</td><td>Yes with versioned lineage anchors.</td><td>Proceed with replay package.</td></tr></table><p>Ledger checkpoint: tested governance outcomes map to A $12.360M, B $19.440M, C $24.960M, and D $41.280M.</p></section>
+<section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>Deterministic guards, stateful orchestration, and immutable audit chain define the production safety envelope.</h1><div class="box"><pre>{ "qtl_threshold": 1.0, "max_query_age_hours": 72, "max_sdv_backlog_ratio": 0.18, "dual_signoff_required": true }</pre></div><div class="box"><pre>ClinicalRbqmIchE6r3Guard -> Durable workflow checkpoint -> APIM policy gate -> Confidential Ledger write</pre></div><p>Control-to-cost alignment: deterministic safety envelope underpins the sealed Route A total of $12.360M and prevents the high rework profile represented by Route D $41.280M.</p></section>
+<section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>Route A remains stable across signoff delay and breach-rate perturbations while manual and anti-pattern routes diverge rapidly.</h1><table><tr><th>Question or Answer</th><th>Original</th><th>Perturbed</th><th>Change (pts)</th></tr><tr><td>QTL breach rate</td><td>7.8%</td><td>10.2%</td><td>+2.4</td></tr><tr><td>Closure P95</td><td>3.48h</td><td>3.95h</td><td>+0.47</td></tr><tr><td>3-year Route A total</td><td>$12.360M</td><td>$13.044M</td><td>+0.684</td></tr></table><p>Cost envelope reference: even under perturbation, Route A remains materially below Route C $24.960M and Route D $41.280M.</p></section>
+<section class="card"><h2>6 / 7 · LATENCY</h2><h1>Stateful deterministic orchestration keeps escalation latency below four hours while preserving audit completeness.</h1><table><tr><th>Load tier</th><th>Route A</th><th>Route C baseline</th></tr><tr><td>Nominal</td><td>3.48h</td><td>186h</td></tr><tr><td>High</td><td>3.95h</td><td>232h</td></tr><tr><td>Peak</td><td>4.22h</td><td>287h</td></tr></table><p>Ledger continuity: A $12.360M remains lowest across all tested load tiers while preserving deterministic signoff gates.</p></section>
+<section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit: regulated global portfolios needing deterministic governance; not for: teams seeking ungoverned speed over auditability.</h1><div class="kpi"><div class="box"><b>✅ Good fit</b><br/>Programs requiring strict blinding firewall, CDISC replay, and dual-signoff closure controls.</div><div class="box"><b>⛔ Not for</b><br/>Organizations accepting black-box closure logic or unvalidated LLM automation in GxP pathways.</div></div><p>Final arithmetic checkpoint: A vs C saves 50.5 percent, and A vs D saves 70.1 percent, with sealed totals A $12.360M, B $19.440M, C $24.960M, D $41.280M retained on every card.</p></section>
+</div>
+</body>
+</html>

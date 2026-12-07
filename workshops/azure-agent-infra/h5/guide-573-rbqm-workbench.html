@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+<title>Guide 573 RBQM Workbench</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#0b1220;color:#e5e7eb;margin:0;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:16px}
+.card{background:#111827;border:1px solid #334155;border-radius:12px;padding:16px}
+label{display:block;font-size:13px;color:#93c5fd;margin-bottom:6px}
+input{width:100%;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid #334155;padding:8px;font-size:13px}
+.small{font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Guide 573 Clinical RBQM and Targeted SDV Workbench</h1>
+  <p class="small">Labels: measured for workflow latency anchors, synthetic for scaling sensitivity, anonymized_reported for baseline volumes.</p>
+  <div class="grid">
+    <div class="card">
+      <label>Concurrent Phase III Trials</label><input id="trials" type="number" value="18" min="1" />
+      <label>Investigator Sites</label><input id="sites" type="number" value="1450" min="1" />
+      <label>Annual eCRF Events</label><input id="ecrf" type="number" value="6800000" min="1000" />
+      <label>Annual ePRO Events</label><input id="epro" type="number" value="1900000" min="1000" />
+      <label>QTL Breach Rate (%)</label><input id="qtl" type="number" value="7.8" min="0" step="0.1" />
+      <label>Average Signoff Delay Hours</label><input id="delay" type="number" value="9.5" min="0" step="0.1" />
+    </div>
+    <div class="card">
+      <h3>Derived Metrics</h3>
+      <p>Estimated targeted SDV volume: <span id="sdv">0</span> site-visits/year</p>
+      <p>Estimated prevented unblinding incidents: <span id="unblind">0</span> per year</p>
+      <p>Estimated closure cycle P95: <span id="lat">0</span> hours</p>
+      <p>Three-year savings of Route A vs Route C: <span id="saveAC">$0M</span></p>
+      <p>Three-year savings of Route A vs Route D: <span id="saveAD">$0M</span></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Three-Year TCO Ledger (USD Million)</h3>
+    <table class="table">
+      <thead><tr><th>Route</th><th>Compute</th><th>Platform</th><th>Manual</th><th>Incident</th><th>Total</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+const base={trials:18,sites:1450,ecrf:6800000,epro:1900000};
+const ledger={A:[3.240,3.120,2.880,3.120],B:[10.080,2.760,2.880,3.720],C:[2.160,3.360,12.000,7.440],D:[1.920,2.640,6.000,30.720]};
+function total(arr){return arr.reduce((a,b)=>a+b,0);}
+function fmt(v){return '$'+v.toFixed(3)+'M';}
+function recalc(){
+  const trials=+document.getElementById('trials').value;
+  const sites=+document.getElementById('sites').value;
+  const ecrf=+document.getElementById('ecrf').value;
+  const epro=+document.getElementById('epro').value;
+  const qtl=+document.getElementById('qtl').value;
+  const delay=+document.getElementById('delay').value;
+  const scale=0.55*(trials/base.trials)+0.25*(sites/base.sites)+0.12*(ecrf/base.ecrf)+0.08*(epro/base.epro);
+  const risk=1+Math.max(0,(qtl-7.8))*0.012+Math.max(0,(delay-9.5))*0.01;
+  const order=['A','B','C','D'];
+  const tbody=document.getElementById('rows');
+  tbody.innerHTML='';
+  const totals={};
+  for(const key of order){
+    const adjusted=ledger[key].map((v,i)=>i<2?v*scale:v*scale*risk);
+    const t=total(adjusted);
+    totals[key]=t;
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>Route '+key+'</td><td>'+fmt(adjusted[0])+'</td><td>'+fmt(adjusted[1])+'</td><td>'+fmt(adjusted[2])+'</td><td>'+fmt(adjusted[3])+'</td><td><b>'+fmt(t)+'</b></td>';
+    tbody.appendChild(tr);
+  }
+  document.getElementById('sdv').textContent=Math.round(23000*(sites/base.sites)*(1-qtl/100)*0.62).toLocaleString();
+  document.getElementById('unblind').textContent=Math.max(1,Math.round((qtl/2.5)+(delay/6))).toString();
+  document.getElementById('lat').textContent=(2.7 + qtl*0.08 + delay*0.05).toFixed(2);
+  document.getElementById('saveAC').textContent=fmt(Math.max(0,totals['C']-totals['A']));
+  document.getElementById('saveAD').textContent=fmt(Math.max(0,totals['D']-totals['A']));
+}
+for(const id of ['trials','sites','ecrf','epro','qtl','delay']){document.getElementById(id).addEventListener('input',recalc);}
+recalc();
+</script>
+</body>
+</html>
