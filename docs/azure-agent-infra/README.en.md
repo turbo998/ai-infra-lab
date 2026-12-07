@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (586 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (587 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **586 structured architecture selection guides and trade-off FAQs** (`1172` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **587 structured architecture selection guides and trade-off FAQs** (`1174` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 586 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 587 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (74 Guides)
 
@@ -211,7 +211,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 578 | [Live-commerce interactive avatar selection FAQ: Route A (`Azure AI Speech` + `AKS` `TensorRT` + `NVENC` + `WebRTC` + real-time SKU grounding + `C2PA`, recommended) vs Route B (`HeyGen` / `Synthesia` metered SaaS) vs Route C (`VOD` loops + text overlays) vs Route D (ungoverned free-form anti-pattern), covering `18` languages, `1,800` concurrent `1080p@30fps` sessions, `420,000` turns/hour, and `&#124;Delta_AV&#124; <= 45 ms`](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) | [🇬🇧 EN](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) · [🇨🇳 中文](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) |
 | 586 | [Utility-corridor LiDAR point-cloud 3D GPU serving selection FAQ: Route A (`AKS` GPU pools + `COPC` range streaming + `PDAL` geodesy and sag normalization + `Triton` `PointTransformerV3` + `NERC FAC-003` gates, recommended) vs Route B (`ArcGIS` / `Fugro` commercial suites) vs Route C (CPU `laspy` coarse batch pipeline) vs Route D (2D RGB-only distance-estimation anti-pattern), covering `85,000` corridor-km/month, `280B` points, and `<=15 min/100km` storm triage SLA](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.en.md) | [🇬🇧 EN](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.en.md) · [🇨🇳 中文](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.md) |
 
-### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (73 Guides)
+### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (74 Guides)
 
 > Focuses on APIM AI Gateway governance across clouds, Remote MCP registry & schema pinning, A2A federation, tenant fairness, and token-drain defense.
 
@@ -290,6 +290,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 563 | [Capital markets 15c3-5 pre-trade risk and FIX 4.4 kill-switch MCP gateway selection FAQ: Route A (APIM SHGW + Managed Redis atomic exposure + QuickFIX airlock, recommended) vs Route B (Broadridge / Fidessa) vs Route C (EOD/T+1 batch) vs Route D (no independent deterministic gate anti-pattern), covering `P99<8ms` pre-trade controls, cross-desk atomic state, and three-year TCO](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.en.md) | [🇬🇧 EN](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.en.md) · [🇨🇳 中文](capital-markets-15c3-5-fix-pretrade-killswitch-mcp-apim-redis-quickfix-vs-broadridge-fidessa-vs-direct-oms-selection-faq.md) |
 | 571 | [Healthcare payer-provider `CMS-0057-F` prior-authorization selection FAQ: Route A (APIM + MCP gateway + Azure Health Data Services FHIR R4 + deterministic CQL + Medical Director co-signature, recommended) vs Route B (Availity / Cohere) vs Route C (fax/portal manual review) vs Route D (unaudited autonomous LLM denial anti-pattern), covering `6.8M` covered lives, `420,000` monthly requests, `140` provider EHRs, `CRD P95 < 1.5s`, and `72h/7d` SLA](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.en.md) | [🇬🇧 EN](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.en.md) · [🇨🇳 中文](healthcare-cms-0057f-fhir-prior-auth-crd-dtr-pas-mcp-apim-ahds-cql-vs-availity-cohere-vs-fax-portal-selection-faq.md) |
 | 579 | [Maritime DCSA eBL and port trade-finance orchestration selection FAQ: Route A (`Azure API Management` + `Entra Verified ID` + `Azure Confidential Ledger` + `Cosmos DB` + `Service Bus`, recommended) vs Route B (`CargoX` / `WaveBL` closed networks) vs Route C (paper BL courier flow) vs Route D (concurrent endorsement without atomic lock), covering `2.4M` eBL/year, `160` ports, `85` banks, and `P95 <= 450 ms` transfer objective](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) | [🇬🇧 EN](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) · [🇨🇳 中文](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) |
+| 587 | [Commercial EV fleet and public charging `OCPP 2.0.1` / `ISO 15118-20` / `OpenADR 3.0` `V2G` selection FAQ: Route A (`Azure API Management` + `Azure IoT Operations` + `Azure Event Grid` + `MCP` policy gates, recommended) vs Route B (`Driivz` / `AMPECO`) vs Route C (`OCPP 1.6J` polling/webhook) vs Route D (ungated charge/V2G dispatch anti-pattern), covering `140,000` connectors, `4,200` sites, `<=800ms` contract-certificate handshake, and `P99 <= 2.0s` dispatch objective](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) | [🇬🇧 EN](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) · [🇨🇳 中文](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) |
 
 ### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (73 Guides)
 
