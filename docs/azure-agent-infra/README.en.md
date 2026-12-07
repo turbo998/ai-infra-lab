@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (576 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (577 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **576 structured architecture selection guides and trade-off FAQs** (`1152` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **577 structured architecture selection guides and trade-off FAQs** (`1154` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,9 +41,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 576 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 577 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (72 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (73 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -127,6 +127,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 553 | [Biopharma GxP clinical biostatistics validated sandbox selection FAQ: Pattern A (digest-pinned AKS/AML GxP sandbox + CDISC WORM lineage + dual-programming QC guard, recommended) vs Pattern B (Posit / SAS Viya commercial SCE) vs Pattern C (VDI/laptop manual QC) vs Pattern D (mutable internet package install and unblinding-risk anti-pattern), covering 21 CFR Part 11 e-signature controls, database-lock gates, and three-year TCO](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.en.md) | [🇬🇧 EN](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.en.md) · [🇨🇳 中文](biopharma-gxp-clinical-biostatistics-cdisc-adam-sdtm-r-sas-validated-sandbox-aml-aks-worm-vs-posit-sas-viya-vs-laptop-rstudio-selection-faq.md) |
 | 561 | [Biologics protein engineering GPU sandbox and pre-synthesis biosecurity airlock selection FAQ: Route A (AKS ND H200 v5 + Kata + Managed Lustre + IGSC airlock, recommended) vs Route B (Cradle / LatchBio) vs Route C (shared Slurm + unisolated Conda) vs Route D (unscreened synthesis dispatch anti-pattern), covering CDR sovereignty, OpenMM/GROMACS customization, and three-year TCO](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) | [🇬🇧 EN](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.en.md) · [🇨🇳 中文](biologics-protein-alphafold-openmm-gpu-sandbox-aks-ndv5-kata-lustre-vs-cradle-latchbio-vs-shared-slurm-selection-faq.md) |
 | 569 | [Quant PIT walk-forward backtest sandbox selection FAQ: Route A (AKS Kata VM-isolated ephemeral sandboxes + ADLS Point-in-Time bitemporal airlock + Ray/Polars vectorized engine + Deflated Sharpe gate, recommended) vs Route B (BQuant / QuantConnect) vs Route C (shared long-lived research VMs/JupyterHub) vs Route D (ungated latest-snapshot lookahead anti-pattern), covering `240,000` monthly jobs, `1.8 PiB` data plane, and three-year TCO](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) | [🇬🇧 EN](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) · [🇨🇳 中文](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.md) |
+| 577 | [Automotive ISO 26262 vECU firmware sandbox selection FAQ: Route A (AKS Arm64 + Kata + QEMU + CBMC + immutable safety archive, recommended) vs Route B (dSPACE / Vector commercial cloud SIL) vs Route C (physical HIL queue) vs Route D (shared-host x86 ungated anti-pattern), covering `180,000` monthly runs, `42` ECU programs, and `100%` `MC/DC` target](automotive-iso26262-misra-vecu-firmware-sandbox-aks-arm64-kata-qemu-cbmc-vs-dspace-vector-vs-physical-hil-selection-faq.en.md) | [🇬🇧 EN](automotive-iso26262-misra-vecu-firmware-sandbox-aks-arm64-kata-qemu-cbmc-vs-dspace-vector-vs-physical-hil-selection-faq.en.md) · [🇨🇳 中文](automotive-iso26262-misra-vecu-firmware-sandbox-aks-arm64-kata-qemu-cbmc-vs-dspace-vector-vs-physical-hil-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (72 Guides)
 
