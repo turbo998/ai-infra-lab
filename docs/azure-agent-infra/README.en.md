@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (593 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (594 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **593 structured architecture selection guides and trade-off FAQs** (`1186` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **594 structured architecture selection guides and trade-off FAQs** (`1188` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 593 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 594 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (75 Guides)
 
@@ -131,7 +131,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 585 | [Industrial `IEC 61131-3` PLC ST safety-verification sandbox selection FAQ: Route A (`AKS` + `Kata` + `CODESYS`/`OpenPLC` + `PLCverif` + `nuXmv` + `Azure IoT Operations`, recommended) vs Route B (`TIA Portal` / Emulate3D) vs Route C (manual FAT benches) vs Route D (direct live PLC push anti-pattern), covering `45,000` monthly verification runs, `18` plants, and `<=10ms` scan budget](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.en.md) | [🇬🇧 EN](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.en.md) · [🇨🇳 中文](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.md) |
 | 593 | [EDA `SystemVerilog`/`Verilog` RTL sandbox selection FAQ: Route A (`AKS` + `Kata` + `Azure Batch` + `Azure NetApp Files` + `Verilator` + `SymbiYosys`, recommended) vs Route B (`Synopsys VCS` / `Cadence Xcelium` full commercial farm) vs Route C (persistent EDA VDI) vs Route D (shared EDA host anti-pattern), covering `18` design teams, `42,000` runs/day, and `P95 <= 42s`](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.en.md) | [🇬🇧 EN](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.en.md) · [🇨🇳 中文](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.md) |
 
-### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (74 Guides)
+### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (75 Guides)
 
 > Covers PTU vs. Serverless MaaS vs. AKS+KAITO/vLLM serving, SLM/LLM cascade routing, SFT/RFT/Multi-LoRA adaptation, and GPU fractional sharing.
 
@@ -211,6 +211,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 570 | [Digital pathology DICOM WSI gigapixel serving selection FAQ: Route A (AKS + Triton two-stage ensemble + DALI/cuCIM decode + GigaPath/UNI encoding + Azure Health Data Services, recommended) vs Route B (Paige / PathAI) vs Route C (CPU OpenSlide serial decode + unbatched GPU) vs Route D (`1024x1024` thumbnail anti-pattern), covering `180,000` slides/month, `42,000` tiles/slide, `2.4 PiB`, and STAT `P95 < 18s`](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.en.md) | [🇬🇧 EN](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.en.md) · [🇨🇳 中文](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.md) |
 | 578 | [Live-commerce interactive avatar selection FAQ: Route A (`Azure AI Speech` + `AKS` `TensorRT` + `NVENC` + `WebRTC` + real-time SKU grounding + `C2PA`, recommended) vs Route B (`HeyGen` / `Synthesia` metered SaaS) vs Route C (`VOD` loops + text overlays) vs Route D (ungoverned free-form anti-pattern), covering `18` languages, `1,800` concurrent `1080p@30fps` sessions, `420,000` turns/hour, and `&#124;Delta_AV&#124; <= 45 ms`](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) | [🇬🇧 EN](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) · [🇨🇳 中文](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) |
 | 586 | [Utility-corridor LiDAR point-cloud 3D GPU serving selection FAQ: Route A (`AKS` GPU pools + `COPC` range streaming + `PDAL` geodesy and sag normalization + `Triton` `PointTransformerV3` + `NERC FAC-003` gates, recommended) vs Route B (`ArcGIS` / `Fugro` commercial suites) vs Route C (CPU `laspy` coarse batch pipeline) vs Route D (2D RGB-only distance-estimation anti-pattern), covering `85,000` corridor-km/month, `280B` points, and `<=15 min/100km` storm triage SLA](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.en.md) | [🇬🇧 EN](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.en.md) · [🇨🇳 中文](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.md) |
+| 594 | [Digital pathology `WSI` GPU serving selection FAQ: Route A (`AKS` + `Triton Inference Server` + `TensorRT` + `MONAI` + `Azure Health Data Services`, recommended) vs Route B (`Paige` / `Sectra`) vs Route C (manual ROI + CPU/T4) vs Route D (`OpenSlide` monolithic decode anti-pattern), covering `42` labs, `95,000` slides/day, and `P95 <= 6.5s`](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.en.md) | [🇬🇧 EN](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.en.md) · [🇨🇳 中文](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) |
 
 ### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (74 Guides)
 
