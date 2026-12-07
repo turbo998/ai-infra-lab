@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（573 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（574 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **573 个架构选型、平台对比与安全治理决策专题**（共 `1146` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **574 个架构选型、平台对比与安全治理决策专题**（共 `1148` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 573 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 574 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（72 篇）
 
@@ -444,7 +444,7 @@
 | 565 | [全球航司 IRROPS 机组恢复选型 FAQ：Route A（Foundry + Durable Functions + `cuOpt/HiGHS` 确定性合法性求解，推荐）vs Route B（Jeppesen / Sabre）vs Route C（人工排班台）vs Route D（无确定性 legality 反模式），覆盖 `Part 117`、`ORO.FTL`、`CBA` 约束，`680` aircraft、`22,000` crew、`3,100` daily legs 与 `<4 min` 全网恢复目标及三年 TCO](airline-crew-far117-irrops-recovery-multi-agent-foundry-durable-cuopt-vs-jeppesen-sabre-vs-manual-crew-desk-selection-faq.md) | [🇨🇳 中文](airline-crew-far117-irrops-recovery-multi-agent-foundry-durable-cuopt-vs-jeppesen-sabre-vs-manual-crew-desk-selection-faq.md) · [🇬🇧 EN](airline-crew-far117-irrops-recovery-multi-agent-foundry-durable-cuopt-vs-jeppesen-sabre-vs-manual-crew-desk-selection-faq.en.md) |
 | 573 | [临床试验 ICH E6(R3) RBQM 与 SDV 多智能体选型 FAQ：Route A（Azure AI Foundry + Durable Functions + Medidata Rave + Veeva Vault + 双签核审计链，推荐）vs Route B（IQVIA / Clario）vs Route C（现场 CRA 全量监查）vs Route D（未验证 LLM 自动关单反模式），覆盖 `18` trials、`1,450` sites、`42,000` subjects、`6.8M` eCRF 与 `1.9M` ePRO/year](clinical-trial-ich-e6r3-rbqm-sdv-multi-agent-foundry-durable-medidata-veeva-vs-iqvia-clario-vs-onsite-cra-selection-faq.md) | [🇨🇳 中文](clinical-trial-ich-e6r3-rbqm-sdv-multi-agent-foundry-durable-medidata-veeva-vs-iqvia-clario-vs-onsite-cra-selection-faq.md) · [🇬🇧 EN](clinical-trial-ich-e6r3-rbqm-sdv-multi-agent-foundry-durable-medidata-veeva-vs-iqvia-clario-vs-onsite-cra-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（71 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（72 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -521,6 +521,7 @@
 | 550 | [代理行跨境清算 SWIFT CSCF 与 ISO 20022 支付修复机密计算智能体选型 FAQ：Pattern A（Confidential Enclave + Managed HSM + Entra 四眼审批，推荐）vs Pattern B（Bottomline / EastNets 托管平台）vs Pattern C（共享堡垒机人工修复）vs Pattern D（多租户公共 LLM 直改报文反模式），覆盖 OFAC 复筛、LAU 签名与 `<15 min` 截止窗口治理](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) | [🇨🇳 中文](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.md) · [🇬🇧 EN](correspondent-banking-swift-csp-iso20022-payment-repair-enclave-agent-confidential-aci-mhsm-entra-vs-bottomline-eastnets-vs-shared-bastion-selection-faq.en.md) |
 | 558 | [电力公用事业 NERC CIP ESP/SCADA 零信任智能体证据与补丁建议选型 FAQ：Route A（Azure Arc + Data Diode + Purview BCSI + Managed HSM，推荐）vs Route B（Claroty / Dragos 商业套件）vs Route C（Jump Host + RDP 人工基线）vs Route D（跨 ESP 入站云端直连反模式），覆盖 CIP-005/CIP-010/CIP-013、站点级漂移闭环与三年 TCO](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.md) | [🇨🇳 中文](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.md) · [🇬🇧 EN](utility-nerc-cip-esp-scada-zero-trust-agent-arc-purview-mhsm-data-diode-vs-claroty-dragos-vs-jump-host-rdp-selection-faq.en.md) |
 | 566 | [全球零售与酒店业 PCI DSS v4 P2PE 代币化智能体选型 FAQ：Route A（P2PE 终端 + APIM Luhn/SAD 阻断 + Confidential 受控代理 + Managed HSM `DUKPT/AES-FF1`，推荐）vs Route B（Adyen / Shift4 商业 PSP Vault）vs Route C（应用层 Regex 脱敏）vs Route D（PAN/SAD 入提示词反模式），覆盖 `2,400` 门店、`180,000,000` 年交易规模、Zero-CDE 边界与三年 TCO](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.md) | [🇨🇳 中文](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.md) · [🇬🇧 EN](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.en.md) |
+| 574 | [欧盟 DORA ICT 集中度、RoI 与压力退出治理选型 FAQ：Route A（Purview + Sentinel + APIM + Confidential Ledger，推荐）vs Route B（Archer / MetricStream）vs Route C（静态 Excel 年度 RoI）vs Route D（影子 AI 与未披露 Nth-Party 反模式），覆盖 `14` Member States、`62` CIFs、`380` 合同、`1,240` 边与 `4.2B` 年调用](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) | [🇨🇳 中文](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) · [🇬🇧 EN](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（71 篇）
 
