@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (580 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (581 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **580 structured architecture selection guides and trade-off FAQs** (`1160` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **581 structured architecture selection guides and trade-off FAQs** (`1162` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 580 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 581 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (73 Guides)
 
@@ -369,7 +369,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 572 | [Upstream energy OSDU multimodal subsurface interpretation RAG selection FAQ: Route A (Azure Data Manager for Energy + Azure AI Search + Fabric + deterministic `MD->TVDSS`/`CRS`/JV entitlement gate, recommended) vs Route B (SLB Petrel / DS365) vs Route C (`SMB`/`NAS` desktop viewer silos) vs Route D (naive flat PDF / raw ASCII `LAS` chunking anti-pattern), covering `3.6 PiB`, `48,000` wellbores, `14` JV asset blocks, `1.9M` documents, and `P95 < 2.2s` stratigraphic retrieval](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.en.md) | [🇬🇧 EN](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.en.md) · [🇨🇳 中文](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.md) |
 | 580 | [Pharma QC stability CDS/LIMS audit RAG selection FAQ: Route A (`Microsoft Fabric` + `Azure AI Search` + `Azure AI Foundry` + deterministic `ICH Q1E` verifier + `QP` release gate, recommended) vs Route B (`Waters Empower` / `LabVantage` closed stack) vs Route C (CSV/PDF export workflow) vs Route D (ungoverned multimodal LLM)](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.en.md) | [🇬🇧 EN](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.en.md) · [🇨🇳 中文](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.md) |
 
-### 3.5 Multi-Agent Orchestration, Durable Workflows, Realtime Voice & Channels (72 Guides)
+### 3.5 Multi-Agent Orchestration, Durable Workflows, Realtime Voice & Channels (73 Guides)
 
 > Covers Microsoft Agent Framework (MAF) modernization, durable HITL workflows, WebRTC/ACS real-time voice & avatars, and M365/CRM/SDLC channels.
 
@@ -447,6 +447,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 557 | [Global trade-finance documentary LC discrepancy multi-agent selection FAQ: Pattern A (Foundry + Azure AI Content Understanding + Durable Functions + Finastra, recommended) vs Pattern B (Traydstream / Surecomp hosted SaaS) vs Pattern C (traditional manual examination desk) vs Pattern D (unconstrained frontier model direct SWIFT-action anti-pattern), covering UCP 600/ISBP 821, MT700/MT707/MT734 alignment, AIS+OFAC sanctions blocking, and three-year TCO](trade-finance-ucp600-lc-discrepancy-multi-agent-foundry-cu-durable-finastra-vs-surecomp-traydstream-vs-manual-desk-selection-faq.en.md) | [🇬🇧 EN](trade-finance-ucp600-lc-discrepancy-multi-agent-foundry-cu-durable-finastra-vs-surecomp-traydstream-vs-manual-desk-selection-faq.en.md) · [🇨🇳 中文](trade-finance-ucp600-lc-discrepancy-multi-agent-foundry-cu-durable-finastra-vs-surecomp-traydstream-vs-manual-desk-selection-faq.md) |
 | 565 | [Global airline IRROPS crew-recovery selection FAQ: Route A (Foundry + Durable Functions + `cuOpt/HiGHS` deterministic legality solving, recommended) vs Route B (Jeppesen / Sabre) vs Route C (manual crew desk) vs Route D (no deterministic legality anti-pattern), covering `Part 117`, `ORO.FTL`, `CBA` constraints, `680` aircraft, `22,000` crew, `3,100` daily legs, `<4 min` network recovery objective, and three-year TCO](airline-crew-far117-irrops-recovery-multi-agent-foundry-durable-cuopt-vs-jeppesen-sabre-vs-manual-crew-desk-selection-faq.en.md) | [🇬🇧 EN](airline-crew-far117-irrops-recovery-multi-agent-foundry-durable-cuopt-vs-jeppesen-sabre-vs-manual-crew-desk-selection-faq.en.md) · [🇨🇳 中文](airline-crew-far117-irrops-recovery-multi-agent-foundry-durable-cuopt-vs-jeppesen-sabre-vs-manual-crew-desk-selection-faq.md) |
 | 573 | [Clinical trial ICH E6(R3) RBQM and SDV multi-agent selection FAQ: Route A (Azure AI Foundry + Durable Functions + Medidata Rave + Veeva Vault + dual-signoff audit chain, recommended) vs Route B (IQVIA / Clario) vs Route C (on-site CRA full monitoring) vs Route D (unvalidated LLM auto-closure anti-pattern), covering `18` trials, `1,450` sites, `42,000` subjects, `6.8M` eCRF, and `1.9M` ePRO events per year](clinical-trial-ich-e6r3-rbqm-sdv-multi-agent-foundry-durable-medidata-veeva-vs-iqvia-clario-vs-onsite-cra-selection-faq.en.md) | [🇬🇧 EN](clinical-trial-ich-e6r3-rbqm-sdv-multi-agent-foundry-durable-medidata-veeva-vs-iqvia-clario-vs-onsite-cra-selection-faq.en.md) · [🇨🇳 中文](clinical-trial-ich-e6r3-rbqm-sdv-multi-agent-foundry-durable-medidata-veeva-vs-iqvia-clario-vs-onsite-cra-selection-faq.md) |
+| 581 | [Syndicated loan covenant-waiver multi-agent selection FAQ: Route A (`Azure AI Foundry` + `Content Understanding` + `Durable Functions` + `Loan IQ` `MCP`, recommended) vs Route B (`CreditLens` / `nCino`) vs Route C (Agency Desk + Excel) vs Route D (unsupervised single-agent RAG anti-pattern)](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.en.md) | [🇬🇧 EN](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.en.md) · [🇨🇳 中文](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.md) |
 
 ### 3.6 Zero-Trust Identity, Private Networking & Regulated AI Compliance (72 Guides)
 
