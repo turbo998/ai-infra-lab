@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（577 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（578 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **577 个架构选型、平台对比与安全治理决策专题**（共 `1154` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **578 个架构选型、平台对比与安全治理决策专题**（共 `1156` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 577 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 578 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（73 篇）
 
@@ -128,7 +128,7 @@
 | 569 | [量化 PIT 滚动回测沙箱选型 FAQ：Route A（AKS Kata VM 隔离瞬时沙箱 + ADLS Point-in-Time 双时态气闸 + Ray/Polars 向量化引擎 + Deflated Sharpe 门禁，推荐）vs Route B（BQuant / QuantConnect）vs Route C（共享长驻研究 VM/JupyterHub）vs Route D（无门禁最新快照前视偏差反模式），覆盖 `240,000` 月回测任务、`1.8 PiB` 数据面与三年 TCO](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.md) | [🇨🇳 中文](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.md) · [🇬🇧 EN](quant-pit-walk-forward-backtest-sandbox-aks-kata-parquet-polars-airlock-vs-bquant-quantconnect-vs-lookahead-selection-faq.en.md) |
 | 577 | [汽车 ISO 26262 与 vECU 固件沙箱选型 FAQ：Route A（AKS Arm64 + Kata + QEMU + CBMC + ISO 26262 不可变证据归档，推荐）vs Route B（dSPACE / Vector 商业云 SIL）vs Route C（物理 HIL 排队）vs Route D（共享 x86 无门禁反模式），覆盖 `180,000` 月运行、`42` ECU 项目与 `100%` `MC/DC` 目标](automotive-iso26262-misra-vecu-firmware-sandbox-aks-arm64-kata-qemu-cbmc-vs-dspace-vector-vs-physical-hil-selection-faq.md) | [🇨🇳 中文](automotive-iso26262-misra-vecu-firmware-sandbox-aks-arm64-kata-qemu-cbmc-vs-dspace-vector-vs-physical-hil-selection-faq.md) · [🇬🇧 EN](automotive-iso26262-misra-vecu-firmware-sandbox-aks-arm64-kata-qemu-cbmc-vs-dspace-vector-vs-physical-hil-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（72 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（73 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -207,6 +207,8 @@
 | 554 | [零售视觉搜索多模态嵌入与分层 GPU 服务选型 FAQ：Pattern A（AKS Triton + TensorRT SigLIP + Azure AI Search + 门控 Qwen2.5-VL 重排，推荐）vs Pattern B（Vertex / Algolia 商业搜索）vs Pattern C（离线标签 + 词法 BM25）vs Pattern D（每查询全量 Frontier VLM 反模式），覆盖 `<180ms` P95、库存门禁、安全治理与三年 TCO](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) | [🇨🇳 中文](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.md) · [🇬🇧 EN](retail-visual-search-multimodal-embedding-vlm-reranker-serving-aks-triton-siglip-qwen-vl-vs-vertex-algolia-vs-frontier-vlm-every-query-selection-faq.en.md) |
 | 562 | [电力交易与新能源集群天气 AI 选型 FAQ：Route A（AKS NDv5 + Triton + ADX + GRIB2/Zarr + CRPS/P10-P90 门禁，推荐）vs Route B（Spire / Tomorrow.io）vs Route C（CPU WRF 批处理）vs Route D（无报价区间约束反模式），覆盖 `<90s` 关闸前 `50-member` 刷新、节点同化主权与三年 TCO](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) | [🇨🇳 中文](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.md) · [🇬🇧 EN](power-trading-weather-ensemble-aurora-gpu-serving-aks-triton-adx-vs-spire-tomorrow-vs-cpu-wrf-batch-selection-faq.en.md) |
 | 570 | [数字病理 DICOM WSI 千兆像素推理服务选型 FAQ：Route A（AKS + Triton 双阶段 Ensemble + DALI/cuCIM 解码 + GigaPath/UNI 编码 + Azure Health Data Services，推荐）vs Route B（Paige / PathAI）vs Route C（CPU OpenSlide 串行 + 非批处理 GPU）vs Route D（`1024x1024` 缩略图反模式），覆盖 `180,000` 张/月、`42,000` tile/slide、`2.4 PiB` 与 STAT `P95 < 18s`](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.md) | [🇨🇳 中文](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.md) · [🇬🇧 EN](digital-pathology-dicom-wsi-gigapixel-serving-aks-triton-gigapath-dali-vs-paige-pathai-vs-cpu-openslide-selection-faq.en.md) |
+| 578 | [跨境直播电商互动数字人选型 FAQ：Route A（`Azure AI Speech` + `AKS` `TensorRT` + `NVENC` + `WebRTC` + SKU 实时闸门 + `C2PA`，推荐）vs Route B（`HeyGen` / `Synthesia` 分钟计费 SaaS）vs Route C（`VOD` 循环 + 文本叠层）vs Route D（无门禁自由生成反模式），覆盖 `18` 语言、`1,800` 并发 `1080p@30fps`、`420,000` 次/小时问答与 `&#124;Delta_AV&#124; <= 45 ms` 约束](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) | [🇨🇳 中文](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) · [🇬🇧 EN](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) |
+| 578 | [跨境直播电商互动数字人选型 FAQ：Route A（`Azure AI Speech` + `AKS` `TensorRT` + `NVENC` + `WebRTC` + SKU 实时闸门 + `C2PA`，推荐）vs Route B（`HeyGen` / `Synthesia` 分钟计费 SaaS）vs Route C（`VOD` 循环 + 文本叠层）vs Route D（无门禁自由生成反模式），覆盖 `18` 语言、`1,800` 并发 `1080p@30fps`、`420,000` 次/小时问答与 `|Delta_AV| <= 45 ms` 约束](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) | [🇨🇳 中文](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) · [🇬🇧 EN](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（72 篇）
 
