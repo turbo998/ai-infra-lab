@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (589 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (590 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **589 structured architecture selection guides and trade-off FAQs** (`1178` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **590 structured architecture selection guides and trade-off FAQs** (`1180` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 589 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 590 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (74 Guides)
 
@@ -454,7 +454,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 581 | [Syndicated loan covenant-waiver multi-agent selection FAQ: Route A (`Azure AI Foundry` + `Content Understanding` + `Durable Functions` + `Loan IQ` `MCP`, recommended) vs Route B (`CreditLens` / `nCino`) vs Route C (Agency Desk + Excel) vs Route D (unsupervised single-agent RAG anti-pattern)](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.en.md) | [🇬🇧 EN](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.en.md) · [🇨🇳 中文](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.md) |
 | 589 | [Semiconductor fab `SECS/GEM` `FDC` excursion triage multi-agent selection FAQ: Route A (`Microsoft Fabric` RTI + `Azure AI Foundry` + `Azure Durable Functions` + deterministic `MES` lot-hold airlock, recommended) vs Route B (`PDF Solutions Exensio` + `BISTel`) vs Route C (manual shift triage + `JMP` exports) vs Route D (ungated direct `S2F41` injection), covering `1,400` chambers, `480,000` trace channels at `10 Hz`, `P95 <= 8.5s` triage, and `0` unauthorized mid-recipe aborts](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.en.md) | [🇬🇧 EN](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.en.md) · [🇨🇳 中文](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.md) |
 
-### 3.6 Zero-Trust Identity, Private Networking & Regulated AI Compliance (73 Guides)
+### 3.6 Zero-Trust Identity, Private Networking & Regulated AI Compliance (74 Guides)
 
 > Focuses on Entra Agent ID / OBO / CIAM authorization, Private Link VNet injection, Purview AI Hub compliance/DLP, and Defender + Sentinel SOAR.
 
@@ -533,6 +533,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 566 | [Global retail and hospitality PCI DSS v4 P2PE tokenization agent selection FAQ: Route A (P2PE terminal + APIM Luhn/SAD edge blocking + Confidential controlled proxy + Managed HSM `DUKPT/AES-FF1`, recommended) vs Route B (Adyen / Shift4 commercial PSP vault) vs Route C (application-layer regex redaction) vs Route D (PAN/SAD in prompt anti-pattern), covering `2,400` stores, `180,000,000` annual transactions, Zero-CDE boundary controls, and three-year TCO](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.en.md) | [🇬🇧 EN](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.en.md) · [🇨🇳 中文](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.md) |
 | 574 | [EU DORA ICT concentration, RoI, and stressed-exit governance selection FAQ: Route A (Purview + Sentinel + APIM + Confidential Ledger, recommended) vs Route B (Archer / MetricStream) vs Route C (static Excel annual RoI) vs Route D (shadow AI and undisclosed nth-party anti-pattern), covering `14` member states, `62` CIFs, `380` contracts, `1,240` edges, and `4.2B` annual calls](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) | [🇬🇧 EN](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) · [🇨🇳 中文](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) |
 | 582 | [FedRAMP High / DoD IL5 CUI cross-domain agent selection FAQ: Route A (`Azure Government` + `Managed HSM` + `Microsoft Purview`, recommended) vs Route B (`Palantir FedStart`) vs Route C (manual air-gapped transfer) vs Route D (commercial multi-tenant regex redaction anti-pattern)](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) | [🇬🇧 EN](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) · [🇨🇳 中文](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) |
+| 590 | [Healthcare `42 CFR Part 2` `SUD` segmented-consent governance selection FAQ: Route A (`Azure Health Data Services` + `Microsoft Purview` + `Microsoft Entra` + `Azure AI Foundry`, recommended) vs Route B (`Epic` / `Oracle Health`) vs Route C (manual `HIM ROI` queue) vs Route D (flat EHR vector RAG anti-pattern), covering `68` hospitals, `4.2M` `FHIR` records, `310,000` `SUD` episodes, `0` unauthorized redisclosures, and `P95 <= 1.4s` consent segmentation](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) | [🇬🇧 EN](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) · [🇨🇳 中文](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) |
 
 ### 3.7 LLMOps Evaluation, Release Engineering, FinOps & SaaS Monetization (73 Guides)
 

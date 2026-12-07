@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（589 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（590 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **589 个架构选型、平台对比与安全治理决策专题**（共 `1178` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **590 个架构选型、平台对比与安全治理决策专题**（共 `1180` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 589 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 590 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（74 篇）
 
@@ -454,7 +454,7 @@
 | 581 | [银团贷款契约豁免多智能体选型 FAQ：Route A（`Azure AI Foundry` + `Content Understanding` + `Durable Functions` + `Loan IQ` `MCP`，推荐）vs Route B（`CreditLens` / `nCino`）vs Route C（Agency Desk + Excel）vs Route D（无监督单代理 RAG 反模式），覆盖 `3,800` 授信、`640` 参贷机构与 `P95 <= 42 s` 核验约束](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.md) | [🇨🇳 中文](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.md) · [🇬🇧 EN](syndicated-loan-lsta-covenant-waiver-multi-agent-foundry-cu-durable-loaniq-vs-ncino-creditlens-vs-agency-excel-selection-faq.en.md) |
 | 589 | [半导体晶圆厂 `SECS/GEM` `FDC` 失控处置多智能体选型 FAQ：Route A（`Microsoft Fabric` RTI + `Azure AI Foundry` + `Azure Durable Functions` + 确定性 `MES` lot-hold 气闸，推荐）vs Route B（`PDF Solutions Exensio` + `BISTel`）vs Route C（人工班次 triage + `JMP` 导出）vs Route D（无门禁直接 `S2F41` 注入），覆盖 `1,400` 腔体、`480,000` 通道、`10 Hz` 采样与 `P95 <= 8.5s` 处置目标](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.md) | [🇨🇳 中文](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.md) · [🇬🇧 EN](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（73 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（74 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -533,6 +533,7 @@
 | 566 | [全球零售与酒店业 PCI DSS v4 P2PE 代币化智能体选型 FAQ：Route A（P2PE 终端 + APIM Luhn/SAD 阻断 + Confidential 受控代理 + Managed HSM `DUKPT/AES-FF1`，推荐）vs Route B（Adyen / Shift4 商业 PSP Vault）vs Route C（应用层 Regex 脱敏）vs Route D（PAN/SAD 入提示词反模式），覆盖 `2,400` 门店、`180,000,000` 年交易规模、Zero-CDE 边界与三年 TCO](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.md) | [🇨🇳 中文](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.md) · [🇬🇧 EN](retail-pci-dss-v4-p2pe-tokenization-agent-aci-mhsm-dukpt-apim-vs-adyen-shift4-vault-vs-pan-in-prompt-selection-faq.en.md) |
 | 574 | [欧盟 DORA ICT 集中度、RoI 与压力退出治理选型 FAQ：Route A（Purview + Sentinel + APIM + Confidential Ledger，推荐）vs Route B（Archer / MetricStream）vs Route C（静态 Excel 年度 RoI）vs Route D（影子 AI 与未披露 Nth-Party 反模式），覆盖 `14` Member States、`62` CIFs、`380` 合同、`1,240` 边与 `4.2B` 年调用](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) | [🇨🇳 中文](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) · [🇬🇧 EN](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) |
 | 582 | [FedRAMP High/DoD IL5 CUI 跨域智能体选型 FAQ：Route A（`Azure Government` + `Managed HSM` + `Microsoft Purview`，推荐）vs Route B（`Palantir FedStart`）vs Route C（人工隔离介质流转）vs Route D（商用多租户正则脱敏反模式），覆盖 `FedRAMP High`、`NIST SP 800-171`、`CMMC` 与 `CUI//SP-EXPT` 跨域门禁](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) | [🇨🇳 中文](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) · [🇬🇧 EN](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) |
+| 590 | [医疗 `42 CFR Part 2` `SUD` 分段同意治理选型 FAQ：Route A（`Azure Health Data Services` + `Microsoft Purview` + `Microsoft Entra` + `Azure AI Foundry`，推荐）vs Route B（`Epic` / `Oracle Health`）vs Route C（人工 `HIM ROI` 队列）vs Route D（扁平 EHR 向量检索反模式），覆盖 `68` 家医院、`4.2M` 条 `FHIR` 记录、`310,000` 条 `SUD` 事件与 `P95 <= 1.4s` 判定目标](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) | [🇨🇳 中文](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) · [🇬🇧 EN](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（73 篇）
 
