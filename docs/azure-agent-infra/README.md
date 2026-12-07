@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（582 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（583 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **582 个架构选型、平台对比与安全治理决策专题**（共 `1164` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **583 个架构选型、平台对比与安全治理决策专题**（共 `1166` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 582 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 583 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（73 篇）
 
@@ -529,7 +529,7 @@
 | 574 | [欧盟 DORA ICT 集中度、RoI 与压力退出治理选型 FAQ：Route A（Purview + Sentinel + APIM + Confidential Ledger，推荐）vs Route B（Archer / MetricStream）vs Route C（静态 Excel 年度 RoI）vs Route D（影子 AI 与未披露 Nth-Party 反模式），覆盖 `14` Member States、`62` CIFs、`380` 合同、`1,240` 边与 `4.2B` 年调用](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) | [🇨🇳 中文](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) · [🇬🇧 EN](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) |
 | 582 | [FedRAMP High/DoD IL5 CUI 跨域智能体选型 FAQ：Route A（`Azure Government` + `Managed HSM` + `Microsoft Purview`，推荐）vs Route B（`Palantir FedStart`）vs Route C（人工隔离介质流转）vs Route D（商用多租户正则脱敏反模式），覆盖 `FedRAMP High`、`NIST SP 800-171`、`CMMC` 与 `CUI//SP-EXPT` 跨域门禁](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) | [🇨🇳 中文](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) · [🇬🇧 EN](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（72 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（73 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -607,6 +607,7 @@
 | 559 | [多业务单元 Agent FinOps 异常失控止血与归因选型 FAQ：Route A（APIM + Eventhouse + FOCUS 对账 + `<45s` kill-switch，推荐）vs Route B（CloudZero / Vantage / Cloudability）vs Route C（T+24h CSV + 定时脚本）vs Route D（月账单复盘震惊反模式），覆盖 PTU/PAYG 混合归因、CUSUM 异常检测与三年 TCO](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) | [🇨🇳 中文](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) · [🇬🇧 EN](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.en.md) |
 | 567 | [医疗器械 SaMD 受监管更新选型 FAQ：Route A（Foundry 分层亚组评测门禁 + ADLS WORM 不可变 DHF + QA/RA 双签名，推荐）vs Route B（Greenlight / Jama 商业 eQMS/ALM）vs Route C（Word/Excel/SharePoint 手工 DHF）vs Route D（越过 PCCP 边界热更新反模式），覆盖 `42` 次年度更新、`18` 家医疗系统、`1,200,000` 验证样本与三年 TCO](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.md) | [🇨🇳 中文](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.md) · [🇬🇧 EN](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.en.md) |
 | 575 | [企业级 RAG 分块与嵌入 Pareto 评测选型 FAQ：Route A（Foundry + Azure AI Search + Bootstrap 统计门禁 + APIM 影子回放与别名切换，推荐）vs Route B（Arize / Galileo 商业评测）vs Route C（小样本 Notebook 评测）vs Route D（Eyeball Vibe 反模式），覆盖 `48M` 分块、`19` 语言、`1.2B` 年请求、`85` 季度候选与 `12,000` 分层 Q-Rel](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) | [🇨🇳 中文](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) · [🇬🇧 EN](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) |
+| 583 | [多轮工具调用 pass^k 与世界状态 Mock 评测选型 FAQ：Route A（`Azure AI Foundry` + `ACA Dynamic Sessions` + `SPRT`，推荐）vs Route B（`Patronus AI` / `Braintrust`）vs Route C（Single-Turn Static QA）vs Route D（共享沙箱 + LLM Judge 反模式），覆盖 `tau-bench` 轨迹可靠性与状态哈希门禁](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.md) | [🇨🇳 中文](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.md) · [🇬🇧 EN](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（72 篇）
 

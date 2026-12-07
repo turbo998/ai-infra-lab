@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (582 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (583 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **582 structured architecture selection guides and trade-off FAQs** (`1164` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **583 structured architecture selection guides and trade-off FAQs** (`1166` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 582 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 583 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (73 Guides)
 
@@ -529,7 +529,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 574 | [EU DORA ICT concentration, RoI, and stressed-exit governance selection FAQ: Route A (Purview + Sentinel + APIM + Confidential Ledger, recommended) vs Route B (Archer / MetricStream) vs Route C (static Excel annual RoI) vs Route D (shadow AI and undisclosed nth-party anti-pattern), covering `14` member states, `62` CIFs, `380` contracts, `1,240` edges, and `4.2B` annual calls](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) | [🇬🇧 EN](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.en.md) · [🇨🇳 中文](eu-dora-ict-concentration-roi-exit-governance-purview-sentinel-acl-apim-vs-archer-metricstream-vs-excel-roi-selection-faq.md) |
 | 582 | [FedRAMP High / DoD IL5 CUI cross-domain agent selection FAQ: Route A (`Azure Government` + `Managed HSM` + `Microsoft Purview`, recommended) vs Route B (`Palantir FedStart`) vs Route C (manual air-gapped transfer) vs Route D (commercial multi-tenant regex redaction anti-pattern)](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) | [🇬🇧 EN](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) · [🇨🇳 中文](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) |
 
-### 3.7 LLMOps Evaluation, Release Engineering, FinOps & SaaS Monetization (72 Guides)
+### 3.7 LLMOps Evaluation, Release Engineering, FinOps & SaaS Monetization (73 Guides)
 
 > Covers Foundry Eval + PyRIT CI/CD gates, shadow mirroring & canary flags, Semantic vs. Prompt Caching vs. Batch FinOps, and B2B SaaS metering.
 
@@ -607,6 +607,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 559 | [Multi-BU agent FinOps runaway suppression and attribution selection FAQ: Route A (APIM + Eventhouse + FOCUS reconciliation + sub-45-second kill-switch, recommended) vs Route B (CloudZero / Vantage / Cloudability) vs Route C (T+24h CSV plus scheduled scripts) vs Route D (monthly invoice-shock review anti-pattern), covering PTU/PAYG blended attribution, CUSUM anomaly detection, and three-year TCO](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.en.md) | [🇬🇧 EN](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.en.md) · [🇨🇳 中文](agent-finops-anomaly-runaway-killswitch-attribution-apim-eventhouse-focus-vs-cloudzero-vantage-vs-invoice-shock-selection-faq.md) |
 | 567 | [Medical-device regulated SaMD update selection FAQ: Route A (Foundry stratified subgroup eval gate + ADLS WORM immutable DHF + dual QA/RA sign-off, recommended) vs Route B (Greenlight / Jama commercial eQMS and ALM suites) vs Route C (manual Word/Excel/SharePoint DHF) vs Route D (hot swaps outside approved PCCP boundary anti-pattern), covering `42` yearly updates, `18` health systems, `1,200,000` validation cases, and three-year TCO](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.en.md) | [🇬🇧 EN](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.en.md) · [🇨🇳 中文](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.md) |
 | 575 | [Enterprise RAG chunking and embedding Pareto evaluation selection FAQ: Route A (Foundry + Azure AI Search + Bootstrap significance gate + APIM shadow replay and alias cutover, recommended) vs Route B (Arize / Galileo commercial evaluation suites) vs Route C (small-sample notebook evaluation) vs Route D (eyeball vibe anti-pattern), covering `48M` chunks, `19` languages, `1.2B` annual queries, `85` quarterly candidates, and `12,000` stratified Q-Rels](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) | [🇬🇧 EN](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) · [🇨🇳 中文](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) |
+| 583 | [Multi-turn tool-use pass^k world-mock evaluation selection FAQ: Route A (`Azure AI Foundry` + `ACA Dynamic Sessions` + `SPRT`, recommended) vs Route B (`Patronus AI` / `Braintrust`) vs Route C (single-turn static QA) vs Route D (shared sandbox + LLM judge anti-pattern)](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.en.md) | [🇬🇧 EN](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.en.md) · [🇨🇳 中文](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.md) |
 
 ### 3.8 Autonomous Cloud Ops (AIOps), Multi-Region BCDR & Enterprise Landing Zones (72 Guides)
 
