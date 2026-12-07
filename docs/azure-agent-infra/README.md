@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（575 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（576 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **575 个架构选型、平台对比与安全治理决策专题**（共 `1150` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **576 个架构选型、平台对比与安全治理决策专题**（共 `1152` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 575 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 576 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（72 篇）
 
@@ -602,7 +602,7 @@
 | 567 | [医疗器械 SaMD 受监管更新选型 FAQ：Route A（Foundry 分层亚组评测门禁 + ADLS WORM 不可变 DHF + QA/RA 双签名，推荐）vs Route B（Greenlight / Jama 商业 eQMS/ALM）vs Route C（Word/Excel/SharePoint 手工 DHF）vs Route D（越过 PCCP 边界热更新反模式），覆盖 `42` 次年度更新、`18` 家医疗系统、`1,200,000` 验证样本与三年 TCO](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.md) | [🇨🇳 中文](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.md) · [🇬🇧 EN](medical-device-samd-fda-pccp-iec62304-eval-gate-foundry-adls-worm-vs-greenlight-jama-vs-manual-dhf-selection-faq.en.md) |
 | 575 | [企业级 RAG 分块与嵌入 Pareto 评测选型 FAQ：Route A（Foundry + Azure AI Search + Bootstrap 统计门禁 + APIM 影子回放与别名切换，推荐）vs Route B（Arize / Galileo 商业评测）vs Route C（小样本 Notebook 评测）vs Route D（Eyeball Vibe 反模式），覆盖 `48M` 分块、`19` 语言、`1.2B` 年请求、`85` 季度候选与 `12,000` 分层 Q-Rel](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) | [🇨🇳 中文](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) · [🇬🇧 EN](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（71 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（72 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -679,3 +679,4 @@
 | 552 | [企业 SAP S/4HANA 关键业务高可用切换防护选型 FAQ：Pattern A（ACSS + Pacemaker/STONITH + Azure NetApp Files AzAcSnap 预切换守卫，推荐）vs Pattern B（SIOS / Veritas InfoScale 商业套件）vs Pattern C（人工 Basis SSH 切换）vs Pattern D（无围栏盲切反模式），覆盖 HSR 零滞后门禁、双审批治理、并发波次节流与三年 TCO](sap-s4hana-ha-pacemaker-anf-snapshot-aiops-failover-guard-acss-stonith-monitor-vs-sios-infoscale-vs-manual-basis-failover-selection-faq.md) | [🇨🇳 中文](sap-s4hana-ha-pacemaker-anf-snapshot-aiops-failover-guard-acss-stonith-monitor-vs-sios-infoscale-vs-manual-basis-failover-selection-faq.md) · [🇬🇧 EN](sap-s4hana-ha-pacemaker-anf-snapshot-aiops-failover-guard-acss-stonith-monitor-vs-sios-infoscale-vs-manual-basis-failover-selection-faq.en.md) |
 | 560 | [混合身份 Tier-0 漂移收敛与林恢复选型 FAQ：Route A（Defender for Identity + Sentinel + Azure Arc + 不可变恢复金库 + 洁净室验证，推荐）vs Route B（Semperis / Quest）vs Route C（系统状态备份 + 手工 DSRM）vs Route D（域控快照回滚反模式），覆盖 DCSync 风险收敛、KRBTGT 双重重置与三年 TCO](hybrid-ad-entra-tier0-drift-forest-recovery-aiops-sentinel-arc-immutable-vs-semperis-quest-vs-manual-dsrm-selection-faq.md) | [🇨🇳 中文](hybrid-ad-entra-tier0-drift-forest-recovery-aiops-sentinel-arc-immutable-vs-semperis-quest-vs-manual-dsrm-selection-faq.md) · [🇬🇧 EN](hybrid-ad-entra-tier0-drift-forest-recovery-aiops-sentinel-arc-immutable-vs-semperis-quest-vs-manual-dsrm-selection-faq.en.md) |
 | 568 | [AKS 有状态 PV 在线存储迁移选型 FAQ：Route A（CSI VolumeSnapshot + ACStor + Elastic SAN ZRS + Velero/AzCopy 增量同步 + SHA-256 校验器，推荐）vs Route B（Portworx / Astra 商业 SDS）vs Route C（维护窗冷停 + rsync）vs Route D（无围栏在线复制反模式），覆盖 `1,600` 卷、`480 TiB` 状态面、`RPO = 0` 与 `< 30s` 冻结预算三年 TCO](aks-stateful-pv-live-storage-migration-acstor-zrs-snapshot-velero-aiops-vs-portworx-astra-vs-rsync-downtime-selection-faq.md) | [🇨🇳 中文](aks-stateful-pv-live-storage-migration-acstor-zrs-snapshot-velero-aiops-vs-portworx-astra-vs-rsync-downtime-selection-faq.md) · [🇬🇧 EN](aks-stateful-pv-live-storage-migration-acstor-zrs-snapshot-velero-aiops-vs-portworx-astra-vs-rsync-downtime-selection-faq.en.md) |
+| 576 | [全球多 CDN 与 DNS 灰棕断流智能调度选型 FAQ：Route A（Azure Front Door + Traffic Manager + RUM + Hysteresis AIOps 调度，推荐）vs Route B（NS1 / Cloudflare 商业多 CDN）vs Route C（人工 CNAME 应急）vs Route D（无抑制自动翻转反模式），覆盖 `140` 国家、`68` ASN、`380,000` 并发会话与 `9.4B` 月边缘请求](global-multi-cdn-dns-brownout-steering-aiops-front-door-tm-rum-vs-ns1-cloudflare-vs-manual-cname-selection-faq.md) | [🇨🇳 中文](global-multi-cdn-dns-brownout-steering-aiops-front-door-tm-rum-vs-ns1-cloudflare-vs-manual-cname-selection-faq.md) · [🇬🇧 EN](global-multi-cdn-dns-brownout-steering-aiops-front-door-tm-rum-vs-ns1-cloudflare-vs-manual-cname-selection-faq.en.md) |
