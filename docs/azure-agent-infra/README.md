@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（598 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（599 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **598 个架构选型、平台对比与安全治理决策专题**（共 `1196` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **599 个架构选型、平台对比与安全治理决策专题**（共 `1198` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 598 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 599 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（75 篇）
 
@@ -541,7 +541,7 @@
 | 590 | [医疗 `42 CFR Part 2` `SUD` 分段同意治理选型 FAQ：Route A（`Azure Health Data Services` + `Microsoft Purview` + `Microsoft Entra` + `Azure AI Foundry`，推荐）vs Route B（`Epic` / `Oracle Health`）vs Route C（人工 `HIM ROI` 队列）vs Route D（扁平 EHR 向量检索反模式），覆盖 `68` 家医院、`4.2M` 条 `FHIR` 记录、`310,000` 条 `SUD` 事件与 `P95 <= 1.4s` 判定目标](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) | [🇨🇳 中文](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) · [🇬🇧 EN](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) |
 | 598 | [欧盟 `PSD3/PSR` + `FiDA` + `FAPI 2.0` 开放金融零信任智能体选型 FAQ：Route A（`APIM` + `Entra` + `Managed HSM` + `Event Grid` + `Purview`，推荐）vs Route B（`Tink/Yapily/Salt Edge` 聚合商）vs Route C（长期 bearer + 夜间批同步）vs Route D（抓屏凭据托管反模式），覆盖 `18M+` 日调用、`420+` 机构接入、`<=95ms` 校验与 `<=500ms` 撤销传播](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.md) | [🇨🇳 中文](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.md) · [🇬🇧 EN](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（74 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（75 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -621,6 +621,7 @@
 | 575 | [企业级 RAG 分块与嵌入 Pareto 评测选型 FAQ：Route A（Foundry + Azure AI Search + Bootstrap 统计门禁 + APIM 影子回放与别名切换，推荐）vs Route B（Arize / Galileo 商业评测）vs Route C（小样本 Notebook 评测）vs Route D（Eyeball Vibe 反模式），覆盖 `48M` 分块、`19` 语言、`1.2B` 年请求、`85` 季度候选与 `12,000` 分层 Q-Rel](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) | [🇨🇳 中文](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.md) · [🇬🇧 EN](enterprise-rag-chunking-embedding-pareto-eval-foundry-ai-search-ndcg-vs-arize-galileo-vs-eyeball-vibe-selection-faq.en.md) |
 | 583 | [多轮工具调用 pass^k 与世界状态 Mock 评测选型 FAQ：Route A（`Azure AI Foundry` + `ACA Dynamic Sessions` + `SPRT`，推荐）vs Route B（`Patronus AI` / `Braintrust`）vs Route C（Single-Turn Static QA）vs Route D（共享沙箱 + LLM Judge 反模式），覆盖 `tau-bench` 轨迹可靠性与状态哈希门禁](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.md) | [🇨🇳 中文](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.md) · [🇬🇧 EN](multi-turn-tool-use-passk-world-mock-eval-foundry-simulator-sprt-vs-patronus-braintrust-vs-single-turn-qa-selection-faq.en.md) |
 | 591 | [监管本地化 `XCOMET`/`MQM` + `TBX` 发布门禁选型 FAQ：Route A（`Azure AI Foundry` + `Azure AI Translator` + 剂量/否定确定性校验，推荐）vs Route B（`Phrase` / `RWS Trados`）vs Route C（`BLEU`/`chrF++` 单指标）vs Route D（无门禁零样本直发反模式），覆盖 `34` 个目标语种、每年 `28,000` 份文档与 `P95 <= 4.5s` 门禁时延](regulated-localization-xcomet-mqm-terminology-eval-gate-foundry-translator-tbx-vs-phrase-rws-trados-vs-bleu-only-selection-faq.md) | [🇨🇳 中文](regulated-localization-xcomet-mqm-terminology-eval-gate-foundry-translator-tbx-vs-phrase-rws-trados-vs-bleu-only-selection-faq.md) · [🇬🇧 EN](regulated-localization-xcomet-mqm-terminology-eval-gate-foundry-translator-tbx-vs-phrase-rws-trados-vs-bleu-only-selection-faq.en.md) |
+| 599 | [企业多租户 BI `NL2SQL` 语义等价与发布门禁选型 FAQ：Route A（`Azure AI Foundry` + `sqlglot` + 影子回放 + `EXPLAIN` 成本闸门，推荐）vs Route B（`Waii/Defog` 商业平台）vs Route C（静态 Exact-Match 基线）vs Route D（未验证直连生产反模式），覆盖 `620` 租户、`4,800` 表、`14,000` 金标查询与 `P95 <= 1.8s` 验证目标](nl2sql-semantic-equivalence-rls-cost-plan-eval-gate-foundry-shadow-canary-ast-vs-waii-defog-vs-exact-string-match-selection-faq.md) | [🇨🇳 中文](nl2sql-semantic-equivalence-rls-cost-plan-eval-gate-foundry-shadow-canary-ast-vs-waii-defog-vs-exact-string-match-selection-faq.md) · [🇬🇧 EN](nl2sql-semantic-equivalence-rls-cost-plan-eval-gate-foundry-shadow-canary-ast-vs-waii-defog-vs-exact-string-match-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（74 篇）
 
