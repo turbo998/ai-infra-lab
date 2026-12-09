@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（595 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（596 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **595 个架构选型、平台对比与安全治理决策专题**（共 `1190` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **596 个架构选型、平台对比与安全治理决策专题**（共 `1192` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 595 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 596 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（75 篇）
 
@@ -295,7 +295,7 @@
 | 587 | [商用 EV 车队与公共充电 `OCPP 2.0.1` / `ISO 15118-20` / `OpenADR 3.0` `V2G` 选型 FAQ：Route A（`Azure API Management` + `Azure IoT Operations` + `Azure Event Grid` + `MCP` 策略门禁，推荐）vs Route B（`Driivz` / `AMPECO`）vs Route C（`OCPP 1.6J` polling/webhook）vs Route D（无热限与离场 SoC 门禁反模式），覆盖 `140,000` 连接器、`4,200` 站点、`<=800ms` 合约证书握手与 `P99 <= 2.0s` 调度目标](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) | [🇨🇳 中文](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) · [🇬🇧 EN](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) |
 | 595 | [电信 `5G SA` `3GPP` `CAMARA` `NEF` `CAPIF` 能力暴露选型 FAQ：Route A（`Azure API Management` + `Microsoft Entra` + `Azure Event Grid` + 信令气闸，推荐）vs Route B（`Amdocs` / `Nokia`）vs Route C（`TM Forum` 工单门户）vs Route D（核心网 `NEF/PCF/UDM` 直连反模式），覆盖 `65,000,000` 订阅用户、`4,800` 租户与 `P99 <= 85 ms` QoD 准入目标](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) | [🇨🇳 中文](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) · [🇬🇧 EN](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（74 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（75 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -375,6 +375,7 @@
 | 572 | [上游能源 OSDU 多模态地学解释 RAG 选型 FAQ：Route A（Azure Data Manager for Energy + Azure AI Search + Fabric + 确定性 `MD->TVDSS`/`CRS`/JV 权限门禁，推荐）vs Route B（SLB Petrel / DS365）vs Route C（`SMB`/`NAS` 桌面孤岛）vs Route D（平面 PDF/ASCII 粗切片反模式），覆盖 `3.6 PiB`、`48,000` 井、`14` JV 区块、`1.9M` 文档与检索 `P95 < 2.2s`](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.md) | [🇨🇳 中文](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.md) · [🇬🇧 EN](upstream-osdu-well-log-seismic-multimodal-rag-adme-ai-search-fabric-vs-slb-petrel-ds365-vs-flat-pdf-selection-faq.en.md) |
 | 580 | [制药 QC 稳定性审计与多模态 RAG 选型 FAQ：Route A（`Microsoft Fabric` + `Azure AI Search` + `Azure AI Foundry` + `ICH Q1E` 确定性核验 + `QP` 签核门禁，推荐）vs Route B（`Waters Empower` / `LabVantage` 闭环）vs Route C（CSV/PDF 导出）vs Route D（无谱系通用 LLM 反模式），覆盖 `28` 实验室、`4,600` 仪器与 `P95 <= 1.8 s` 联检约束](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.md) | [🇨🇳 中文](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.md) · [🇬🇧 EN](pharma-ich-q1a-stability-cds-lims-audit-rag-fabric-ai-search-foundry-vs-empower-labvantage-vs-csv-export-selection-faq.en.md) |
 | 588 | [并购 `Clean Team` 与 `VDR` 反垄断分舱检索选型 FAQ：Route A（`Azure AI Search` + `Azure AI Foundry` + `Microsoft Purview` + `Datasite` 增量同步，推荐）vs Route B（`Intralinks` + `Litera`）vs Route C（人工审阅 + 表格跟踪）vs Route D（共享盘扁平索引 RAG），覆盖每年 `42` 个活跃交易、每单 `180,000` 份文档、`0` pre-close `CSI` 泄漏目标、`>=99.2%` `Change of Control` 召回与 `P95 <= 1.6s` 裁剪检索](ma-clean-team-vdr-antitrust-redaction-rag-foundry-ai-search-purview-datasite-vs-intralinks-litera-vs-shared-drive-selection-faq.md) | [🇨🇳 中文](ma-clean-team-vdr-antitrust-redaction-rag-foundry-ai-search-purview-datasite-vs-intralinks-litera-vs-shared-drive-selection-faq.md) · [🇬🇧 EN](ma-clean-team-vdr-antitrust-redaction-rag-foundry-ai-search-purview-datasite-vs-intralinks-litera-vs-shared-drive-selection-faq.en.md) |
+| 596 | [生物制药生物反应器 `PAT` / Raman / `ISA-88` 批次谱系接地选型 FAQ：Route A（`Azure IoT Operations` + `Microsoft Fabric Real-Time Intelligence` + `Azure AI Search` + `Azure AI Foundry`，推荐）vs Route B（`Sartorius Umetrics SIMCA-online` / `Emerson DeltaV` / `AVEVA PI`）vs Route C（手工 `PI CSV` + 通用 RAG）vs Route D（原始谱图直喂 + 自动 `OPC UA` 写回反模式），覆盖 `2,000 L` 反应器、`400–3,200 cm-1` Raman、`21 CFR Part 11` 审计与三年 TCO](biopharma-bioreactor-pat-raman-isa88-batch-genealogy-rag-fabric-rti-ai-search-foundry-vs-sartorius-simca-deltav-vs-pi-csv-selection-faq.md) | [🇨🇳 中文](biopharma-bioreactor-pat-raman-isa88-batch-genealogy-rag-fabric-rti-ai-search-foundry-vs-sartorius-simca-deltav-vs-pi-csv-selection-faq.md) · [🇬🇧 EN](biopharma-bioreactor-pat-raman-isa88-batch-genealogy-rag-fabric-rti-ai-search-foundry-vs-sartorius-simca-deltav-vs-pi-csv-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（74 篇）
 
