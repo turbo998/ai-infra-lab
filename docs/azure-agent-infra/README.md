@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（601 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（602 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **601 个架构选型、平台对比与安全治理决策专题**（共 `1202` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **602 个架构选型、平台对比与安全治理决策专题**（共 `1204` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 601 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 602 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（76 篇）
 
@@ -131,7 +131,7 @@
 | 593 | [EDA `SystemVerilog`/`Verilog` RTL 验证沙箱选型 FAQ：Route A（`AKS` + `Kata` + `Azure Batch` + `Azure NetApp Files` + `Verilator` + `SymbiYosys`，推荐）vs Route B（`Synopsys VCS` / `Cadence Xcelium` 全量商用农场）vs Route C（持久化 EDA VDI）vs Route D（共享 EDA Host 反模式），覆盖 `18` 个设计团队、日 `42,000` 次运行与 `P95 <= 42s`](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.md) | [🇨🇳 中文](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.md) · [🇬🇧 EN](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.en.md) |
 | 601 | [铁路 `EN 50128` / `SIL4` 联锁形式化验证沙箱选型 FAQ：Route A（`AKS` + `Kata` + `Azure Batch` + `Prover` 证书链，推荐）vs Route B（`Prover iLock` / `Prover Certifier` 专用农场）vs Route C（持久化工程 VDI）vs Route D（共享无隔离 `SIL4` 主机反模式），覆盖 `42` 站、`18,500` 进路、年 `6,400` 次验证与 `P95 <= 180s`](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.md) | [🇨🇳 中文](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.md) · [🇬🇧 EN](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（75 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（76 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -213,6 +213,7 @@
 | 578 | [跨境直播电商互动数字人选型 FAQ：Route A（`Azure AI Speech` + `AKS` `TensorRT` + `NVENC` + `WebRTC` + SKU 实时闸门 + `C2PA`，推荐）vs Route B（`HeyGen` / `Synthesia` 分钟计费 SaaS）vs Route C（`VOD` 循环 + 文本叠层）vs Route D（无门禁自由生成反模式），覆盖 `18` 语言、`1,800` 并发 `1080p@30fps`、`420,000` 次/小时问答与 `&#124;Delta_AV&#124; <= 45 ms` 约束](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) | [🇨🇳 中文](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.md) · [🇬🇧 EN](live-commerce-interactive-avatar-lipsync-gpu-serving-speech-aks-trt-webrtc-vs-heygen-synthesia-vs-vod-loop-selection-faq.en.md) |
 | 586 | [电力与铁路走廊 LiDAR 点云 3D GPU 服务选型 FAQ：Route A（`AKS` GPU 池 + `COPC` 流式范围读取 + `PDAL` 坐标与弧垂归一 + `Triton` `PointTransformerV3` + `NERC FAC-003` 门禁，推荐）vs Route B（`ArcGIS` / `Fugro` 商业套件）vs Route C（CPU `laspy` 粗粒度批处理）vs Route D（2D RGB 视觉估距反模式），覆盖每月 `85,000` 公里走廊、`280B` 点与 `<=15 min/100km` 风暴应急 SLA](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.md) | [🇨🇳 中文](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.md) · [🇬🇧 EN](utility-corridor-lidar-pointcloud-3d-gpu-serving-aks-triton-pointtransformer-pdal-vs-arcgis-fugro-vs-cpu-laspy-selection-faq.en.md) |
 | 594 | [病理 `WSI` 千兆像素 GPU 服务选型 FAQ：Route A（`AKS` + `Triton Inference Server` + `TensorRT` + `MONAI` + `Azure Health Data Services`，推荐）vs Route B（`Paige` / `Sectra`）vs Route C（手工 ROI + CPU/T4）vs Route D（`OpenSlide` 全片解码反模式），覆盖 `42` 家实验室、日 `95,000` 张切片与 `P95 <= 6.5s`](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) | [🇨🇳 中文](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) · [🇬🇧 EN](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.en.md) |
+| 602 | [海上深水海底管线与海缆巡检 GPU 选型 FAQ：Route A（`Azure Local` + `Azure Arc` + `AKS` + `Triton` + `TensorRT` + `VSAT` 带宽气闸，推荐）vs Route B（`Fugro` / `Oceaneering` 闭栈）vs Route C（甲板人工复核 + 离岸后处理）vs Route D（全量视频回传反模式），覆盖 `18` 船、`36` `ROV`、`1.8 Gbps` 采集与 `< 90 s` 飞返窗口](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) | [🇨🇳 中文](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) · [🇬🇧 EN](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（75 篇）
 
