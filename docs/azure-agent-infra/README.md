@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（613 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（614 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **613 个架构选型、平台对比与安全治理决策专题**（共 `1226` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **614 个架构选型、平台对比与安全治理决策专题**（共 `1228` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 613 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 614 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（77 篇）
 
@@ -469,7 +469,7 @@
 | 605 | [全球银行外汇 `CLS` / `PvP` 结算与 `Nostro` 流动性多智能体编排选型 FAQ：Route A（`Microsoft Foundry` + `Durable Functions` + `SWIFT gpi` 现金阶梯 `Fabric` + `Service Bus` 会话轨道，推荐）vs Route B（`Murex` / `Calypso`）vs Route C（人工资金台账）vs Route D（无围栏双边放款反模式），覆盖 `$142B` 日毛额、`97.1%` 净额效率与 `P95<=240ms` 放行气闸目标](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.md) | [🇨🇳 中文](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.md) · [🇬🇧 EN](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.en.md) |
 | 613 | [企业 ITSM 重大事件分诊与自动化修复多智能体选型 FAQ：Route A（`Foundry` + `Durable Functions` + `ServiceNow`/`Jira` + `MCP` + `SRE Agent`，推荐）vs Route B（`Bedrock Agents` + Step Functions 跨云桥接）vs Route C（`LangGraph` + `AKS` 自建编排）vs Route D（无门禁高权限自治脚本反模式），覆盖 `2,400+` 微服务、`18,000` 月事件与 `420` 起 `P1/P2` 重大事件](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.md) | [🇨🇳 中文](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.md) · [🇬🇧 EN](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（76 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（77 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -551,6 +551,7 @@
 | 590 | [医疗 `42 CFR Part 2` `SUD` 分段同意治理选型 FAQ：Route A（`Azure Health Data Services` + `Microsoft Purview` + `Microsoft Entra` + `Azure AI Foundry`，推荐）vs Route B（`Epic` / `Oracle Health`）vs Route C（人工 `HIM ROI` 队列）vs Route D（扁平 EHR 向量检索反模式），覆盖 `68` 家医院、`4.2M` 条 `FHIR` 记录、`310,000` 条 `SUD` 事件与 `P95 <= 1.4s` 判定目标](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) | [🇨🇳 中文](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) · [🇬🇧 EN](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) |
 | 598 | [欧盟 `PSD3/PSR` + `FiDA` + `FAPI 2.0` 开放金融零信任智能体选型 FAQ：Route A（`APIM` + `Entra` + `Managed HSM` + `Event Grid` + `Purview`，推荐）vs Route B（`Tink/Yapily/Salt Edge` 聚合商）vs Route C（长期 bearer + 夜间批同步）vs Route D（抓屏凭据托管反模式），覆盖 `18M+` 日调用、`420+` 机构接入、`<=95ms` 校验与 `<=500ms` 撤销传播](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.md) | [🇨🇳 中文](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.md) · [🇬🇧 EN](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.en.md) |
 | 606 | [输电变电站 `IEC 61850` / `GOOSE` / `IEC 62351` 零信任诊断智能体选型 FAQ：Route A（`Azure Arc` + `Azure IoT Operations` + `Defender for IoT` + `Managed HSM` + `Foundry` 只读气闸，推荐）vs Route B（`Nozomi` / `Dragos`）vs Route C（人工现场采集）vs Route D（扁平 `SCADA` VLAN 双向访问反模式），覆盖 `280` 站点、`19,600` `IED`、`P95<=1.5s` 分诊与 `<=3ms` 保护确定性边界](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.md) | [🇨🇳 中文](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.md) · [🇬🇧 EN](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.en.md) |
+| 614 | [企业 `Entra Agent ID` + `OBO` 零信任执行平面选型 FAQ：Route A（`APIM` `On-Behalf-Of` + `ACA` `Dynamic Sessions` `Hyper-V` 隔离 + `Purview` DLP，推荐）vs Route B（共享 `SPN` + 静态 Key + 共享 `AKS` 池）vs Route C（边界外 SaaS 沙箱）vs Route D（主进程内直接 `exec()` 反模式），覆盖 `45,000` 知识工作者、`120+` `MCP` 工具服务与 `90,000` 日会话](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.md) | [🇨🇳 中文](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.md) · [🇬🇧 EN](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（76 篇）
 
