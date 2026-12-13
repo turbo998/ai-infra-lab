@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (610 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (611 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **610 structured architecture selection guides and trade-off FAQs** (`1220` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **611 structured architecture selection guides and trade-off FAQs** (`1222` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,7 +41,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 610 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 611 Architecture Selection Guides by Domain (8 SA Domains)
 
 ### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (77 Guides)
 
@@ -217,7 +217,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 602 | [Offshore deepwater subsea pipeline and power-cable inspection GPU serving selection FAQ: Route A (`Azure Local` + `Azure Arc` + `AKS` + `Triton` + `TensorRT` + `VSAT` bandwidth airlock, recommended) vs Route B (`Fugro` / `Oceaneering` closed stack) vs Route C (manual topside review + post-hitch processing) vs Route D (full-video backhaul anti-pattern), covering `18` vessels, `36` `ROV`, `1.8 Gbps` ingest, and `< 90 s` live fly-back window](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.en.md) | [🇬🇧 EN](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.en.md) · [🇨🇳 中文](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) |
 | 610 | [Satellite `SAR`/`EO` `COG`/`STAC` GeoAI serving selection FAQ: Route A (`AKS` `ND H100 v5` + `Triton` + `Planetary Computer`, recommended) vs Route B (`Maxar` / `Planet` SaaS) vs Route C (`GDAL` CPU batch) vs Route D (full-scene `NITF` direct GPU anti-pattern), covering `4,800` scenes/day, `1.44M` tiles/day, and `p95<=45s`](satellite-sar-eo-cog-stac-vlm-gpu-serving-aks-nd-h100-triton-planetary-computer-vs-maxar-planet-saas-vs-cpu-gdal-batch-selection-faq.en.md) | [🇬🇧 EN](satellite-sar-eo-cog-stac-vlm-gpu-serving-aks-nd-h100-triton-planetary-computer-vs-maxar-planet-saas-vs-cpu-gdal-batch-selection-faq.en.md) · [🇨🇳 中文](satellite-sar-eo-cog-stac-vlm-gpu-serving-aks-nd-h100-triton-planetary-computer-vs-maxar-planet-saas-vs-cpu-gdal-batch-selection-faq.md) |
 
-### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (76 Guides)
+### 3.3 AI Gateway, MCP Tool Governance & Cross-Org A2A Federation (77 Guides)
 
 > Focuses on APIM AI Gateway governance across clouds, Remote MCP registry & schema pinning, A2A federation, tenant fairness, and token-drain defense.
 
@@ -299,6 +299,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 587 | [Commercial EV fleet and public charging `OCPP 2.0.1` / `ISO 15118-20` / `OpenADR 3.0` `V2G` selection FAQ: Route A (`Azure API Management` + `Azure IoT Operations` + `Azure Event Grid` + `MCP` policy gates, recommended) vs Route B (`Driivz` / `AMPECO`) vs Route C (`OCPP 1.6J` polling/webhook) vs Route D (ungated charge/V2G dispatch anti-pattern), covering `140,000` connectors, `4,200` sites, `<=800ms` contract-certificate handshake, and `P99 <= 2.0s` dispatch objective](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) | [🇬🇧 EN](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) · [🇨🇳 中文](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) |
 | 595 | [Telco `5G SA` `3GPP` `CAMARA` `NEF` `CAPIF` exposure-governance selection FAQ: Route A (`Azure API Management` + `Microsoft Entra` + `Azure Event Grid` + signaling airlock, recommended) vs Route B (`Amdocs` / `Nokia`) vs Route C (`TM Forum` ticket portal) vs Route D (raw core `NEF/PCF/UDM` exposure anti-pattern), covering `65,000,000` subscribers, `4,800` tenants, and `P99 <= 85 ms` QoD admission](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.en.md) | [🇬🇧 EN](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.en.md) · [🇨🇳 中文](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) |
 | 603 | [Global acquiring `ISO 8583` dispute-gateway selection FAQ: Route A (`APIM` + `Managed HSM` + `Service Bus` dispute saga + zero-raw-card `MCP` tool gateway, recommended) vs Route B (`FIS` / `Fiserv` closed dispute hubs) vs Route C (manual portal + CSV/PDF uploads) vs Route D (direct agent access to switch sockets and cleartext tables), covering `48` markets, `180,000` merchants, `6,400 TPS`, and `42,000` daily alerts](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.en.md) | [🇬🇧 EN](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.en.md) · [🇨🇳 中文](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.md) |
+| 611 | [Port-terminal `EDIFACT`/`BAPLIE`/`COPARN` stowage-agent selection FAQ: Route A (`APIM` + `Service Bus` + `Logic Apps` + `MCP` gateway, recommended) vs Route B (`Navis N4` / `CargoES`) vs Route C (`FTP` `EDIFACT` batch drops) vs Route D (unfenced direct `TOS` writes anti-pattern), covering `4.2M TEU/year`, `380,000` messages/day, and `p95<=600ms`](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.en.md) | [🇬🇧 EN](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.en.md) · [🇨🇳 中文](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.md) |
 
 ### 3.4 Agent State, Memory Tiering, Enterprise RAG & Multimodal Data Plane (76 Guides)
 
