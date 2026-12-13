@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（615 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（616 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **615 个架构选型、平台对比与安全治理决策专题**（共 `1230` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **616 个架构选型、平台对比与安全治理决策专题**（共 `1232` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 615 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 616 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（77 篇）
 
@@ -637,7 +637,7 @@
 | 607 | [受监管 RAG 引用忠实度与 `NLI` `entailment` 发布门禁选型 FAQ：Route A（`Foundry` 评测流水线 + 字符偏移核验 + Wald `SPRT` 回滚门禁，推荐）vs Route B（`Patronus` / `TruEra` 外部评测）vs Route C（人工抽检 + `cosine` 近似代理）vs Route D（未核验脚注直出反模式），覆盖 `14.5M` 日均回答、`420` 语料域、`P95<=85ms` 与 `NLI` 矛盾率 `<=0.15%`](rag-citation-faithfulness-entailment-nli-eval-gate-foundry-span-grounding-sprt-vs-patronus-truera-vs-cosine-similarity-proxy-selection-faq.md) | [🇨🇳 中文](rag-citation-faithfulness-entailment-nli-eval-gate-foundry-span-grounding-sprt-vs-patronus-truera-vs-cosine-similarity-proxy-selection-faq.md) · [🇬🇧 EN](rag-citation-faithfulness-entailment-nli-eval-gate-foundry-span-grounding-sprt-vs-patronus-truera-vs-cosine-similarity-proxy-selection-faq.en.md) |
 | 615 | [企业 `NL2SQL` 与 `DAX` 发布门禁选型 FAQ：Route A（`Foundry` 评测 + `SQLGlot` 语法树归一 + 只读执行等价校验 + `RLS` 负向影子探针 + Wald `SPRT` 金丝雀闸门，推荐）vs Route B（`Braintrust` / `Arize` 语义评审）vs Route C（仅 `EXPLAIN`/语法校验）vs Route D（静态字符串匹配反模式），覆盖 `28,000` 分析师、`320,000` 日查询与 `65` 区域业务单元](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.md) | [🇨🇳 中文](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.md) · [🇬🇧 EN](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（76 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（77 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -719,3 +719,4 @@
 | 592 | [混合网络 `Azure ExpressRoute` + `BGP/BFD` 灰故障防黑洞选型 FAQ：Route A（`Azure ExpressRoute` + `Azure Virtual WAN` + `Azure Network Watcher` + `Azure Chaos Studio`，推荐）vs Route B（`Equinix` / `Megaport`）vs Route C（人工 NOC `AS-PATH` + `MED`）vs Route D（静态/默认路由反模式），覆盖 `24` 个区域 hub、`100 Gbps` 私有互联与 `RTO <= 3.0s`](hybrid-expressroute-bgp-bfd-blackhole-failover-aiops-vwan-network-watcher-chaos-vs-equinix-megaport-vs-static-route-selection-faq.md) | [🇨🇳 中文](hybrid-expressroute-bgp-bfd-blackhole-failover-aiops-vwan-network-watcher-chaos-vs-equinix-megaport-vs-static-route-selection-faq.md) · [🇬🇧 EN](hybrid-expressroute-bgp-bfd-blackhole-failover-aiops-vwan-network-watcher-chaos-vs-equinix-megaport-vs-static-route-selection-faq.en.md) |
 | 600 | [零停机 `mTLS` 与私有 PKI 轮换爆炸半径治理选型 FAQ：Route A（`Key Vault` + `Istio` + `SPIFFE` 双信任束 + `Chaos Studio` 演练，推荐）vs Route B（`Venafi` / `AppViewX`）vs Route C（人工工单 + `PFX`/`PEM` 脚本）vs Route D（全网同步单束切换反模式），覆盖 `38` 集群、`9,200` 服务、`140,000` 身份与 `P99 <= 120ms` 收敛目标](zero-outage-pki-mtls-cert-rotation-blast-radius-aiops-key-vault-akv-istio-chaos-vs-venafi-appviewx-vs-manual-pfx-cron-selection-faq.md) | [🇨🇳 中文](zero-outage-pki-mtls-cert-rotation-blast-radius-aiops-key-vault-akv-istio-chaos-vs-venafi-appviewx-vs-manual-pfx-cron-selection-faq.md) · [🇬🇧 EN](zero-outage-pki-mtls-cert-rotation-blast-radius-aiops-key-vault-akv-istio-chaos-vs-venafi-appviewx-vs-manual-pfx-cron-selection-faq.en.md) |
 | 608 | [全球AI网关 `BGP` `RPKI` `ROV` 路由劫持与 `Anycast` 黑洞缓解选型 FAQ：Route A（`Azure Front Door` + `DDoS` + `Network Watcher` + `Foundry` 护栏，推荐）vs Route B（`Kentik` + `ThousandEyes`）vs Route C（人工 `LOA` 升级）vs Route D（无校验自治撤销反模式），覆盖 `64` 前缀、`48` PoP、`180,000` RPS 与 `P95<=12s`](bgp-rpki-rov-route-hijack-anycast-mitigation-aiops-front-door-ddos-network-watcher-vs-kentik-thousandeyes-vs-manual-loa-noc-selection-faq.md) | [🇨🇳 中文](bgp-rpki-rov-route-hijack-anycast-mitigation-aiops-front-door-ddos-network-watcher-vs-kentik-thousandeyes-vs-manual-loa-noc-selection-faq.md) · [🇬🇧 EN](bgp-rpki-rov-route-hijack-anycast-mitigation-aiops-front-door-ddos-network-watcher-vs-kentik-thousandeyes-vs-manual-loa-noc-selection-faq.en.md) |
+| 616 | [企业多区域 `APIM` AI Gateway 与 `PTU` 溢出治理选型 FAQ：Route A（多区域 `APIM` v2 AI Gateway + `PTU` 主次池 + `PAYGO` 溢出 + `Managed Redis` 租户隔离语义缓存 + `Phi-4`/`o3-mini`/`GPT-4o` 复杂度路由 + `Chaos Studio` 演练，推荐）vs Route B（`LiteLLM` / `Portkey` 自建网关）vs Route C（单区直连 `PAYGO` SDK）vs Route D（单端点重试风暴 + 共享缓存反模式），覆盖 `480,000+` 日请求与 `42` 业务单元](multi-region-apim-ai-gateway-ptu-spillover-redis-semantic-cache-finops-model-routing-vs-litellm-portkey-vs-direct-paygo-sdk-selection-faq.md) | [🇨🇳 中文](multi-region-apim-ai-gateway-ptu-spillover-redis-semantic-cache-finops-model-routing-vs-litellm-portkey-vs-direct-paygo-sdk-selection-faq.md) · [🇬🇧 EN](multi-region-apim-ai-gateway-ptu-spillover-redis-semantic-cache-finops-model-routing-vs-litellm-portkey-vs-direct-paygo-sdk-selection-faq.en.md) |
