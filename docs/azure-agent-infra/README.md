@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（602 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（603 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **602 个架构选型、平台对比与安全治理决策专题**（共 `1204` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **603 个架构选型、平台对比与安全治理决策专题**（共 `1206` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 602 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 603 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（76 篇）
 
@@ -215,7 +215,7 @@
 | 594 | [病理 `WSI` 千兆像素 GPU 服务选型 FAQ：Route A（`AKS` + `Triton Inference Server` + `TensorRT` + `MONAI` + `Azure Health Data Services`，推荐）vs Route B（`Paige` / `Sectra`）vs Route C（手工 ROI + CPU/T4）vs Route D（`OpenSlide` 全片解码反模式），覆盖 `42` 家实验室、日 `95,000` 张切片与 `P95 <= 6.5s`](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) | [🇨🇳 中文](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) · [🇬🇧 EN](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.en.md) |
 | 602 | [海上深水海底管线与海缆巡检 GPU 选型 FAQ：Route A（`Azure Local` + `Azure Arc` + `AKS` + `Triton` + `TensorRT` + `VSAT` 带宽气闸，推荐）vs Route B（`Fugro` / `Oceaneering` 闭栈）vs Route C（甲板人工复核 + 离岸后处理）vs Route D（全量视频回传反模式），覆盖 `18` 船、`36` `ROV`、`1.8 Gbps` 采集与 `< 90 s` 飞返窗口](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) | [🇨🇳 中文](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) · [🇬🇧 EN](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（75 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（76 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -296,6 +296,7 @@
 | 579 | [海运 DCSA eBL 与港口贸易金融协同选型 FAQ：Route A（`Azure API Management` + `Entra Verified ID` + `Azure Confidential Ledger` + `Cosmos DB` + `Service Bus`，推荐）vs Route B（`CargoX` / `WaveBL` 闭环网络）vs Route C（纸质提单快递）vs Route D（无原子锁并发背书反模式），覆盖 `2.4M` 年 eBL、`160` 港口、`85` 银行与 `P95 <= 450 ms` 货权转让约束](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) | [🇨🇳 中文](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.md) · [🇬🇧 EN](maritime-dcsa-ebl-imo-fal-port-a2a-mcp-apim-verified-id-acl-vs-cargox-wavebl-vs-paper-courier-bl-selection-faq.en.md) |
 | 587 | [商用 EV 车队与公共充电 `OCPP 2.0.1` / `ISO 15118-20` / `OpenADR 3.0` `V2G` 选型 FAQ：Route A（`Azure API Management` + `Azure IoT Operations` + `Azure Event Grid` + `MCP` 策略门禁，推荐）vs Route B（`Driivz` / `AMPECO`）vs Route C（`OCPP 1.6J` polling/webhook）vs Route D（无热限与离场 SoC 门禁反模式），覆盖 `140,000` 连接器、`4,200` 站点、`<=800ms` 合约证书握手与 `P99 <= 2.0s` 调度目标](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) | [🇨🇳 中文](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.md) · [🇬🇧 EN](ev-charging-ocpp201-iso15118-v2g-grid-mcp-apim-iot-ops-adr-vs-driivz-ampeco-vs-polling-webhook-selection-faq.en.md) |
 | 595 | [电信 `5G SA` `3GPP` `CAMARA` `NEF` `CAPIF` 能力暴露选型 FAQ：Route A（`Azure API Management` + `Microsoft Entra` + `Azure Event Grid` + 信令气闸，推荐）vs Route B（`Amdocs` / `Nokia`）vs Route C（`TM Forum` 工单门户）vs Route D（核心网 `NEF/PCF/UDM` 直连反模式），覆盖 `65,000,000` 订阅用户、`4,800` 租户与 `P99 <= 85 ms` QoD 准入目标](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) | [🇨🇳 中文](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.md) · [🇬🇧 EN](telco-3gpp-camara-tmforum-network-slice-mcp-apim-event-grid-entra-vs-amdocs-nokia-vs-raw-nef-exposure-selection-faq.en.md) |
+| 603 | [全球收单 `ISO 8583` 争议处理网关选型 FAQ：Route A（`APIM` + `Managed HSM` + `Service Bus` 争议 saga + 零明文 `MCP` 工具网关，推荐）vs Route B（`FIS` / `Fiserv` 闭栈争议中心）vs Route C（人工门户 + CSV/PDF）vs Route D（代理直连交换机与明文表反模式），覆盖 `48` 市场、`180,000` 商户、`6,400 TPS` 与 `42,000` 日告警](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.md) | [🇨🇳 中文](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.md) · [🇬🇧 EN](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（75 篇）
 
