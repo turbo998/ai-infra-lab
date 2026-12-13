@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（617 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（618 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **617 个架构选型、平台对比与安全治理决策专题**（共 `1234` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **618 个架构选型、平台对比与安全治理决策专题**（共 `1236` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 617 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 618 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（78 篇）
 
@@ -133,7 +133,7 @@
 | 609 | [汽车与航天结构 `FEA` 求解器智能体沙箱选型 FAQ：Route A（`AKS` `Kata` + `HBv4` + `Lustre` + `FlexNet` 护栏，推荐）vs Route B（`Altair One` / `Rescale`）vs Route C（静态本地 HPC）vs Route D（共享节点无门禁反模式），覆盖 `18,000` 月作业、`42` 项目、`15M-80M` 单元与 `FMVSS` 签核](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.md) | [🇨🇳 中文](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.md) · [🇬🇧 EN](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.en.md) |
 | 617 | [企业 B2B RFP 合同红线智能体选型 FAQ：Route A（`Durable Functions` + `Container Apps` `KEDA` jobs + `Document Intelligence` + `Foundry` 红线 worker + `Purview` 标签继承，推荐）vs Route B（`Power Automate` 低代码连接器）vs Route C（`Temporal` + `AKS` 自建工作流集群）vs Route D（同步单体 Web 内联执行反模式），覆盖 `18,500+` 月合同包与 `28` 法域](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.md) | [🇨🇳 中文](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.md) · [🇬🇧 EN](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（77 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（78 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -217,6 +217,7 @@
 | 594 | [病理 `WSI` 千兆像素 GPU 服务选型 FAQ：Route A（`AKS` + `Triton Inference Server` + `TensorRT` + `MONAI` + `Azure Health Data Services`，推荐）vs Route B（`Paige` / `Sectra`）vs Route C（手工 ROI + CPU/T4）vs Route D（`OpenSlide` 全片解码反模式），覆盖 `42` 家实验室、日 `95,000` 张切片与 `P95 <= 6.5s`](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) | [🇨🇳 中文](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.md) · [🇬🇧 EN](pathology-wsi-dicom-gigapixel-tile-gpu-serving-aks-triton-tensorrt-ahds-dicom-vs-paige-sectra-vs-monolithic-slide-load-selection-faq.en.md) |
 | 602 | [海上深水海底管线与海缆巡检 GPU 选型 FAQ：Route A（`Azure Local` + `Azure Arc` + `AKS` + `Triton` + `TensorRT` + `VSAT` 带宽气闸，推荐）vs Route B（`Fugro` / `Oceaneering` 闭栈）vs Route C（甲板人工复核 + 离岸后处理）vs Route D（全量视频回传反模式），覆盖 `18` 船、`36` `ROV`、`1.8 Gbps` 采集与 `< 90 s` 飞返窗口](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) | [🇨🇳 中文](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.md) · [🇬🇧 EN](offshore-subsea-rov-sonar-pipeline-inspection-gpu-serving-aks-arc-triton-tensorrt-vs-fugro-oceaneering-vs-topside-vhs-review-selection-faq.en.md) |
 | 610 | [卫星 `SAR`/`EO` `COG`/`STAC` 遥感智能体选型 FAQ：Route A（`AKS` `ND H100 v5` + `Triton` + `Planetary Computer`，推荐）vs Route B（`Maxar` / `Planet` SaaS）vs Route C（`GDAL` CPU 批处理）vs Route D（整景 `NITF` 直推 GPU 反模式），覆盖 `4,800` 景/日、`1.44M` tile/日与 `p95<=45s`](satellite-sar-eo-cog-stac-vlm-gpu-serving-aks-nd-h100-triton-planetary-computer-vs-maxar-planet-saas-vs-cpu-gdal-batch-selection-faq.md) | [🇨🇳 中文](satellite-sar-eo-cog-stac-vlm-gpu-serving-aks-nd-h100-triton-planetary-computer-vs-maxar-planet-saas-vs-cpu-gdal-batch-selection-faq.md) · [🇬🇧 EN](satellite-sar-eo-cog-stac-vlm-gpu-serving-aks-nd-h100-triton-planetary-computer-vs-maxar-planet-saas-vs-cpu-gdal-batch-selection-faq.en.md) |
+| 618 | [企业 `LoRA` 多适配器服务选型 FAQ：Route A（`AKS` `H100` + `vLLM` 多适配器池 + `NVMe` 缓存 + `KEDA` 扩缩容 + `Foundry` 冷尾回退，推荐）vs Route B（纯 `Foundry` 托管）vs Route C（`Bedrock` Custom Models）vs Route D（每租户专属 GPU 反模式），覆盖 `180+` 适配器与 `620,000+` 日请求](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.md) | [🇨🇳 中文](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.md) · [🇬🇧 EN](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（77 篇）
 
