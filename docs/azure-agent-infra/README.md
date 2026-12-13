@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（608 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（609 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **608 个架构选型、平台对比与安全治理决策专题**（共 `1216` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **609 个架构选型、平台对比与安全治理决策专题**（共 `1218` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,9 +41,9 @@
 
 ---
 
-## 三、全量 608 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 609 篇架构选型决策指南分类索引（8 大架构域）
 
-### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（76 篇）
+### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（77 篇）
 
 > 解决“Agent 代码跑在哪里、不可信代码与 GUI 操作如何硬件级隔离、Spot/预留算力如何弹性供给”的核心底座选型。
 
@@ -130,6 +130,7 @@
 | 585 | [工业 `IEC 61131-3` PLC ST 安全验证沙箱选型 FAQ：Route A（`AKS` + `Kata` + `CODESYS`/`OpenPLC` + `PLCverif` + `nuXmv` + `Azure IoT Operations`，推荐）vs Route B（`TIA Portal` / Emulate3D）vs Route C（人工 FAT 台架）vs Route D（直接在线 PLC 推送反模式），覆盖 `45,000` 月验证任务、`18` 工厂与 `<=10ms` 扫描预算](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.md) | [🇨🇳 中文](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.md) · [🇬🇧 EN](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.en.md) |
 | 593 | [EDA `SystemVerilog`/`Verilog` RTL 验证沙箱选型 FAQ：Route A（`AKS` + `Kata` + `Azure Batch` + `Azure NetApp Files` + `Verilator` + `SymbiYosys`，推荐）vs Route B（`Synopsys VCS` / `Cadence Xcelium` 全量商用农场）vs Route C（持久化 EDA VDI）vs Route D（共享 EDA Host 反模式），覆盖 `18` 个设计团队、日 `42,000` 次运行与 `P95 <= 42s`](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.md) | [🇨🇳 中文](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.md) · [🇬🇧 EN](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.en.md) |
 | 601 | [铁路 `EN 50128` / `SIL4` 联锁形式化验证沙箱选型 FAQ：Route A（`AKS` + `Kata` + `Azure Batch` + `Prover` 证书链，推荐）vs Route B（`Prover iLock` / `Prover Certifier` 专用农场）vs Route C（持久化工程 VDI）vs Route D（共享无隔离 `SIL4` 主机反模式），覆盖 `42` 站、`18,500` 进路、年 `6,400` 次验证与 `P95 <= 180s`](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.md) | [🇨🇳 中文](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.md) · [🇬🇧 EN](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.en.md) |
+| 609 | [汽车与航天结构 `FEA` 求解器智能体沙箱选型 FAQ：Route A（`AKS` `Kata` + `HBv4` + `Lustre` + `FlexNet` 护栏，推荐）vs Route B（`Altair One` / `Rescale`）vs Route C（静态本地 HPC）vs Route D（共享节点无门禁反模式），覆盖 `18,000` 月作业、`42` 项目、`15M-80M` 单元与 `FMVSS` 签核](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.md) | [🇨🇳 中文](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.md) · [🇬🇧 EN](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.en.md) |
 
 ### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（76 篇）
 

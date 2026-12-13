@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (608 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (609 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **608 structured architecture selection guides and trade-off FAQs** (`1216` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **609 structured architecture selection guides and trade-off FAQs** (`1218` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,9 +41,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 608 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 609 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (76 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (77 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -131,6 +131,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 585 | [Industrial `IEC 61131-3` PLC ST safety-verification sandbox selection FAQ: Route A (`AKS` + `Kata` + `CODESYS`/`OpenPLC` + `PLCverif` + `nuXmv` + `Azure IoT Operations`, recommended) vs Route B (`TIA Portal` / Emulate3D) vs Route C (manual FAT benches) vs Route D (direct live PLC push anti-pattern), covering `45,000` monthly verification runs, `18` plants, and `<=10ms` scan budget](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.en.md) | [🇬🇧 EN](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.en.md) · [🇨🇳 中文](industrial-iec61131-plc-st-safety-verification-sandbox-aks-kata-codesys-nuxmv-vs-tia-portal-twin-vs-live-plc-selection-faq.md) |
 | 593 | [EDA `SystemVerilog`/`Verilog` RTL sandbox selection FAQ: Route A (`AKS` + `Kata` + `Azure Batch` + `Azure NetApp Files` + `Verilator` + `SymbiYosys`, recommended) vs Route B (`Synopsys VCS` / `Cadence Xcelium` full commercial farm) vs Route C (persistent EDA VDI) vs Route D (shared EDA host anti-pattern), covering `18` design teams, `42,000` runs/day, and `P95 <= 42s`](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.en.md) | [🇬🇧 EN](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.en.md) · [🇨🇳 中文](eda-verilog-rtl-formal-lint-verification-sandbox-aks-kata-batch-verilator-symbiyosys-vs-vcs-xcelium-farm-vs-shared-eda-host-selection-faq.md) |
 | 601 | [Railway `EN 50128` `SIL4` interlocking formal-verification sandbox selection FAQ: Route A (`AKS` + `Kata` + `Azure Batch` + `Prover` evidence chain, recommended) vs Route B (`Prover iLock` / `Prover Certifier` appliance farm) vs Route C (persistent engineering VDI) vs Route D (shared unisolated `SIL4` host anti-pattern), covering `42` stations, `18,500` routes, `6,400` annual runs, and `P95 <= 180s`](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.en.md) | [🇬🇧 EN](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.en.md) · [🇨🇳 中文](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.md) |
+| 609 | [Automotive and aerospace structural `FEA` solver-agent sandbox selection FAQ: Route A (`AKS` `Kata` + `HBv4` + `Lustre` + `FlexNet` guardrails, recommended) vs Route B (`Altair One` / `Rescale`) vs Route C (static on-prem HPC) vs Route D (shared-node unfenced anti-pattern), covering `18,000` monthly jobs, `42` programs, `15M-80M` elements, and `FMVSS` signoff](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.en.md) | [🇬🇧 EN](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.en.md) · [🇨🇳 中文](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (76 Guides)
 
