@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（612 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（613 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **612 个架构选型、平台对比与安全治理决策专题**（共 `1224` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **613 个架构选型、平台对比与安全治理决策专题**（共 `1226` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 612 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 613 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（77 篇）
 
@@ -385,7 +385,7 @@
 | 604 | [多法域诉讼 `FRCP 26(b)(5)` 特权日志与 `FRE 502(d)` 追偿气闸选型 FAQ：Route A（`Purview` + `Azure AI Search` + `Microsoft Foundry` + `Confidential Ledger`，推荐）vs Route B（`RelativityOne` / `Everlaw`）vs Route C（律师线性人工审阅）vs Route D（扁平分块直出反模式），覆盖 `36` 活跃案件、`18.5M` 通信文档、`240,000` 特权日志与 `14-day` SLA](litigation-privilege-log-frcp26-clawback-ediscovery-rag-purview-ai-search-foundry-acl-vs-relativity-everlaw-vs-linear-attorney-review-selection-faq.md) | [🇨🇳 中文](litigation-privilege-log-frcp26-clawback-ediscovery-rag-purview-ai-search-foundry-acl-vs-relativity-everlaw-vs-linear-attorney-review-selection-faq.md) · [🇬🇧 EN](litigation-privilege-log-frcp26-clawback-ediscovery-rag-purview-ai-search-foundry-acl-vs-relativity-everlaw-vs-linear-attorney-review-selection-faq.en.md) |
 | 612 | [核电 `10 CFR 50.59` / `UFSAR` / `Tech Spec` 许可筛选智能体选型 FAQ：Route A（`Document Intelligence` + `AI Search` + `Microsoft Foundry` + WORM 证据气闸，推荐）vs Route B（`DevonWay` / `Asset Suite` 原生搜索）vs Route C（受控活页夹+PDF人工审阅）vs Route D（修订盲固定分块向量 RAG 反模式），覆盖双机组 `32,000+` 页在役文档、`1,800` 年度 `ECP` 与双 `28-day` 换料窗口](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.md) | [🇨🇳 中文](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.md) · [🇬🇧 EN](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.en.md) |
 
-### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（76 篇）
+### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（77 篇）
 
 > 涵盖 Microsoft Agent Framework (MAF) 演进、长周期审批编排（Durable Functions / Logic Apps / Temporal）、实时语音 WebRTC 与企业渠道接入。
 
@@ -467,6 +467,7 @@
 | 589 | [半导体晶圆厂 `SECS/GEM` `FDC` 失控处置多智能体选型 FAQ：Route A（`Microsoft Fabric` RTI + `Azure AI Foundry` + `Azure Durable Functions` + 确定性 `MES` lot-hold 气闸，推荐）vs Route B（`PDF Solutions Exensio` + `BISTel`）vs Route C（人工班次 triage + `JMP` 导出）vs Route D（无门禁直接 `S2F41` 注入），覆盖 `1,400` 腔体、`480,000` 通道、`10 Hz` 采样与 `P95 <= 8.5s` 处置目标](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.md) | [🇨🇳 中文](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.md) · [🇬🇧 EN](semiconductor-fab-secs-gem-fdc-yield-excursion-multi-agent-foundry-fabric-rti-durable-vs-pdf-exensio-vs-manual-lot-hold-selection-faq.en.md) |
 | 597 | [冷链仓 `VDA 5050` 多机器人车队与 WES 死锁治理选型 FAQ：Route A（`Azure IoT Operations` + `Durable Functions` 租约核 + AKS `cuOpt` + `Azure AI Foundry` 只读协同，推荐）vs Route B（`Manhattan/Körber/SAP EWM MFS` 商业套件）vs Route C（静态锁区 + 贪婪派单）vs Route D（无租约无单调栅栏 LLM 直控反模式），覆盖 `480+` 车队、`-25°C` 冷库、气闸 `<=18s` 与 `SoC>=24%` 安全约束及三年 TCO](warehouse-vda5050-amr-fleet-wes-deadlock-multi-agent-foundry-durable-iot-ops-cuopt-vs-manhattan-korber-vs-static-zone-lock-selection-faq.md) | [🇨🇳 中文](warehouse-vda5050-amr-fleet-wes-deadlock-multi-agent-foundry-durable-iot-ops-cuopt-vs-manhattan-korber-vs-static-zone-lock-selection-faq.md) · [🇬🇧 EN](warehouse-vda5050-amr-fleet-wes-deadlock-multi-agent-foundry-durable-iot-ops-cuopt-vs-manhattan-korber-vs-static-zone-lock-selection-faq.en.md) |
 | 605 | [全球银行外汇 `CLS` / `PvP` 结算与 `Nostro` 流动性多智能体编排选型 FAQ：Route A（`Microsoft Foundry` + `Durable Functions` + `SWIFT gpi` 现金阶梯 `Fabric` + `Service Bus` 会话轨道，推荐）vs Route B（`Murex` / `Calypso`）vs Route C（人工资金台账）vs Route D（无围栏双边放款反模式），覆盖 `$142B` 日毛额、`97.1%` 净额效率与 `P95<=240ms` 放行气闸目标](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.md) | [🇨🇳 中文](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.md) · [🇬🇧 EN](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.en.md) |
+| 613 | [企业 ITSM 重大事件分诊与自动化修复多智能体选型 FAQ：Route A（`Foundry` + `Durable Functions` + `ServiceNow`/`Jira` + `MCP` + `SRE Agent`，推荐）vs Route B（`Bedrock Agents` + Step Functions 跨云桥接）vs Route C（`LangGraph` + `AKS` 自建编排）vs Route D（无门禁高权限自治脚本反模式），覆盖 `2,400+` 微服务、`18,000` 月事件与 `420` 起 `P1/P2` 重大事件](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.md) | [🇨🇳 中文](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.md) · [🇬🇧 EN](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.en.md) |
 
 ### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（76 篇）
 
