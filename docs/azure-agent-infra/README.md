@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（619 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（620 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **619 个架构选型、平台对比与安全治理决策专题**（共 `1238` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **620 个架构选型、平台对比与安全治理决策专题**（共 `1240` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 619 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 620 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（78 篇）
 
@@ -304,7 +304,7 @@
 | 611 | [港口码头 `EDIFACT`/`BAPLIE`/`COPARN` 配载智能体选型 FAQ：Route A（`APIM` + `Service Bus` + `Logic Apps` + `MCP` 工具网关，推荐）vs Route B（`Navis N4` / `CargoES`）vs Route C（`FTP` `EDIFACT` 批处理）vs Route D（无会话锁直写 `TOS` 反模式），覆盖 `4.2M TEU/年`、`380,000` 报文/日与 `p95<=600ms`](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.md) | [🇨🇳 中文](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.md) · [🇬🇧 EN](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.en.md) |
 | 619 | [企业 `ERP`（`SAP S/4HANA`）智能体集成选型 FAQ：Route A（`APIM` + `MCP` Gateway + `Logic Apps` + `Service Bus` + `Foundry`，推荐）vs Route B（`SAP BTP` + `SAP Joule`）vs Route C（自建中间层）vs Route D（直连 `PyRFC` 反模式），覆盖 `14` company code 与 `95,000+` 日调用](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.md) | [🇨🇳 中文](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.md) · [🇬🇧 EN](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（77 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（78 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -387,6 +387,7 @@
 | 596 | [生物制药生物反应器 `PAT` / Raman / `ISA-88` 批次谱系接地选型 FAQ：Route A（`Azure IoT Operations` + `Microsoft Fabric Real-Time Intelligence` + `Azure AI Search` + `Azure AI Foundry`，推荐）vs Route B（`Sartorius Umetrics SIMCA-online` / `Emerson DeltaV` / `AVEVA PI`）vs Route C（手工 `PI CSV` + 通用 RAG）vs Route D（原始谱图直喂 + 自动 `OPC UA` 写回反模式），覆盖 `2,000 L` 反应器、`400–3,200 cm-1` Raman、`21 CFR Part 11` 审计与三年 TCO](biopharma-bioreactor-pat-raman-isa88-batch-genealogy-rag-fabric-rti-ai-search-foundry-vs-sartorius-simca-deltav-vs-pi-csv-selection-faq.md) | [🇨🇳 中文](biopharma-bioreactor-pat-raman-isa88-batch-genealogy-rag-fabric-rti-ai-search-foundry-vs-sartorius-simca-deltav-vs-pi-csv-selection-faq.md) · [🇬🇧 EN](biopharma-bioreactor-pat-raman-isa88-batch-genealogy-rag-fabric-rti-ai-search-foundry-vs-sartorius-simca-deltav-vs-pi-csv-selection-faq.en.md) |
 | 604 | [多法域诉讼 `FRCP 26(b)(5)` 特权日志与 `FRE 502(d)` 追偿气闸选型 FAQ：Route A（`Purview` + `Azure AI Search` + `Microsoft Foundry` + `Confidential Ledger`，推荐）vs Route B（`RelativityOne` / `Everlaw`）vs Route C（律师线性人工审阅）vs Route D（扁平分块直出反模式），覆盖 `36` 活跃案件、`18.5M` 通信文档、`240,000` 特权日志与 `14-day` SLA](litigation-privilege-log-frcp26-clawback-ediscovery-rag-purview-ai-search-foundry-acl-vs-relativity-everlaw-vs-linear-attorney-review-selection-faq.md) | [🇨🇳 中文](litigation-privilege-log-frcp26-clawback-ediscovery-rag-purview-ai-search-foundry-acl-vs-relativity-everlaw-vs-linear-attorney-review-selection-faq.md) · [🇬🇧 EN](litigation-privilege-log-frcp26-clawback-ediscovery-rag-purview-ai-search-foundry-acl-vs-relativity-everlaw-vs-linear-attorney-review-selection-faq.en.md) |
 | 612 | [核电 `10 CFR 50.59` / `UFSAR` / `Tech Spec` 许可筛选智能体选型 FAQ：Route A（`Document Intelligence` + `AI Search` + `Microsoft Foundry` + WORM 证据气闸，推荐）vs Route B（`DevonWay` / `Asset Suite` 原生搜索）vs Route C（受控活页夹+PDF人工审阅）vs Route D（修订盲固定分块向量 RAG 反模式），覆盖双机组 `32,000+` 页在役文档、`1,800` 年度 `ECP` 与双 `28-day` 换料窗口](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.md) | [🇨🇳 中文](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.md) · [🇬🇧 EN](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.en.md) |
+| 620 | [全渠道联络中心 Agentic RAG 选型 FAQ：Route A（`AI Search` `BM25+HNSW` + `Semantic Ranker` + `Cosmos DB` + `Foundry`，推荐）vs Route B（`Bedrock` + `Kendra`）vs Route C（自建 `Milvus`）vs Route D（长文硬塞反模式），覆盖 `1.4M+` 日轮次与 `42M+` 知识片段](omnichannel-contact-center-agentic-rag-ai-search-hybrid-semantic-ranker-cosmos-memory-vs-bedrock-kb-kendra-vs-self-hosted-milvus-selection-faq.md) | [🇨🇳 中文](omnichannel-contact-center-agentic-rag-ai-search-hybrid-semantic-ranker-cosmos-memory-vs-bedrock-kb-kendra-vs-self-hosted-milvus-selection-faq.md) · [🇬🇧 EN](omnichannel-contact-center-agentic-rag-ai-search-hybrid-semantic-ranker-cosmos-memory-vs-bedrock-kb-kendra-vs-self-hosted-milvus-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（77 篇）
 
