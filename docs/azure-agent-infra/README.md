@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（605 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（606 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **605 个架构选型、平台对比与安全治理决策专题**（共 `1210` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **606 个架构选型、平台对比与安全治理决策专题**（共 `1212` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 605 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 606 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（76 篇）
 
@@ -464,7 +464,7 @@
 | 597 | [冷链仓 `VDA 5050` 多机器人车队与 WES 死锁治理选型 FAQ：Route A（`Azure IoT Operations` + `Durable Functions` 租约核 + AKS `cuOpt` + `Azure AI Foundry` 只读协同，推荐）vs Route B（`Manhattan/Körber/SAP EWM MFS` 商业套件）vs Route C（静态锁区 + 贪婪派单）vs Route D（无租约无单调栅栏 LLM 直控反模式），覆盖 `480+` 车队、`-25°C` 冷库、气闸 `<=18s` 与 `SoC>=24%` 安全约束及三年 TCO](warehouse-vda5050-amr-fleet-wes-deadlock-multi-agent-foundry-durable-iot-ops-cuopt-vs-manhattan-korber-vs-static-zone-lock-selection-faq.md) | [🇨🇳 中文](warehouse-vda5050-amr-fleet-wes-deadlock-multi-agent-foundry-durable-iot-ops-cuopt-vs-manhattan-korber-vs-static-zone-lock-selection-faq.md) · [🇬🇧 EN](warehouse-vda5050-amr-fleet-wes-deadlock-multi-agent-foundry-durable-iot-ops-cuopt-vs-manhattan-korber-vs-static-zone-lock-selection-faq.en.md) |
 | 605 | [全球银行外汇 `CLS` / `PvP` 结算与 `Nostro` 流动性多智能体编排选型 FAQ：Route A（`Microsoft Foundry` + `Durable Functions` + `SWIFT gpi` 现金阶梯 `Fabric` + `Service Bus` 会话轨道，推荐）vs Route B（`Murex` / `Calypso`）vs Route C（人工资金台账）vs Route D（无围栏双边放款反模式），覆盖 `$142B` 日毛额、`97.1%` 净额效率与 `P95<=240ms` 放行气闸目标](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.md) | [🇨🇳 中文](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.md) · [🇬🇧 EN](fx-cls-pvp-settlement-nostro-liquidity-multi-agent-foundry-durable-swift-gpi-fabric-vs-murex-calypso-vs-manual-treasury-blotters-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（75 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（76 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -545,6 +545,7 @@
 | 582 | [FedRAMP High/DoD IL5 CUI 跨域智能体选型 FAQ：Route A（`Azure Government` + `Managed HSM` + `Microsoft Purview`，推荐）vs Route B（`Palantir FedStart`）vs Route C（人工隔离介质流转）vs Route D（商用多租户正则脱敏反模式），覆盖 `FedRAMP High`、`NIST SP 800-171`、`CMMC` 与 `CUI//SP-EXPT` 跨域门禁](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) | [🇨🇳 中文](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.md) · [🇬🇧 EN](fedramp-high-dod-il5-cui-cross-domain-agent-azure-gov-mhsm-purview-vs-palantir-fedstart-vs-commercial-spill-selection-faq.en.md) |
 | 590 | [医疗 `42 CFR Part 2` `SUD` 分段同意治理选型 FAQ：Route A（`Azure Health Data Services` + `Microsoft Purview` + `Microsoft Entra` + `Azure AI Foundry`，推荐）vs Route B（`Epic` / `Oracle Health`）vs Route C（人工 `HIM ROI` 队列）vs Route D（扁平 EHR 向量检索反模式），覆盖 `68` 家医院、`4.2M` 条 `FHIR` 记录、`310,000` 条 `SUD` 事件与 `P95 <= 1.4s` 判定目标](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) | [🇨🇳 中文](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.md) · [🇬🇧 EN](healthcare-42cfr-part2-sud-segmented-consent-governance-ahds-fhir-purview-entra-vs-epic-breakglass-vs-flat-ehr-rag-selection-faq.en.md) |
 | 598 | [欧盟 `PSD3/PSR` + `FiDA` + `FAPI 2.0` 开放金融零信任智能体选型 FAQ：Route A（`APIM` + `Entra` + `Managed HSM` + `Event Grid` + `Purview`，推荐）vs Route B（`Tink/Yapily/Salt Edge` 聚合商）vs Route C（长期 bearer + 夜间批同步）vs Route D（抓屏凭据托管反模式），覆盖 `18M+` 日调用、`420+` 机构接入、`<=95ms` 校验与 `<=500ms` 撤销传播](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.md) | [🇨🇳 中文](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.md) · [🇬🇧 EN](eu-psd3-fida-fapi2-open-finance-consent-jws-zero-trust-agent-apim-entra-mhsm-purview-vs-tink-yapily-vs-screen-scraping-selection-faq.en.md) |
+| 606 | [输电变电站 `IEC 61850` / `GOOSE` / `IEC 62351` 零信任诊断智能体选型 FAQ：Route A（`Azure Arc` + `Azure IoT Operations` + `Defender for IoT` + `Managed HSM` + `Foundry` 只读气闸，推荐）vs Route B（`Nozomi` / `Dragos`）vs Route C（人工现场采集）vs Route D（扁平 `SCADA` VLAN 双向访问反模式），覆盖 `280` 站点、`19,600` `IED`、`P95<=1.5s` 分诊与 `<=3ms` 保护确定性边界](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.md) | [🇨🇳 中文](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.md) · [🇬🇧 EN](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（75 篇）
 
