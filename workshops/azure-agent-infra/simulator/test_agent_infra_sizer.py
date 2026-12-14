@@ -547,7 +547,7 @@ class TestAgentInfraSizer(unittest.TestCase):
             for p in faq_dir.glob("*.en.md")
             if p.name != "README.en.md"
         }
-        self.assertEqual(len(zh_faqs), 635)
+        self.assertEqual(len(zh_faqs), 636)
         self.assertEqual(zh_faqs, en_faqs)
 
         link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -710,3 +710,4 @@ class TestAgentInfraSizer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

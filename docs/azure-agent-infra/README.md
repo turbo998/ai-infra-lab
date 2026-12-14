@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **635 个架构选型、平台对比与安全治理决策专题**（共 `1270` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **636 个架构选型、平台对比与安全治理决策专题**（共 `1272` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 635 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 636 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（80 篇）
 
@@ -308,7 +308,7 @@
 | 627 | [企业级双 CRM 智能体集成选型 FAQ：Route A（`APIM` 统一 `MCP` 网关 + Entra OBO 保留 `Dataverse` 与 `Salesforce` 行/字段权限 + `Event Grid` 事件域 + `Service Bus` 幂等 outbox，推荐）vs Route B（`Agentforce` 原生孤岛）vs Route C（自建 BFF/轮询同步）vs Route D（共享管理员直连 REST 反模式），覆盖 `>= 320K` 日双向调用与 `>= 42,000` 席位](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.md) | [🇨🇳 中文](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.md) · [🇬🇧 EN](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.en.md) |
 | 635 | [企业级跨伙伴 B2B `A2A` 联邦网关选型 FAQ：Route A（`APIM` Premium v2 + `mTLS` 证书绑定 + `Entra Workload ID` 令牌交换 + `JWS` 非对称不可抵赖归档 + `Redis` 伙伴熔断 + `Service Bus` 隔离队列，推荐）vs Route B（`Apigee` + `MuleSoft` 双跳）vs Route C（`Envoy` + `SPIRE` 自建联邦）vs Route D（静态共享 `HMAC` Webhook 反模式），覆盖 `>= 320` 伙伴与 `>= 1.4M` 日协商](./enterprise-cross-partner-b2b-a2a-federation-apim-mtls-entra-workload-id-jws-nonrepudiation-vs-apigee-mulesoft-vs-static-webhook-hmac-selection-faq.md) | [🇨🇳 中文](./enterprise-cross-partner-b2b-a2a-federation-apim-mtls-entra-workload-id-jws-nonrepudiation-vs-apigee-mulesoft-vs-static-webhook-hmac-selection-faq.md) · [🇬🇧 EN](./enterprise-cross-partner-b2b-a2a-federation-apim-mtls-entra-workload-id-jws-nonrepudiation-vs-apigee-mulesoft-vs-static-webhook-hmac-selection-faq.en.md) |
 
-### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（79 篇）
+### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（80 篇）
 
 > 解决会话状态与情景记忆存储（Cosmos DB vs Redis vs PostgreSQL/SQL）、企业级混合 RAG / GraphRAG / Fabric IQ 语义层与多模态文档解析。
 
@@ -393,6 +393,7 @@
 | 612 | [核电 `10 CFR 50.59` / `UFSAR` / `Tech Spec` 许可筛选智能体选型 FAQ：Route A（`Document Intelligence` + `AI Search` + `Microsoft Foundry` + WORM 证据气闸，推荐）vs Route B（`DevonWay` / `Asset Suite` 原生搜索）vs Route C（受控活页夹+PDF人工审阅）vs Route D（修订盲固定分块向量 RAG 反模式），覆盖双机组 `32,000+` 页在役文档、`1,800` 年度 `ECP` 与双 `28-day` 换料窗口](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.md) | [🇨🇳 中文](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.md) · [🇬🇧 EN](nuclear-10-cfr-50-59-ufsar-tech-spec-licensing-rag-ai-search-doc-intel-foundry-vs-devonway-asset-suite-vs-manual-binder-screen-selection-faq.en.md) |
 | 620 | [全渠道联络中心 Agentic RAG 选型 FAQ：Route A（`AI Search` `BM25+HNSW` + `Semantic Ranker` + `Cosmos DB` + `Foundry`，推荐）vs Route B（`Bedrock` + `Kendra`）vs Route C（自建 `Milvus`）vs Route D（长文硬塞反模式），覆盖 `1.4M+` 日轮次与 `42M+` 知识片段](omnichannel-contact-center-agentic-rag-ai-search-hybrid-semantic-ranker-cosmos-memory-vs-bedrock-kb-kendra-vs-self-hosted-milvus-selection-faq.md) | [🇨🇳 中文](omnichannel-contact-center-agentic-rag-ai-search-hybrid-semantic-ranker-cosmos-memory-vs-bedrock-kb-kendra-vs-self-hosted-milvus-selection-faq.md) · [🇬🇧 EN](omnichannel-contact-center-agentic-rag-ai-search-hybrid-semantic-ranker-cosmos-memory-vs-bedrock-kb-kendra-vs-self-hosted-milvus-selection-faq.en.md) |
 | 628 | [企业级 GraphRAG 知识图谱选型 FAQ：Route A（`OneLake` + `AI Search` 混合检索 + `Cosmos DB` `Gremlin` 多跳遍历 + Entra SID ACL 裁剪，推荐）vs Route B（`Neo4j` Aura 分裂平面）vs Route C（K8s 自建图集群）vs Route D（平面 chunk 向量反模式），覆盖 `>= 45M` 实体、`>= 280M` 关系边与 `>= 650K` 每日多跳查询](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.md) | [🇨🇳 中文](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.md) · [🇬🇧 EN](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.en.md) |
+| 636 | [企业级事务状态与向量记忆一体化选型 FAQ：Route A（`PostgreSQL` + `pgvector` + `DiskANN` + 原生 `RLS` + `Cosmos DB` 临时检查点混合，推荐）vs Route B（`Supabase` + `Pinecone` 双写 SaaS）vs Route C（`Patroni` 自建）vs Route D（无索引 `JSONB` 顺序扫描反模式），覆盖 `>= 85M` 状态行、`>= 320M` 记忆向量与 `18,000 TPS`](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.md) | [🇨🇳 中文](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.md) · [🇬🇧 EN](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（79 篇）
 
