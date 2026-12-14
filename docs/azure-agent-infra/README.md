@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（622 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（623 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **622 个架构选型、平台对比与安全治理决策专题**（共 `1244` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **623 个架构选型、平台对比与安全治理决策专题**（共 `1246` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 622 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 623 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（78 篇）
 
@@ -559,7 +559,7 @@
 | 614 | [企业 `Entra Agent ID` + `OBO` 零信任执行平面选型 FAQ：Route A（`APIM` `On-Behalf-Of` + `ACA` `Dynamic Sessions` `Hyper-V` 隔离 + `Purview` DLP，推荐）vs Route B（共享 `SPN` + 静态 Key + 共享 `AKS` 池）vs Route C（边界外 SaaS 沙箱）vs Route D（主进程内直接 `exec()` 反模式），覆盖 `45,000` 知识工作者、`120+` `MCP` 工具服务与 `90,000` 日会话](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.md) | [🇨🇳 中文](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.md) · [🇬🇧 EN](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.en.md) |
 | 622 | [企业 Prompt Shields 间接注入与 PII 防护选型 FAQ：Route A（`APIM` + `Content Safety` `Prompt Shields` + `Defender for Cloud`，推荐）vs Route B（`Lakera` SaaS 代理）vs Route C（`Llama Guard` 自建）vs Route D（regex 黑名单反模式），覆盖 `3.2M+` 日会话与 `<65ms` 防护预算](enterprise-prompt-shields-indirect-injection-pii-guardrail-apim-content-safety-defender-vs-lakera-saas-vs-regex-blocklist-selection-faq.md) | [🇨🇳 中文](enterprise-prompt-shields-indirect-injection-pii-guardrail-apim-content-safety-defender-vs-lakera-saas-vs-regex-blocklist-selection-faq.md) · [🇬🇧 EN](enterprise-prompt-shields-indirect-injection-pii-guardrail-apim-content-safety-defender-vs-lakera-saas-vs-regex-blocklist-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（77 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（78 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -642,6 +642,7 @@
 | 599 | [企业多租户 BI `NL2SQL` 语义等价与发布门禁选型 FAQ：Route A（`Azure AI Foundry` + `sqlglot` + 影子回放 + `EXPLAIN` 成本闸门，推荐）vs Route B（`Waii/Defog` 商业平台）vs Route C（静态 Exact-Match 基线）vs Route D（未验证直连生产反模式），覆盖 `620` 租户、`4,800` 表、`14,000` 金标查询与 `P95 <= 1.8s` 验证目标](nl2sql-semantic-equivalence-rls-cost-plan-eval-gate-foundry-shadow-canary-ast-vs-waii-defog-vs-exact-string-match-selection-faq.md) | [🇨🇳 中文](nl2sql-semantic-equivalence-rls-cost-plan-eval-gate-foundry-shadow-canary-ast-vs-waii-defog-vs-exact-string-match-selection-faq.md) · [🇬🇧 EN](nl2sql-semantic-equivalence-rls-cost-plan-eval-gate-foundry-shadow-canary-ast-vs-waii-defog-vs-exact-string-match-selection-faq.en.md) |
 | 607 | [受监管 RAG 引用忠实度与 `NLI` `entailment` 发布门禁选型 FAQ：Route A（`Foundry` 评测流水线 + 字符偏移核验 + Wald `SPRT` 回滚门禁，推荐）vs Route B（`Patronus` / `TruEra` 外部评测）vs Route C（人工抽检 + `cosine` 近似代理）vs Route D（未核验脚注直出反模式），覆盖 `14.5M` 日均回答、`420` 语料域、`P95<=85ms` 与 `NLI` 矛盾率 `<=0.15%`](rag-citation-faithfulness-entailment-nli-eval-gate-foundry-span-grounding-sprt-vs-patronus-truera-vs-cosine-similarity-proxy-selection-faq.md) | [🇨🇳 中文](rag-citation-faithfulness-entailment-nli-eval-gate-foundry-span-grounding-sprt-vs-patronus-truera-vs-cosine-similarity-proxy-selection-faq.md) · [🇬🇧 EN](rag-citation-faithfulness-entailment-nli-eval-gate-foundry-span-grounding-sprt-vs-patronus-truera-vs-cosine-similarity-proxy-selection-faq.en.md) |
 | 615 | [企业 `NL2SQL` 与 `DAX` 发布门禁选型 FAQ：Route A（`Foundry` 评测 + `SQLGlot` 语法树归一 + 只读执行等价校验 + `RLS` 负向影子探针 + Wald `SPRT` 金丝雀闸门，推荐）vs Route B（`Braintrust` / `Arize` 语义评审）vs Route C（仅 `EXPLAIN`/语法校验）vs Route D（静态字符串匹配反模式），覆盖 `28,000` 分析师、`320,000` 日查询与 `65` 区域业务单元](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.md) | [🇨🇳 中文](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.md) · [🇬🇧 EN](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.en.md) |
+| 623 | [企业 OpenTelemetry 多智能体追踪与漂移 SLO 可观测选型 FAQ：Route A（`OpenTelemetry` + `Foundry` 持续评测 + `Application Insights` + `Azure Data Explorer`，推荐）vs Route B（`LangSmith` / `Arize` SaaS）vs Route C（`Langfuse` + `ClickHouse` on AKS 自建）vs Route D（非结构化日志反模式），覆盖 `25M+` spans/day 与 `15+` 生产工作流](enterprise-otel-genai-tracing-foundry-app-insights-adx-groundedness-drift-slo-vs-langsmith-arize-saas-vs-self-hosted-langfuse-selection-faq.md) | [🇨🇳 中文](enterprise-otel-genai-tracing-foundry-app-insights-adx-groundedness-drift-slo-vs-langsmith-arize-saas-vs-self-hosted-langfuse-selection-faq.md) · [🇬🇧 EN](enterprise-otel-genai-tracing-foundry-app-insights-adx-groundedness-drift-slo-vs-langsmith-arize-saas-vs-self-hosted-langfuse-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（77 篇）
 
