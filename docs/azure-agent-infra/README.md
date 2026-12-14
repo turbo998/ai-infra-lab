@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **636 个架构选型、平台对比与安全治理决策专题**（共 `1272` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **637 个架构选型、平台对比与安全治理决策专题**（共 `1274` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 636 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 637 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（80 篇）
 
@@ -395,7 +395,7 @@
 | 628 | [企业级 GraphRAG 知识图谱选型 FAQ：Route A（`OneLake` + `AI Search` 混合检索 + `Cosmos DB` `Gremlin` 多跳遍历 + Entra SID ACL 裁剪，推荐）vs Route B（`Neo4j` Aura 分裂平面）vs Route C（K8s 自建图集群）vs Route D（平面 chunk 向量反模式），覆盖 `>= 45M` 实体、`>= 280M` 关系边与 `>= 650K` 每日多跳查询](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.md) | [🇨🇳 中文](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.md) · [🇬🇧 EN](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.en.md) |
 | 636 | [企业级事务状态与向量记忆一体化选型 FAQ：Route A（`PostgreSQL` + `pgvector` + `DiskANN` + 原生 `RLS` + `Cosmos DB` 临时检查点混合，推荐）vs Route B（`Supabase` + `Pinecone` 双写 SaaS）vs Route C（`Patroni` 自建）vs Route D（无索引 `JSONB` 顺序扫描反模式），覆盖 `>= 85M` 状态行、`>= 320M` 记忆向量与 `18,000 TPS`](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.md) | [🇨🇳 中文](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.md) · [🇬🇧 EN](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.en.md) |
 
-### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（79 篇）
+### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（80 篇）
 
 > 涵盖 Microsoft Agent Framework (MAF) 演进、长周期审批编排（Durable Functions / Logic Apps / Temporal）、实时语音 WebRTC 与企业渠道接入。
 
@@ -480,6 +480,7 @@
 | 613 | [企业 ITSM 重大事件分诊与自动化修复多智能体选型 FAQ：Route A（`Foundry` + `Durable Functions` + `ServiceNow`/`Jira` + `MCP` + `SRE Agent`，推荐）vs Route B（`Bedrock Agents` + Step Functions 跨云桥接）vs Route C（`LangGraph` + `AKS` 自建编排）vs Route D（无门禁高权限自治脚本反模式），覆盖 `2,400+` 微服务、`18,000` 月事件与 `420` 起 `P1/P2` 重大事件](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.md) | [🇨🇳 中文](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.md) · [🇬🇧 EN](itsm-major-incident-triage-auto-remediation-multi-agent-foundry-durable-servicenow-mcp-sre-agent-vs-bedrock-agents-vs-langgraph-aks-selection-faq.en.md) |
 | 621 | [企业 SDLC 现代化多智能体选型 FAQ：Route A（`Foundry` + `GitHub Actions` + `Container Apps` + `CodeQL` `SARIF`，推荐）vs Route B（外部 SaaS Coding Agent）vs Route C（`LangGraph`/`AutoGen` 自建）vs Route D（共享 PAT 直推反模式），覆盖 `2,500+` 私有仓与 `18,000+` 月自动化 PR](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.md) | [🇨🇳 中文](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.md) · [🇬🇧 EN](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.en.md) |
 | 629 | [企业级 HR JML 选型 FAQ：Route A（`Workday` + `SuccessFactors` + Foundry 多智能体 + `Logic Apps` + `Entra ID Governance` + `Teams` 人审 + `SCIM` 补偿编排，推荐）vs Route B（`Workday Illuminate` 单套件孤岛）vs Route C（K8s 自建 BPMN/SCIM）vs Route D（邮件工单机器人反模式），覆盖 `>= 110,000` 身份与 `>= 280K` 年度 JML 事件](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) | [🇨🇳 中文](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) · [🇬🇧 EN](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.en.md) |
+| 637 | [企业级财务关账与对账选型 FAQ：Route A（`Microsoft Foundry` + `Durable Functions` + `Teams` maker-checker + `WORM` 七年审计保全，推荐）vs Route B（`BlackLine` SaaS AI 加购）vs Route C（`Temporal` 自建）vs Route D（cron `Excel`/VBA 反模式），覆盖 `>= 48` 实体与 `>= 65,000` 关账差异任务](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.md) | [🇨🇳 中文](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.md) · [🇬🇧 EN](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.en.md) |
 
 ### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（79 篇）
 
