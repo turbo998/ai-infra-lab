@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **638 个架构选型、平台对比与安全治理决策专题**（共 `1276` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **639 个架构选型、平台对比与安全治理决策专题**（共 `1278` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 638 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 639 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（80 篇）
 
@@ -569,7 +569,7 @@
 | 630 | [企业级机密 GPU 清洁室推理选型 FAQ：Route A（`AKS` + `NCC40ads_H100_v5` + `SEV-SNP` + `Azure Attestation` + `Managed HSM` + `SKR`，推荐）vs Route B（`AWS Nitro` CPU 分裂代理）vs Route C（本地气隙 HSM 笼）vs Route D（明文 `VRAM` 反模式），覆盖 `>= 18` 租户与 `>= 2.4M` 日机密推理会话](./enterprise-confidential-gpu-enclave-rag-inference-aks-ncc-h100-maa-skr-managed-hsm-vs-aws-nitro-vs-standard-cleartext-vram-selection-faq.md) | [🇨🇳 中文](./enterprise-confidential-gpu-enclave-rag-inference-aks-ncc-h100-maa-skr-managed-hsm-vs-aws-nitro-vs-standard-cleartext-vram-selection-faq.md) · [🇬🇧 EN](./enterprise-confidential-gpu-enclave-rag-inference-aks-ncc-h100-maa-skr-managed-hsm-vs-aws-nitro-vs-standard-cleartext-vram-selection-faq.en.md) |
 | 638 | [企业级 `BYOK`/`CMK` 双重加密与撤钥选型 FAQ：Route A（`Managed HSM` + `Microsoft Foundry` + `AI Search` + `Cosmos DB`，推荐）vs Route B（外部 `Thales` EKM 代理）vs Route C（自建信封加密）vs Route D（平台托管密钥），覆盖 `>= 24` 实体、`>= 180 TB` 数据与 `>= 1,200` `KEK`](./enterprise-byok-cmk-double-encryption-key-revocation-managed-hsm-foundry-ai-search-cosmos-vs-external-ekm-proxy-vs-platform-managed-keys-selection-faq.md) | [🇨🇳 中文](./enterprise-byok-cmk-double-encryption-key-revocation-managed-hsm-foundry-ai-search-cosmos-vs-external-ekm-proxy-vs-platform-managed-keys-selection-faq.md) · [🇬🇧 EN](./enterprise-byok-cmk-double-encryption-key-revocation-managed-hsm-foundry-ai-search-cosmos-vs-external-ekm-proxy-vs-platform-managed-keys-selection-faq.en.md) |
 
-### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（79 篇）
+### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（80 篇）
 
 > 覆盖 Foundry Eval / PyRIT 自动化红队门禁、流量镜像与金丝雀发布、语义缓存 vs Prompt Caching vs Batch API 降本及 SaaS 多租户计量变现。
 
@@ -654,6 +654,7 @@
 | 615 | [企业 `NL2SQL` 与 `DAX` 发布门禁选型 FAQ：Route A（`Foundry` 评测 + `SQLGlot` 语法树归一 + 只读执行等价校验 + `RLS` 负向影子探针 + Wald `SPRT` 金丝雀闸门，推荐）vs Route B（`Braintrust` / `Arize` 语义评审）vs Route C（仅 `EXPLAIN`/语法校验）vs Route D（静态字符串匹配反模式），覆盖 `28,000` 分析师、`320,000` 日查询与 `65` 区域业务单元](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.md) | [🇨🇳 中文](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.md) · [🇬🇧 EN](nl2sql-dax-ast-execution-equivalence-rls-eval-gate-foundry-sqlglot-canary-sprt-vs-static-string-match-vs-explain-only-selection-faq.en.md) |
 | 623 | [企业 OpenTelemetry 多智能体追踪与漂移 SLO 可观测选型 FAQ：Route A（`OpenTelemetry` + `Foundry` 持续评测 + `Application Insights` + `Azure Data Explorer`，推荐）vs Route B（`LangSmith` / `Arize` SaaS）vs Route C（`Langfuse` + `ClickHouse` on AKS 自建）vs Route D（非结构化日志反模式），覆盖 `25M+` spans/day 与 `15+` 生产工作流](enterprise-otel-genai-tracing-foundry-app-insights-adx-groundedness-drift-slo-vs-langsmith-arize-saas-vs-self-hosted-langfuse-selection-faq.md) | [🇨🇳 中文](enterprise-otel-genai-tracing-foundry-app-insights-adx-groundedness-drift-slo-vs-langsmith-arize-saas-vs-self-hosted-langfuse-selection-faq.md) · [🇬🇧 EN](enterprise-otel-genai-tracing-foundry-app-insights-adx-groundedness-drift-slo-vs-langsmith-arize-saas-vs-self-hosted-langfuse-selection-faq.en.md) |
 | 631 | [企业级 AI FinOps `FOCUS` 分摊与 `APIM` 配额分层选型 FAQ：Route A（`PTU` 实时基座 + `Global Batch` 50% 折扣异步卸载 + `Microsoft Fabric` 对账闭环，推荐）vs Route B（`Helicone` SaaS 代理）vs Route C（`LiteLLM` 自建计费网关）vs Route D（共享密钥月末表格反模式），覆盖 `>= 48` BU 与 `>= 95B` 月度 Token](./enterprise-ai-finops-focus-chargeback-apim-token-quota-global-batch-tiering-fabric-vs-helicone-saas-vs-shared-api-key-selection-faq.md) | [🇨🇳 中文](./enterprise-ai-finops-focus-chargeback-apim-token-quota-global-batch-tiering-fabric-vs-helicone-saas-vs-shared-api-key-selection-faq.md) · [🇬🇧 EN](./enterprise-ai-finops-focus-chargeback-apim-token-quota-global-batch-tiering-fabric-vs-helicone-saas-vs-shared-api-key-selection-faq.en.md) |
+| 639 | [企业级合成红队与安全发布门禁选型 FAQ：Route A（`PyRIT` + `Microsoft Foundry` + `GitHub Actions` + `APIM` Canary，推荐）vs Route B（`Lakera`/`Giskard` 外部 SaaS）vs Route C（`garak` + 自建评测）vs Route D（人工渗透 PDF 报告），覆盖 `>= 42` 工作流、`>= 360` 周更 PR 与 `>= 18,000` 多轮轨迹](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.md) | [🇨🇳 中文](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.md) · [🇬🇧 EN](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.en.md) |
 
 ### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（79 篇）
 
