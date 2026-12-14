@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **642 个架构选型、平台对比与安全治理决策专题**（共 `1284` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **643 个架构选型、平台对比与安全治理决策专题**（共 `1286` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 642 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 643 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（81 篇）
 
@@ -223,7 +223,7 @@
 | 634 | [企业级 Embedding 与 Reranker 高吞吐服务选型 FAQ：Route A（`Microsoft Foundry` `Cohere` 双车道 + `AKS` `TEI` `ONNX` `INT8` 动态批处理 + `Event Hubs` 背压 + `Azure AI Search` 索引协同，推荐）vs Route B（`Voyage` + `Pinecone` 跨云 SaaS）vs Route C（未量化 `FP16` 自建 GPU 池）vs Route D（单线程 CPU Pod 同步推理反模式），覆盖 `>= 1.8B` 分块与 `>= 42M` 日查询](./enterprise-embedding-reranker-high-throughput-serving-foundry-cohere-aks-tei-onnx-int8-vs-voyage-pinecone-saas-vs-unbatched-cpu-pod-selection-faq.md) | [🇨🇳 中文](./enterprise-embedding-reranker-high-throughput-serving-foundry-cohere-aks-tei-onnx-int8-vs-voyage-pinecone-saas-vs-unbatched-cpu-pod-selection-faq.md) · [🇬🇧 EN](./enterprise-embedding-reranker-high-throughput-serving-foundry-cohere-aks-tei-onnx-int8-vs-voyage-pinecone-saas-vs-unbatched-cpu-pod-selection-faq.en.md) |
 | 642 | [企业级投机解码与 KV 前缀缓存高并发推理选型 FAQ：Route A（`AKS` `vLLM`/`SGLang` + `RadixAttention` + KV 局部性一致哈希 + `Speculative Decoding` + `Microsoft Foundry` `PTU` Prompt Caching + `APIM` 粘滞路由，推荐）vs Route B（无前缀路由的无优化 `TGI`）vs Route C（无专属 `PTU` 的外部多租户跨云推理 API）vs Route D（动态噪声破坏缓存的朴素 `PAYGO` 反模式），覆盖 `>= 32,000` 共享前缀 tokens 与 `>= 28M` 日调用](./enterprise-speculative-decoding-kv-prefix-caching-aks-vllm-sglang-foundry-ptu-vs-unoptimized-tgi-vs-naive-paygo-selection-faq.md) | [🇨🇳 中文](./enterprise-speculative-decoding-kv-prefix-caching-aks-vllm-sglang-foundry-ptu-vs-unoptimized-tgi-vs-naive-paygo-selection-faq.md) · [🇬🇧 EN](./enterprise-speculative-decoding-kv-prefix-caching-aks-vllm-sglang-foundry-ptu-vs-unoptimized-tgi-vs-naive-paygo-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（80 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（81 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -309,6 +309,7 @@
 | 619 | [企业 `ERP`（`SAP S/4HANA`）智能体集成选型 FAQ：Route A（`APIM` + `MCP` Gateway + `Logic Apps` + `Service Bus` + `Foundry`，推荐）vs Route B（`SAP BTP` + `SAP Joule`）vs Route C（自建中间层）vs Route D（直连 `PyRFC` 反模式），覆盖 `14` company code 与 `95,000+` 日调用](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.md) | [🇨🇳 中文](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.md) · [🇬🇧 EN](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.en.md) |
 | 627 | [企业级双 CRM 智能体集成选型 FAQ：Route A（`APIM` 统一 `MCP` 网关 + Entra OBO 保留 `Dataverse` 与 `Salesforce` 行/字段权限 + `Event Grid` 事件域 + `Service Bus` 幂等 outbox，推荐）vs Route B（`Agentforce` 原生孤岛）vs Route C（自建 BFF/轮询同步）vs Route D（共享管理员直连 REST 反模式），覆盖 `>= 320K` 日双向调用与 `>= 42,000` 席位](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.md) | [🇨🇳 中文](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.md) · [🇬🇧 EN](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.en.md) |
 | 635 | [企业级跨伙伴 B2B `A2A` 联邦网关选型 FAQ：Route A（`APIM` Premium v2 + `mTLS` 证书绑定 + `Entra Workload ID` 令牌交换 + `JWS` 非对称不可抵赖归档 + `Redis` 伙伴熔断 + `Service Bus` 隔离队列，推荐）vs Route B（`Apigee` + `MuleSoft` 双跳）vs Route C（`Envoy` + `SPIRE` 自建联邦）vs Route D（静态共享 `HMAC` Webhook 反模式），覆盖 `>= 320` 伙伴与 `>= 1.4M` 日协商](./enterprise-cross-partner-b2b-a2a-federation-apim-mtls-entra-workload-id-jws-nonrepudiation-vs-apigee-mulesoft-vs-static-webhook-hmac-selection-faq.md) | [🇨🇳 中文](./enterprise-cross-partner-b2b-a2a-federation-apim-mtls-entra-workload-id-jws-nonrepudiation-vs-apigee-mulesoft-vs-static-webhook-hmac-selection-faq.md) · [🇬🇧 EN](./enterprise-cross-partner-b2b-a2a-federation-apim-mtls-entra-workload-id-jws-nonrepudiation-vs-apigee-mulesoft-vs-static-webhook-hmac-selection-faq.en.md) |
+| 643 | [企业级遗留 `SOAP/WSDL` 主机 `CICS`/`IBM MQ` 到 `MCP` 工具门面选型 FAQ：Route A（`APIM` `SOAP-to-MCP` 门面 + `Logic Apps` Standard 映射 + `Service Bus` 削峰与死信隔离 + `ExpressRoute` 私网联通 + OBO 到 `RACF` 透传，推荐）vs Route B（`Apigee` + `Boomi` 双中间件）vs Route C（自研 `Java/JNI` + `CTG` 且无削峰缓冲）vs Route D（`TN3270` 抓屏机器人与无节制同步重试反模式），覆盖 `>= 180` 核心交易与 `>= 650,000` 日调用](./enterprise-legacy-soap-mainframe-cics-mq-mcp-facade-apim-logic-apps-hybrid-connection-vs-apigee-boomi-vs-screen-scraping-bot-selection-faq.md) | [🇨🇳 中文](./enterprise-legacy-soap-mainframe-cics-mq-mcp-facade-apim-logic-apps-hybrid-connection-vs-apigee-boomi-vs-screen-scraping-bot-selection-faq.md) · [🇬🇧 EN](./enterprise-legacy-soap-mainframe-cics-mq-mcp-facade-apim-logic-apps-hybrid-connection-vs-apigee-boomi-vs-screen-scraping-bot-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（80 篇）
 
