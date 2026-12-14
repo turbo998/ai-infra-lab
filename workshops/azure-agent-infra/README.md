@@ -1,9 +1,9 @@
 # Azure AI Agent Infrastructure Playbook：从四层全栈架构、六大计算运行时到 AKSClaw 与 E2B on Azure 生产实践
 
-> 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[🧭 640 篇架构选型决策 FAQ (`../../docs/azure-agent-infra/README.md`)](../../docs/azure-agent-infra/README.md)** | **[🛠️ 客户工作坊手册 (`workshop-runbook.zh-CN.md`)](workshop-runbook.zh-CN.md)** | **[📊 7-Card 评测报告 (`test-report.md`)](test-report.md)** | **[🖥️ 交互式选型台 (`selector.html`)](selector.html)**
+> 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[🧭 641 篇架构选型决策 FAQ (`../../docs/azure-agent-infra/README.md`)](../../docs/azure-agent-infra/README.md)** | **[🛠️ 客户工作坊手册 (`workshop-runbook.zh-CN.md`)](workshop-runbook.zh-CN.md)** | **[📊 7-Card 评测报告 (`test-report.md`)](test-report.md)** | **[🖥️ 交互式选型台 (`selector.html`)](selector.html)**
 
 - **更新日期**：2026-10-18
-- **关联选型库计数**：`640 FAQs / 1280` 双语文档（对应 `docs/azure-agent-infra/`）
+- **关联选型库计数**：`641 FAQs / 1282` 双语文档（对应 `docs/azure-agent-infra/`）
 - **定位（Solution Architect 视角）**：面向 Cloud & AI Solution Architect 的全栈方案设计、平台选型权衡、代际算力实测对比、多租户零信任治理与客户现场落地手册（28 章全栈手册 + 23 套生产级 IaC 蓝图 + 确定性容量测算器）
 - **核心覆盖范围**：
   - **L1 Build（Agent Harness 编排层）**：Microsoft Agent Framework (MAF)、GitHub Copilot SDK、LangGraph / AutoGen / CrewAI、OpenClaw / Hermes、MCP & A2A 开放协议
@@ -363,7 +363,7 @@ sequenceDiagram
 | **`Standard_D96as_v6`** | 4th Gen AMD EPYC 9V74 (Genoa) | 96 vCPU / 384 GiB | `239 ms` | `255 ms` | 见区域价表 | UFFD/NBD 密集页中断下延迟显著偏高，建议直接升级至 **v7** |
 
 **为什么 `Dasv7 / Easv7` 对高密 MicroVM 沙箱具有决定性优势（Slide 18）？**
-- **5th Gen AMD EPYC Turin + 无超线程物理核性能**：全核最高睿频达 **4.5 GHz**，支持最高 **160 vCPU / 1,280 GiB DDR5（`Easv7` 系列）**，单核 IPC 与 L3 Cache 局部性大幅降低了 Firecracker 创建与 `UFFD` 缺页中断上下文切换开销。
+- **5th Gen AMD EPYC Turin + 无超线程物理核性能**：全核最高睿频达 **4.5 GHz**，支持最高 **160 vCPU / 1.25 TiB DDR5（`Easv7` 系列）**，单核 IPC 与 L3 Cache 局部性大幅降低了 Firecracker 创建与 `UFFD` 缺页中断上下文切换开销。
 - **Azure Boost 软硬一体卸载**：将虚拟化网络与远端存储协议栈卸载至专用硬件，带来最高 **+35% 性价比提升、+20% 远端存储 IOPS、+50% 远端存储吞吐量以及 +75% 网络带宽**（在内存缓存负载上实测提升 `+65%`，加密负载 `+80%`，Web 服务 `+130%`）。
 
 ### 5.4 VMSS 非对称弹性扩缩容法则与开源版 E2B 的三大生产缺陷

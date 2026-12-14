@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **640 structured architecture selection guides and trade-off FAQs** (`1280` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **641 structured architecture selection guides and trade-off FAQs** (`1282` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -39,9 +39,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 640 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 641 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (80 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (81 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -133,6 +133,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 617 | [Enterprise B2B RFP contract redlining agent selection FAQ: Route A (`Durable Functions` + `Container Apps` `KEDA` jobs + `Document Intelligence` + `Foundry` redline workers + `Purview` label inheritance, recommended) vs Route B (`Power Automate` low-code connectors) vs Route C (`Temporal` + `AKS` self-managed workflows) vs Route D (synchronous monolithic web anti-pattern), covering `18,500+` monthly contract packages across `28` jurisdictions](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.en.md) | [🇬🇧 EN](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.en.md) · [🇨🇳 中文](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.md) |
 | 625 | [Enterprise browser/CUA sandbox selection FAQ: Route A (`ACA Dynamic Sessions` `Hyper-V` isolation + custom `Playwright` pool + `Key Vault` short-lived token broker + `Azure Firewall` FQDN allowlist + WORM session audit, recommended) vs Route B (`Browserbase` multi-tenant cloud browser SaaS) vs Route C (persistent VDI RPA farm) vs Route D (shared `RDP` `Jumpbox` anti-pattern), covering `>= 180K` daily tasks and `>= 40` internal portals](enterprise-browser-cua-rpa-sandbox-playwright-aca-dynamic-sessions-entra-pim-vs-browserbase-saas-vs-shared-rdp-jumpbox-selection-faq.en.md) | [🇬🇧 EN](enterprise-browser-cua-rpa-sandbox-playwright-aca-dynamic-sessions-entra-pim-vs-browserbase-saas-vs-shared-rdp-jumpbox-selection-faq.en.md) · [🇨🇳 中文](enterprise-browser-cua-rpa-sandbox-playwright-aca-dynamic-sessions-entra-pim-vs-browserbase-saas-vs-shared-rdp-jumpbox-selection-faq.md) |
 | 633 | [Enterprise data-science SQL/Python notebook sandbox selection FAQ: Route A (`ACA Dynamic Sessions` `Hyper-V` isolation + `OneLake` `ABFS` `OBO` short-lived token broker + strict session quotas and WORM audit, recommended) vs Route B (`Databricks` Serverless Notebook Jobs) vs Route C (external cloud sandbox SaaS) vs Route D (shared multi-tenant `JupyterHub` anti-pattern), covering `>= 4,500` analysts and `>= 280,000` daily sandbox turns](./enterprise-data-science-sql-python-notebook-sandbox-aca-dynamic-sessions-onelake-abfs-vs-databricks-serverless-vs-shared-jupyterhub-selection-faq.en.md) | [🇬🇧 EN](./enterprise-data-science-sql-python-notebook-sandbox-aca-dynamic-sessions-onelake-abfs-vs-databricks-serverless-vs-shared-jupyterhub-selection-faq.en.md) · [🇨🇳 中文](./enterprise-data-science-sql-python-notebook-sandbox-aca-dynamic-sessions-onelake-abfs-vs-databricks-serverless-vs-shared-jupyterhub-selection-faq.md) |
+| 641 | [Enterprise secure `WebAssembly` plugin `MCP` tool sandbox selection FAQ: Route A (`AKS` + `SpinKube` + `Hyperlight` + `WASI` capability isolation + `ACR` `Notation` admission with deterministic escalation to `ACA Dynamic Sessions`, recommended) vs Route B (heavy cold-start invocation path) vs Route C (`Docker-in-Docker` privileged runners) vs Route D (in-process `eval/exec` anti-pattern), covering `>= 650` plugins and `>= 45,000` peak RPS](./enterprise-secure-wasm-plugin-mcp-tool-sandbox-aks-spin-hyperlight-vs-docker-in-docker-vs-in-process-eval-selection-faq.en.md) | [🇬🇧 EN](./enterprise-secure-wasm-plugin-mcp-tool-sandbox-aks-spin-hyperlight-vs-docker-in-docker-vs-in-process-eval-selection-faq.en.md) · [🇨🇳 中文](./enterprise-secure-wasm-plugin-mcp-tool-sandbox-aks-spin-hyperlight-vs-docker-in-docker-vs-in-process-eval-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (80 Guides)
 
