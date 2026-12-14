@@ -1,8 +1,8 @@
-# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (624 Bilingual FAQs)
+# Azure AI & Enterprise Agent Infrastructure Architecture Selection Library (625 Bilingual FAQs)
 
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文版 (`README.md`)](README.md)** | **English Edition (Current)** | **[📘 28-Chapter Architecture Playbook & Sizer (`../../workshops/azure-agent-infra/README.en.md`)](../../workshops/azure-agent-infra/README.en.md)** | **[🏠 Repository Home (`../../README.en.md`)](../../README.en.md)**
 
-Curated from a **Cloud & AI Solution Architect** perspective, this library provides **624 structured architecture selection guides and trade-off FAQs** (`1248` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
+Curated from a **Cloud & AI Solution Architect** perspective, this library provides **625 structured architecture selection guides and trade-off FAQs** (`1250` bilingual Chinese & English documents + `8` verified SVG architecture diagrams) addressing the highest-frequency platform decisions when moving enterprise AI agents from PoC to production.
 
 Every guide follows a consistent **Solution Architect Deliverable Standard**:
 - **Executive Summary**: Direct architectural recommendation, boundary conditions, and anti-pattern warnings;
@@ -41,9 +41,9 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 
 ---
 
-## 3. Complete 624 Architecture Selection Guides by Domain (8 SA Domains)
+## 3. Complete 625 Architecture Selection Guides by Domain (8 SA Domains)
 
-### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (78 Guides)
+### 3.1 Agent Runtime Hosting & Code/GUI Sandboxes (79 Guides)
 
 > Where agent runtimes execute, how untrusted code/GUI actions are isolated with hypervisor boundaries, and how elastic capacity is provisioned.
 
@@ -133,6 +133,7 @@ Every guide follows a consistent **Solution Architect Deliverable Standard**:
 | 601 | [Railway `EN 50128` `SIL4` interlocking formal-verification sandbox selection FAQ: Route A (`AKS` + `Kata` + `Azure Batch` + `Prover` evidence chain, recommended) vs Route B (`Prover iLock` / `Prover Certifier` appliance farm) vs Route C (persistent engineering VDI) vs Route D (shared unisolated `SIL4` host anti-pattern), covering `42` stations, `18,500` routes, `6,400` annual runs, and `P95 <= 180s`](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.en.md) | [🇬🇧 EN](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.en.md) · [🇨🇳 中文](railway-en50128-ertms-interlocking-formal-verification-sandbox-aks-kata-batch-prover-vs-prover-iprover-farm-vs-shared-sil4-host-selection-faq.md) |
 | 609 | [Automotive and aerospace structural `FEA` solver-agent sandbox selection FAQ: Route A (`AKS` `Kata` + `HBv4` + `Lustre` + `FlexNet` guardrails, recommended) vs Route B (`Altair One` / `Rescale`) vs Route C (static on-prem HPC) vs Route D (shared-node unfenced anti-pattern), covering `18,000` monthly jobs, `42` programs, `15M-80M` elements, and `FMVSS` signoff](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.en.md) | [🇬🇧 EN](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.en.md) · [🇨🇳 中文](structural-fea-crashworthiness-ls-dyna-nastran-solver-agent-sandbox-aks-hbv4-lustre-airlock-vs-altair-one-rescale-vs-shared-hpc-node-selection-faq.md) |
 | 617 | [Enterprise B2B RFP contract redlining agent selection FAQ: Route A (`Durable Functions` + `Container Apps` `KEDA` jobs + `Document Intelligence` + `Foundry` redline workers + `Purview` label inheritance, recommended) vs Route B (`Power Automate` low-code connectors) vs Route C (`Temporal` + `AKS` self-managed workflows) vs Route D (synchronous monolithic web anti-pattern), covering `18,500+` monthly contract packages across `28` jurisdictions](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.en.md) | [🇬🇧 EN](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.en.md) · [🇨🇳 中文](enterprise-b2b-rfp-contract-redlining-agent-aca-jobs-durable-doc-intel-purview-vs-power-automate-vs-monolithic-webapp-selection-faq.md) |
+| 625 | [Enterprise browser/CUA sandbox selection FAQ: Route A (`ACA Dynamic Sessions` `Hyper-V` isolation + custom `Playwright` pool + `Key Vault` short-lived token broker + `Azure Firewall` FQDN allowlist + WORM session audit, recommended) vs Route B (`Browserbase` multi-tenant cloud browser SaaS) vs Route C (persistent VDI RPA farm) vs Route D (shared `RDP` `Jumpbox` anti-pattern), covering `>= 180K` daily tasks and `>= 40` internal portals](enterprise-browser-cua-rpa-sandbox-playwright-aca-dynamic-sessions-entra-pim-vs-browserbase-saas-vs-shared-rdp-jumpbox-selection-faq.en.md) | [🇬🇧 EN](enterprise-browser-cua-rpa-sandbox-playwright-aca-dynamic-sessions-entra-pim-vs-browserbase-saas-vs-shared-rdp-jumpbox-selection-faq.en.md) · [🇨🇳 中文](enterprise-browser-cua-rpa-sandbox-playwright-aca-dynamic-sessions-entra-pim-vs-browserbase-saas-vs-shared-rdp-jumpbox-selection-faq.md) |
 
 ### 3.2 Model Serving, Tiered Routing, Fine-Tuning & GPU Orchestration (78 Guides)
 
