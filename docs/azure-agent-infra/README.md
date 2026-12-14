@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **639 个架构选型、平台对比与安全治理决策专题**（共 `1278` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **640 个架构选型、平台对比与安全治理决策专题**（共 `1280` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 639 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 640 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（80 篇）
 
@@ -656,7 +656,7 @@
 | 631 | [企业级 AI FinOps `FOCUS` 分摊与 `APIM` 配额分层选型 FAQ：Route A（`PTU` 实时基座 + `Global Batch` 50% 折扣异步卸载 + `Microsoft Fabric` 对账闭环，推荐）vs Route B（`Helicone` SaaS 代理）vs Route C（`LiteLLM` 自建计费网关）vs Route D（共享密钥月末表格反模式），覆盖 `>= 48` BU 与 `>= 95B` 月度 Token](./enterprise-ai-finops-focus-chargeback-apim-token-quota-global-batch-tiering-fabric-vs-helicone-saas-vs-shared-api-key-selection-faq.md) | [🇨🇳 中文](./enterprise-ai-finops-focus-chargeback-apim-token-quota-global-batch-tiering-fabric-vs-helicone-saas-vs-shared-api-key-selection-faq.md) · [🇬🇧 EN](./enterprise-ai-finops-focus-chargeback-apim-token-quota-global-batch-tiering-fabric-vs-helicone-saas-vs-shared-api-key-selection-faq.en.md) |
 | 639 | [企业级合成红队与安全发布门禁选型 FAQ：Route A（`PyRIT` + `Microsoft Foundry` + `GitHub Actions` + `APIM` Canary，推荐）vs Route B（`Lakera`/`Giskard` 外部 SaaS）vs Route C（`garak` + 自建评测）vs Route D（人工渗透 PDF 报告），覆盖 `>= 42` 工作流、`>= 360` 周更 PR 与 `>= 18,000` 多轮轨迹](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.md) | [🇨🇳 中文](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.md) · [🇬🇧 EN](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（79 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（80 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
@@ -741,3 +741,4 @@
 | 616 | [企业多区域 `APIM` AI Gateway 与 `PTU` 溢出治理选型 FAQ：Route A（多区域 `APIM` v2 AI Gateway + `PTU` 主次池 + `PAYGO` 溢出 + `Managed Redis` 租户隔离语义缓存 + `Phi-4`/`o3-mini`/`GPT-4o` 复杂度路由 + `Chaos Studio` 演练，推荐）vs Route B（`LiteLLM` / `Portkey` 自建网关）vs Route C（单区直连 `PAYGO` SDK）vs Route D（单端点重试风暴 + 共享缓存反模式），覆盖 `480,000+` 日请求与 `42` 业务单元](multi-region-apim-ai-gateway-ptu-spillover-redis-semantic-cache-finops-model-routing-vs-litellm-portkey-vs-direct-paygo-sdk-selection-faq.md) | [🇨🇳 中文](multi-region-apim-ai-gateway-ptu-spillover-redis-semantic-cache-finops-model-routing-vs-litellm-portkey-vs-direct-paygo-sdk-selection-faq.md) · [🇬🇧 EN](multi-region-apim-ai-gateway-ptu-spillover-redis-semantic-cache-finops-model-routing-vs-litellm-portkey-vs-direct-paygo-sdk-selection-faq.en.md) |
 | 624 | [企业 AI Landing Zone 平台工程选型 FAQ：Route A（`Management Group` 分层 + `Azure Policy` `DeployIfNotExists` / `Deny` + `Private Link` + `CMK` + `Chaos Studio` 多区域演练 + `Microsoft Foundry` spoke 订阅工厂，推荐）vs Route B（跨云 `Control Tower` 联合治理）vs Route C（仅脚本 IaC 缺少持续策略纠偏）vs Route D（共享订阅 ClickOps 反模式），覆盖 `30+` 业务单元与 `RTO <= 15m` 目标](enterprise-ai-landing-zone-policy-private-link-cmk-chaos-studio-bcdr-foundry-spokes-vs-control-tower-vs-clickops-shared-sub-selection-faq.md) | [🇨🇳 中文](enterprise-ai-landing-zone-policy-private-link-cmk-chaos-studio-bcdr-foundry-spokes-vs-control-tower-vs-clickops-shared-sub-selection-faq.md) · [🇬🇧 EN](enterprise-ai-landing-zone-policy-private-link-cmk-chaos-studio-bcdr-foundry-spokes-vs-control-tower-vs-clickops-shared-sub-selection-faq.en.md) |
 | 632 | [企业级 `AKS` GPU 节点故障自愈与值守体系选型 FAQ：Route A（`Azure SRE Agent` + Managed Prometheus/DCGM `XID` 告警 + `NPD` + `PDB` 感知 `cordon/drain` + `Standby Pools` 热备替换 + `Chaos Studio` 演练，推荐）vs Route B（`Datadog` + `PagerDuty` 外部值守）vs Route C（自建脚本轮询与冷补位）vs Route D（人工工单升级与 SSH 介入反模式），覆盖 `>=320` GPU 节点、`>=65,000` 并发回合与 `MTTR<=90s`](./enterprise-aks-gpu-node-auto-repair-sre-agent-prometheus-drain-checkpoint-standby-pool-vs-datadog-pagerduty-vs-manual-ssh-cordoning-selection-faq.md) | [🇨🇳 中文](./enterprise-aks-gpu-node-auto-repair-sre-agent-prometheus-drain-checkpoint-standby-pool-vs-datadog-pagerduty-vs-manual-ssh-cordoning-selection-faq.md) · [🇬🇧 EN](./enterprise-aks-gpu-node-auto-repair-sre-agent-prometheus-drain-checkpoint-standby-pool-vs-datadog-pagerduty-vs-manual-ssh-cordoning-selection-faq.en.md) |
+| 640 | [企业级多区域 Active-Active 有状态 Agent BCDR 选型 FAQ：Route A（`Azure Front Door` + 多区域 `APIM` + `Cosmos DB` 多写 + `Chaos Studio`，推荐）vs Route B（`Cloudflare` + `CockroachDB` 跨云网格）vs Route C（Active-Passive 冷温备）vs Route D（Single-Region SPOF 反模式），覆盖 `>=3` 区域、`>=85,000` 并发会话、`RPO=0` 与 `RTO<=60s`](./enterprise-multi-region-active-active-agent-state-cosmos-front-door-apim-bcdr-vs-active-passive-vs-single-region-spof-selection-faq.md) | [🇨🇳 中文](./enterprise-multi-region-active-active-agent-state-cosmos-front-door-apim-bcdr-vs-active-passive-vs-single-region-spof-selection-faq.md) · [🇬🇧 EN](./enterprise-multi-region-active-active-agent-state-cosmos-front-door-apim-bcdr-vs-active-passive-vs-single-region-spof-selection-faq.en.md) |
