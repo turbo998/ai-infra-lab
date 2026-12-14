@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **641 个架构选型、平台对比与安全治理决策专题**（共 `1282` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **642 个架构选型、平台对比与安全治理决策专题**（共 `1284` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 641 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 642 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（81 篇）
 
@@ -134,7 +134,7 @@
 | 633 | [企业级数据科学 SQL/Python Notebook 沙箱选型 FAQ：Route A（`ACA Dynamic Sessions` `Hyper-V` 隔离 + `OneLake` `ABFS` `OBO` 短时令牌代理 + 会话资源配额与 WORM 审计，推荐）vs Route B（`Databricks` Serverless Notebook Jobs）vs Route C（外部云沙箱 SaaS）vs Route D（共享 `JupyterHub` 多租户反模式），覆盖 `>= 4,500` 分析师与 `>= 280,000` 日沙箱回合](./enterprise-data-science-sql-python-notebook-sandbox-aca-dynamic-sessions-onelake-abfs-vs-databricks-serverless-vs-shared-jupyterhub-selection-faq.md) | [🇨🇳 中文](./enterprise-data-science-sql-python-notebook-sandbox-aca-dynamic-sessions-onelake-abfs-vs-databricks-serverless-vs-shared-jupyterhub-selection-faq.md) · [🇬🇧 EN](./enterprise-data-science-sql-python-notebook-sandbox-aca-dynamic-sessions-onelake-abfs-vs-databricks-serverless-vs-shared-jupyterhub-selection-faq.en.md) |
 | 641 | [企业级安全 `WebAssembly` 插件化 `MCP` 工具沙箱选型 FAQ：Route A（`AKS` + `SpinKube` + `Hyperlight` + `WASI` 能力隔离 + `ACR` `Notation` 准入并自动分流到 `ACA Dynamic Sessions`，推荐）vs Route B（全量重型冷启动）vs Route C（`Docker-in-Docker` 特权容器）vs Route D（进程内 `eval/exec` 反模式），覆盖 `>= 650` 插件与 `>= 45,000` RPS 峰值](./enterprise-secure-wasm-plugin-mcp-tool-sandbox-aks-spin-hyperlight-vs-docker-in-docker-vs-in-process-eval-selection-faq.md) | [🇨🇳 中文](./enterprise-secure-wasm-plugin-mcp-tool-sandbox-aks-spin-hyperlight-vs-docker-in-docker-vs-in-process-eval-selection-faq.md) · [🇬🇧 EN](./enterprise-secure-wasm-plugin-mcp-tool-sandbox-aks-spin-hyperlight-vs-docker-in-docker-vs-in-process-eval-selection-faq.en.md) |
 
-### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（80 篇）
+### 3.2 模型托管、大小模型分级路由、微调与 GPU 编排（Model Serving, Tiered Routing & GPU Orchestration）（81 篇）
 
 > 涵盖 PTU 预留吞吐 vs Serverless MaaS vs AKS+KAITO/vLLM、大小模型级联路由、SFT/RFT/Multi-LoRA 微调与 GPU MIG/MPS/DRA 切分。
 
@@ -221,6 +221,7 @@
 | 618 | [企业 `LoRA` 多适配器服务选型 FAQ：Route A（`AKS` `H100` + `vLLM` 多适配器池 + `NVMe` 缓存 + `KEDA` 扩缩容 + `Foundry` 冷尾回退，推荐）vs Route B（纯 `Foundry` 托管）vs Route C（`Bedrock` Custom Models）vs Route D（每租户专属 GPU 反模式），覆盖 `180+` 适配器与 `620,000+` 日请求](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.md) | [🇨🇳 中文](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.md) · [🇬🇧 EN](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.en.md) |
 | 626 | [企业级多模态视觉智能体选型 FAQ：Route A（`AKS` `vLLM` 承载 `Phi-4-multimodal` 关键帧与分块级联 + `PTU` 保障 `GPT-4o` 深度推理 + Serverless 峰值溢出 + APIM 视觉 token 预算路由，推荐）vs Route B（`Vertex AI` `Gemini` 跨云多模态 SaaS）vs Route C（`ND H100` 单体模型集群）vs Route D（原始高分辨率 token 洪泛反模式），覆盖 `>= 1.2M` 日扫描页与 `>= 45,000` 视频小时](enterprise-multimodal-vision-vlm-document-video-routing-foundry-ptu-serverless-aks-vllm-vs-vertex-gemini-vs-dedicated-gpu-monolith-selection-faq.md) | [🇨🇳 中文](enterprise-multimodal-vision-vlm-document-video-routing-foundry-ptu-serverless-aks-vllm-vs-vertex-gemini-vs-dedicated-gpu-monolith-selection-faq.md) · [🇬🇧 EN](enterprise-multimodal-vision-vlm-document-video-routing-foundry-ptu-serverless-aks-vllm-vs-vertex-gemini-vs-dedicated-gpu-monolith-selection-faq.en.md) |
 | 634 | [企业级 Embedding 与 Reranker 高吞吐服务选型 FAQ：Route A（`Microsoft Foundry` `Cohere` 双车道 + `AKS` `TEI` `ONNX` `INT8` 动态批处理 + `Event Hubs` 背压 + `Azure AI Search` 索引协同，推荐）vs Route B（`Voyage` + `Pinecone` 跨云 SaaS）vs Route C（未量化 `FP16` 自建 GPU 池）vs Route D（单线程 CPU Pod 同步推理反模式），覆盖 `>= 1.8B` 分块与 `>= 42M` 日查询](./enterprise-embedding-reranker-high-throughput-serving-foundry-cohere-aks-tei-onnx-int8-vs-voyage-pinecone-saas-vs-unbatched-cpu-pod-selection-faq.md) | [🇨🇳 中文](./enterprise-embedding-reranker-high-throughput-serving-foundry-cohere-aks-tei-onnx-int8-vs-voyage-pinecone-saas-vs-unbatched-cpu-pod-selection-faq.md) · [🇬🇧 EN](./enterprise-embedding-reranker-high-throughput-serving-foundry-cohere-aks-tei-onnx-int8-vs-voyage-pinecone-saas-vs-unbatched-cpu-pod-selection-faq.en.md) |
+| 642 | [企业级投机解码与 KV 前缀缓存高并发推理选型 FAQ：Route A（`AKS` `vLLM`/`SGLang` + `RadixAttention` + KV 局部性一致哈希 + `Speculative Decoding` + `Microsoft Foundry` `PTU` Prompt Caching + `APIM` 粘滞路由，推荐）vs Route B（无前缀路由的无优化 `TGI`）vs Route C（无专属 `PTU` 的外部多租户跨云推理 API）vs Route D（动态噪声破坏缓存的朴素 `PAYGO` 反模式），覆盖 `>= 32,000` 共享前缀 tokens 与 `>= 28M` 日调用](./enterprise-speculative-decoding-kv-prefix-caching-aks-vllm-sglang-foundry-ptu-vs-unoptimized-tgi-vs-naive-paygo-selection-faq.md) | [🇨🇳 中文](./enterprise-speculative-decoding-kv-prefix-caching-aks-vllm-sglang-foundry-ptu-vs-unoptimized-tgi-vs-naive-paygo-selection-faq.md) · [🇬🇧 EN](./enterprise-speculative-decoding-kv-prefix-caching-aks-vllm-sglang-foundry-ptu-vs-unoptimized-tgi-vs-naive-paygo-selection-faq.en.md) |
 
 ### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（80 篇）
 
