@@ -1,7 +1,6 @@
-
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **629 个架构选型、平台对比与安全治理决策专题**（共 `1258` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **630 个架构选型、平台对比与安全治理决策专题**（共 `1260` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -40,7 +39,7 @@
 
 ---
 
-## 三、全量 629 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 630 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（79 篇）
 
@@ -478,7 +477,7 @@
 | 621 | [企业 SDLC 现代化多智能体选型 FAQ：Route A（`Foundry` + `GitHub Actions` + `Container Apps` + `CodeQL` `SARIF`，推荐）vs Route B（外部 SaaS Coding Agent）vs Route C（`LangGraph`/`AutoGen` 自建）vs Route D（共享 PAT 直推反模式），覆盖 `2,500+` 私有仓与 `18,000+` 月自动化 PR](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.md) | [🇨🇳 中文](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.md) · [🇬🇧 EN](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.en.md) |
 | 629 | [企业级 HR JML 选型 FAQ：Route A（`Workday` + `SuccessFactors` + Foundry 多智能体 + `Logic Apps` + `Entra ID Governance` + `Teams` 人审 + `SCIM` 补偿编排，推荐）vs Route B（`Workday Illuminate` 单套件孤岛）vs Route C（K8s 自建 BPMN/SCIM）vs Route D（邮件工单机器人反模式），覆盖 `>= 110,000` 身份与 `>= 280K` 年度 JML 事件](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) | [🇨🇳 中文](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) · [🇬🇧 EN](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（78 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（79 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
@@ -562,6 +561,7 @@
 | 606 | [输电变电站 `IEC 61850` / `GOOSE` / `IEC 62351` 零信任诊断智能体选型 FAQ：Route A（`Azure Arc` + `Azure IoT Operations` + `Defender for IoT` + `Managed HSM` + `Foundry` 只读气闸，推荐）vs Route B（`Nozomi` / `Dragos`）vs Route C（人工现场采集）vs Route D（扁平 `SCADA` VLAN 双向访问反模式），覆盖 `280` 站点、`19,600` `IED`、`P95<=1.5s` 分诊与 `<=3ms` 保护确定性边界](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.md) | [🇨🇳 中文](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.md) · [🇬🇧 EN](substation-iec61850-goose-iec62351-ot-zero-trust-agent-arc-iot-ops-mhsm-defender-iot-vs-nozomi-dragos-ot-vs-flat-scada-vlan-selection-faq.en.md) |
 | 614 | [企业 `Entra Agent ID` + `OBO` 零信任执行平面选型 FAQ：Route A（`APIM` `On-Behalf-Of` + `ACA` `Dynamic Sessions` `Hyper-V` 隔离 + `Purview` DLP，推荐）vs Route B（共享 `SPN` + 静态 Key + 共享 `AKS` 池）vs Route C（边界外 SaaS 沙箱）vs Route D（主进程内直接 `exec()` 反模式），覆盖 `45,000` 知识工作者、`120+` `MCP` 工具服务与 `90,000` 日会话](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.md) | [🇨🇳 中文](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.md) · [🇬🇧 EN](entra-agent-id-obo-mcp-zero-trust-aca-dynamic-sessions-sandbox-apim-purview-vs-shared-spn-api-keys-vs-in-process-exec-selection-faq.en.md) |
 | 622 | [企业 Prompt Shields 间接注入与 PII 防护选型 FAQ：Route A（`APIM` + `Content Safety` `Prompt Shields` + `Defender for Cloud`，推荐）vs Route B（`Lakera` SaaS 代理）vs Route C（`Llama Guard` 自建）vs Route D（regex 黑名单反模式），覆盖 `3.2M+` 日会话与 `<65ms` 防护预算](enterprise-prompt-shields-indirect-injection-pii-guardrail-apim-content-safety-defender-vs-lakera-saas-vs-regex-blocklist-selection-faq.md) | [🇨🇳 中文](enterprise-prompt-shields-indirect-injection-pii-guardrail-apim-content-safety-defender-vs-lakera-saas-vs-regex-blocklist-selection-faq.md) · [🇬🇧 EN](enterprise-prompt-shields-indirect-injection-pii-guardrail-apim-content-safety-defender-vs-lakera-saas-vs-regex-blocklist-selection-faq.en.md) |
+| 630 | [企业级机密 GPU 清洁室推理选型 FAQ：Route A（`AKS` + `NCC40ads_H100_v5` + `SEV-SNP` + `Azure Attestation` + `Managed HSM` + `SKR`，推荐）vs Route B（`AWS Nitro` CPU 分裂代理）vs Route C（本地气隙 HSM 笼）vs Route D（明文 `VRAM` 反模式），覆盖 `>= 18` 租户与 `>= 2.4M` 日机密推理会话](./enterprise-confidential-gpu-enclave-rag-inference-aks-ncc-h100-maa-skr-managed-hsm-vs-aws-nitro-vs-standard-cleartext-vram-selection-faq.md) | [🇨🇳 中文](./enterprise-confidential-gpu-enclave-rag-inference-aks-ncc-h100-maa-skr-managed-hsm-vs-aws-nitro-vs-standard-cleartext-vram-selection-faq.md) · [🇬🇧 EN](./enterprise-confidential-gpu-enclave-rag-inference-aks-ncc-h100-maa-skr-managed-hsm-vs-aws-nitro-vs-standard-cleartext-vram-selection-faq.en.md) |
 
 ### 3.7 LLMOps 评测、发布工程、FinOps 降本与 SaaS 商业化（LLMOps, Release Gates, FinOps & SaaS Monetization）（78 篇）
 
