@@ -1,8 +1,8 @@
-# Azure AI 与企业级智能体架构选型决策知识库（626 篇双语 Selection FAQ）
+# Azure AI 与企业级智能体架构选型决策知识库（627 篇双语 Selection FAQ）
 
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **626 个架构选型、平台对比与安全治理决策专题**（共 `1252` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **627 个架构选型、平台对比与安全治理决策专题**（共 `1254` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -41,7 +41,7 @@
 
 ---
 
-## 三、全量 626 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 627 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（79 篇）
 
@@ -221,7 +221,7 @@
 | 618 | [企业 `LoRA` 多适配器服务选型 FAQ：Route A（`AKS` `H100` + `vLLM` 多适配器池 + `NVMe` 缓存 + `KEDA` 扩缩容 + `Foundry` 冷尾回退，推荐）vs Route B（纯 `Foundry` 托管）vs Route C（`Bedrock` Custom Models）vs Route D（每租户专属 GPU 反模式），覆盖 `180+` 适配器与 `620,000+` 日请求](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.md) | [🇨🇳 中文](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.md) · [🇬🇧 EN](enterprise-lora-fine-tuning-vllm-multi-adapter-serving-aks-nc-h100-foundry-serverless-vs-bedrock-custom-models-vs-dedicated-per-tenant-gpu-selection-faq.en.md) |
 | 626 | [企业级多模态视觉智能体选型 FAQ：Route A（`AKS` `vLLM` 承载 `Phi-4-multimodal` 关键帧与分块级联 + `PTU` 保障 `GPT-4o` 深度推理 + Serverless 峰值溢出 + APIM 视觉 token 预算路由，推荐）vs Route B（`Vertex AI` `Gemini` 跨云多模态 SaaS）vs Route C（`ND H100` 单体模型集群）vs Route D（原始高分辨率 token 洪泛反模式），覆盖 `>= 1.2M` 日扫描页与 `>= 45,000` 视频小时](enterprise-multimodal-vision-vlm-document-video-routing-foundry-ptu-serverless-aks-vllm-vs-vertex-gemini-vs-dedicated-gpu-monolith-selection-faq.md) | [🇨🇳 中文](enterprise-multimodal-vision-vlm-document-video-routing-foundry-ptu-serverless-aks-vllm-vs-vertex-gemini-vs-dedicated-gpu-monolith-selection-faq.md) · [🇬🇧 EN](enterprise-multimodal-vision-vlm-document-video-routing-foundry-ptu-serverless-aks-vllm-vs-vertex-gemini-vs-dedicated-gpu-monolith-selection-faq.en.md) |
 
-### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（78 篇）
+### 3.3 AI 网关、MCP 工具治理与跨组织 A2A 协议（AI Gateway, MCP Governance & Cross-Org A2A）（79 篇）
 
 > 聚焦 APIM AI Gateway 多模型/多云治理、远程 MCP 注册与防投毒钉扎、A2A 跨组织协议、多租户公平限流与防刷流（Denial-of-Wallet）。
 
@@ -305,6 +305,7 @@
 | 603 | [全球收单 `ISO 8583` 争议处理网关选型 FAQ：Route A（`APIM` + `Managed HSM` + `Service Bus` 争议 saga + 零明文 `MCP` 工具网关，推荐）vs Route B（`FIS` / `Fiserv` 闭栈争议中心）vs Route C（人工门户 + CSV/PDF）vs Route D（代理直连交换机与明文表反模式），覆盖 `48` 市场、`180,000` 商户、`6,400 TPS` 与 `42,000` 日告警](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.md) | [🇨🇳 中文](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.md) · [🇬🇧 EN](card-acquiring-iso8583-iso20022-chargeback-dispute-mcp-apim-mhsm-service-bus-vs-fis-fiserv-hub-vs-raw-switch-socket-selection-faq.en.md) |
 | 611 | [港口码头 `EDIFACT`/`BAPLIE`/`COPARN` 配载智能体选型 FAQ：Route A（`APIM` + `Service Bus` + `Logic Apps` + `MCP` 工具网关，推荐）vs Route B（`Navis N4` / `CargoES`）vs Route C（`FTP` `EDIFACT` 批处理）vs Route D（无会话锁直写 `TOS` 反模式），覆盖 `4.2M TEU/年`、`380,000` 报文/日与 `p95<=600ms`](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.md) | [🇨🇳 中文](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.md) · [🇬🇧 EN](port-terminal-edifact-baplie-coparn-solas-vgm-mcp-gateway-apim-service-bus-logic-apps-vs-navis-n4-cargoes-vs-ftp-edi-drop-selection-faq.en.md) |
 | 619 | [企业 `ERP`（`SAP S/4HANA`）智能体集成选型 FAQ：Route A（`APIM` + `MCP` Gateway + `Logic Apps` + `Service Bus` + `Foundry`，推荐）vs Route B（`SAP BTP` + `SAP Joule`）vs Route C（自建中间层）vs Route D（直连 `PyRFC` 反模式），覆盖 `14` company code 与 `95,000+` 日调用](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.md) | [🇨🇳 中文](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.md) · [🇬🇧 EN](enterprise-erp-sap-s4hana-odata-bapi-mcp-gateway-apim-logic-apps-service-bus-vs-sap-joule-btp-vs-direct-pyrfc-bot-selection-faq.en.md) |
+| 627 | [企业级双 CRM 智能体集成选型 FAQ：Route A（`APIM` 统一 `MCP` 网关 + Entra OBO 保留 `Dataverse` 与 `Salesforce` 行/字段权限 + `Event Grid` 事件域 + `Service Bus` 幂等 outbox，推荐）vs Route B（`Agentforce` 原生孤岛）vs Route C（自建 BFF/轮询同步）vs Route D（共享管理员直连 REST 反模式），覆盖 `>= 320K` 日双向调用与 `>= 42,000` 席位](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.md) | [🇨🇳 中文](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.md) · [🇬🇧 EN](enterprise-crm-dynamics-365-salesforce-mcp-gateway-apim-dataverse-event-grid-vs-agentforce-native-vs-direct-rest-webhook-selection-faq.en.md) |
 
 ### 3.4 智能体状态存储、记忆分层、企业 RAG 与多模态数据面（State, Memory, Enterprise RAG & Multimodal Data Plane）（78 篇）
 
