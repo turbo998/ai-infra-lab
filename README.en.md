@@ -1,5 +1,9 @@
 # AI Infra Lab — Enterprise Cloud & AI Infrastructure Architecture Lab
 
+<!-- repository-portfolio-navigation -->
+> [Repository catalog and maintenance boundaries](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.en.md) · Keep domain ownership clear while preserving independent products, upstream forks, and historical links.
+<!-- /repository-portfolio-navigation -->
+
 > 🌐 **Language / 语言切换**: **[🇨🇳 中文主页 (`README.md`)](README.md)** | **English Homepage (`README.en.md`)** | **[📚 643 Architecture Selection FAQs (`docs/azure-agent-infra/`)](docs/azure-agent-infra/README.en.md)** | **[🛠️ 28-Chapter Playbook & IaC (`workshops/azure-agent-infra/`)](workshops/azure-agent-infra/README.en.md)**
 
 A production-oriented reference architecture, platform trade-off catalog, capacity/TCO sizing model, and deployable Infrastructure-as-Code (IaC) repository built for **Cloud & AI Solution Architects**. Every deliverable focuses on concrete architectural decisions encountered when designing enterprise LLM inference, multi-agent orchestration, and secure sandbox platforms:
