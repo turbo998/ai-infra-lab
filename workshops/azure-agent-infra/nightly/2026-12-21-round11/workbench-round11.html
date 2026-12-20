@@ -61,10 +61,12 @@
       { id: "D", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0129, routePenalty: 1.2 }
     ];
     const rows = document.getElementById("rows");
-    const con = document.getElementById("concurrency");
-    const opm = document.getElementById("opm");
-    const conVal = document.getElementById("conVal");
-    const opmVal = document.getElementById("opmVal");
+    const sliders = document.querySelectorAll('input[type="range"]');
+    const con = document.getElementById("concurrency") || sliders[0];
+    const opm = document.getElementById("opm") || sliders[1] || sliders[0];
+    const labels = document.querySelectorAll('label span');
+    const conVal = document.getElementById("conVal") || labels[0] || null;
+    const opmVal = document.getElementById("opmVal") || labels[1] || conVal;
     const costOut = document.getElementById("costOut");
     const routeOut = document.getElementById("routeOut");
 
@@ -75,10 +77,10 @@
     }
 
     function update() {
-      const cc = Number(con.value);
-      const pp = Number(opm.value);
-      conVal.textContent = cc.toString();
-      opmVal.textContent = pp.toString();
+      const cc = Number((con && con.value) || 0);
+      const pp = Number((opm && opm.value) || 0);
+      if (conVal) { if (conVal) { conVal.textContent = cc.toString(); } }
+      if (opmVal) { if (opmVal) { opmVal.textContent = pp.toString(); } }
       const stress = Math.max(0, (cc - 3500) / 3500) + Math.max(0, (pp - 3800) / 3800);
       const ranked = data.map(function(d) {
         return {
@@ -93,8 +95,8 @@
 
     renderTable();
     update();
-    con.addEventListener("input", update);
-    opm.addEventListener("input", update);
+    if (con) { con.addEventListener("input", update); }
+    if (opm) { opm.addEventListener("input", update); }
   </script>
 </body>
 </html>

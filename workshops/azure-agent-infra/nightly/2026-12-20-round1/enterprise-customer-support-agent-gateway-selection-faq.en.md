@@ -66,7 +66,7 @@ flowchart LR
 | Observability and audit | Unified Monitor + Eventhouse traceability | Strong tooling, higher archive harmonization cost | Powerful analytics, governance normalization still needed | Deep customization, highest maintenance load |
 | Egress governance | Gateway allowlist, quota, redaction, evidence | Feasible but distributed policy surfaces | Feasible with additional central policy orchestration | Requires custom policy center and audit pipeline |
 | Day-2 operations complexity | Medium, repeatable by templates | Medium-high with cross-service tuning | Medium-high due multi-product alignment | High, sustained on-call and upgrade pressure |
-| Three-year risk-adjusted TCO | **Lowest for scaled production** | Medium-high | Medium-high | Highest with hidden labor and compliance costs |
+| Three-year risk-adjusted TCO | **Lowest within the sealed synthetic envelope for this round** | Medium-high | Medium-high | Highest with hidden labor and compliance costs |
 
 ## 5. Cost/TCO and boundary conditions
 | Route | Platform and subscriptions | Runtime and elasticity | Compliance and audit | Operations and risk exposure | 3-year total (multiplier) |
