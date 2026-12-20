@@ -1,41 +1,8 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Round 2 7-Card 基准报告</title>
-  <style>
-    body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; }
-    .deck { display: flex; flex-wrap: wrap; gap: 18px; padding: 18px; align-items: flex-start; }
-    .card { width: 900px; height: 1125px; background: #111a2d; border: 1px solid #2a3d66; border-radius: 16px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
-    h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.25; }
-    h2 { font-size: 16px; margin: 0 0 10px; color: #a9c5ff; letter-spacing: .03em; }
-    p, li, td, th, pre { font-size: 15px; line-height: 1.45; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #2a3d66; text-align: left; padding: 7px; vertical-align: top; }
-    .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .box { border: 1px solid #2a3d66; border-radius: 10px; padding: 10px; background:#0f172a; }
-    .codeblock { background: #0f172a; border: 1px solid #2a3d66; border-radius: 10px; padding: 10px; white-space: pre-wrap; }
-    .decision { margin: 8px 0; border: 1px solid #2a3d66; border-radius: 8px; padding: 8px; }
-    .row { display:flex; justify-content:space-between; gap:8px; }
-    .bar { height: 10px; background:#1b2743; border-radius: 999px; overflow:hidden; margin-top:6px; }
-    .bar span { display:block; height:100%; background:#3b82f6; }
-    .tag { display:inline-block; padding:2px 8px; border-radius:999px; background:#1f3158; font-size:12px; margin-right:6px; }
-    .split { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .good { border:1px solid #216e45; background:#0f2a1d; border-radius:10px; padding:10px; }
-    .bad { border:1px solid #7e2d3a; background:#2a1319; border-radius:10px; padding:10px; }
-    .footer { margin-top: auto; border-top: 1px dashed #2a3d66; padding-top: 8px; color:#9ab0d6; font-size:12px; }
-  </style>
-</head>
-<body>
-  <div class="deck">
-    <section class="card">
-      <h2>1 / 7 · HANDS-ON · KYC-CASE-TRIAGE-MULTIJURISDICTION</h2>
-      <h1>Round 2：kyc-case-triage-multijurisdiction synthetic 架构与TCO对比</h1>
-      <div class="cols3">
-        <div class="box"><strong>Scenarios & thresholds</strong><ul><li>normal_review: e/m None · cc 2600</li><li>fraud_wave: e/m None · cc 5100</li><li>regulatory_sweep: e/m None · cc 5600</li></ul></div>
-        <div class="box"><strong>Structured input</strong><pre>{
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Round 2 7-Card 基准报告</title><style>
+body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; } .deck { display:flex; flex-wrap:wrap; gap:18px; padding:18px; align-items:flex-start; } .card { width:900px; height:1125px; background:#111a2d; border:1px solid #2a3d66; border-radius:16px; padding:22px; box-sizing:border-box; display:flex; flex-direction:column; overflow:hidden; } h1 { font-size:30px; margin:0 0 10px; line-height:1.25; } h2 { font-size:16px; margin:0 0 10px; color:#a9c5ff; letter-spacing:.03em; } p,li,td,th,pre { font-size:15px; line-height:1.45; } table { width:100%; border-collapse:collapse; } th,td { border-bottom:1px solid #2a3d66; text-align:left; padding:7px; vertical-align:top; } .cols3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; } .box { border:1px solid #2a3d66; border-radius:10px; padding:10px; background:#0f172a; } .codeblock { background:#0f172a; border:1px solid #2a3d66; border-radius:10px; padding:10px; white-space:pre-wrap; } .decision { margin:8px 0; border:1px solid #2a3d66; border-radius:8px; padding:8px; } .row { display:flex; justify-content:space-between; gap:8px; } .bar { height:10px; background:#1b2743; border-radius:999px; overflow:hidden; margin-top:6px; } .bar span { display:block; height:100%; background:#3b82f6; } .tag { display:inline-block; padding:2px 8px; border-radius:999px; background:#1f3158; font-size:12px; margin-right:6px; } .split { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .good { border:1px solid #216e45; background:#0f2a1d; border-radius:10px; padding:10px; } .bad { border:1px solid #7e2d3a; background:#2a1319; border-radius:10px; padding:10px; } .footer { margin-top:auto; border-top:1px dashed #2a3d66; padding-top:8px; color:#9ab0d6; font-size:12px; }
+</style></head><body><div class="deck">
+<section class="card"><h2>1 / 7 · HANDS-ON · KYC-CASE-TRIAGE-MULTIJURISDICTION</h2><h1>Round 2：kyc-case-triage-multijurisdiction synthetic 架构与TCO对比</h1><div class="cols3"><div class="box"><strong>Scenarios & thresholds</strong><ul><li>normal_review: e/m None · cc 2600</li><li>fraud_wave: e/m None · cc 5100</li><li>regulatory_sweep: e/m None · cc 5600</li></ul></div><div class="box"><strong>Structured input</strong><pre>{
   &quot;round&quot;: 2,
   &quot;workload_profile&quot;: &quot;kyc-case-triage-multijurisdiction&quot;,
   &quot;scenario&quot;: {
@@ -50,33 +17,10 @@
     &quot;policy_intercept_rate_pct&quot;: null
   },
   &quot;provenance&quot;: &quot;synthetic_scenario_model&quot;
-}</pre></div>
-        <div class="box"><strong>Route snapshot</strong><div class='decision'><div class='row'><strong>Route A</strong><span>not_measured</span></div><div class='row'><span>Azure Foundry + APIM + AI Search</span><span>20.6</span></div><div class='bar'><span style='width:100.00%'></span></div></div><div class='decision'><div class='row'><strong>Route B</strong><span>not_measured</span></div><div class='row'><span>AWS KYC stack</span><span>23.8</span></div><div class='bar'><span style='width:86.55%'></span></div></div><div class='decision'><div class='row'><strong>Route C</strong><span>not_measured</span></div><div class='row'><span>GCP KYC stack</span><span>24.2</span></div><div class='bar'><span style='width:85.12%'></span></div></div><div class='decision'><div class='row'><strong>Route D</strong><span>not_measured</span></div><div class='row'><span>Open-source self-managed</span><span>26.4</span></div><div class='bar'><span style='width:78.03%'></span></div></div><div class="tag">Top decision: Route A</div></div>
-      </div>
-      <div class="footer">1/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-
-    <section class="card">
-      <h2>2 / 7 · SCENARIO: normal_review</h2>
-      <h1>单场景深潜：仅在 synthetic 包络内比较</h1>
-      <div class="box"><strong>输入引用</strong><p>输入情景：normal_review，events/min=None，concurrency=2600。性能坐标缺测，保持 not_measured。</p></div>
-      <div class='decision'><div class='row'><strong>Route A</strong><span>not_measured</span></div><div class='row'><span>Azure Foundry + APIM + AI Search</span><span>20.6</span></div><div class='bar'><span style='width:100.00%'></span></div></div><div class='decision'><div class='row'><strong>Route B</strong><span>not_measured</span></div><div class='row'><span>AWS KYC stack</span><span>23.8</span></div><div class='bar'><span style='width:86.55%'></span></div></div><div class='decision'><div class='row'><strong>Route C</strong><span>not_measured</span></div><div class='row'><span>GCP KYC stack</span><span>24.2</span></div><div class='bar'><span style='width:85.12%'></span></div></div><div class='decision'><div class='row'><strong>Route D</strong><span>not_measured</span></div><div class='row'><span>Open-source self-managed</span><span>26.4</span></div><div class='bar'><span style='width:78.03%'></span></div></div>
-      <div class="footer">2/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-
-    <section class="card">
-      <h2>3 / 7 · WHAT I TESTED</h2>
-      <h1>完整评估矩阵（含动作建议）</h1>
-      <table><thead><tr><th>SCENARIO</th><th>QUESTION/TASK</th><th>MODEL ANSWER</th><th>ACTION</th></tr></thead><tbody><tr><td>normal_review</td><td>性能坐标是否可用？</td><td>cold/warm/rps/intercept 均为 null；无运行样本</td><td>Send to a human</td></tr><tr><td>normal_review</td><td>当前轮可比较什么？</td><td>只比较架构边界与 sealed TCO 输入</td><td>Confirm</td></tr><tr><td>normal_review</td><td>是否可给生产结论？</td><td>不可；仅条件化 synthetic envelope</td><td>Send to a human</td></tr></tbody></table>
-      <div class="split"><div class="box">门禁：性能字段为 not_measured，排名不使用时延/吞吐。</div><div class="box">失败分析：缺少运行样本或成本分母，不能给出生产优越性结论。</div></div>
-      <div class="footer">3/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-
-    <section class="card">
-      <h2>4 / 7 · UNDER THE HOOD</h2>
-      <h1>协议与确定性校验流程</h1>
-      <div class="split">
-        <pre class="codeblock">{
+}</pre></div><div class="box"><strong>Route snapshot</strong><div class='decision'><div class='row'><strong>Route A</strong><span>not_measured</span></div><div class='row'><span>Azure Foundry + APIM + AI Search</span><span>20.6</span></div><div class='bar'><span style='width:100.00%'></span></div></div><div class='decision'><div class='row'><strong>Route B</strong><span>not_measured</span></div><div class='row'><span>AWS KYC stack</span><span>23.8</span></div><div class='bar'><span style='width:86.55%'></span></div></div><div class='decision'><div class='row'><strong>Route C</strong><span>not_measured</span></div><div class='row'><span>GCP KYC stack</span><span>24.2</span></div><div class='bar'><span style='width:85.12%'></span></div></div><div class='decision'><div class='row'><strong>Route D</strong><span>not_measured</span></div><div class='row'><span>Open-source self-managed</span><span>26.4</span></div><div class='bar'><span style='width:78.03%'></span></div></div><div class="tag">Top decision: Route A</div></div></div><div class="footer">1/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+<section class="card"><h2>2 / 7 · SCENARIO: normal_review</h2><h1>单场景深潜：仅在 synthetic 包络内比较</h1><div class="box"><strong>输入引用</strong><p>输入情景：normal_review，events/min=None，concurrency=2600。性能坐标缺测，保持 not_measured。</p></div><div class='decision'><div class='row'><strong>Route A</strong><span>not_measured</span></div><div class='row'><span>Azure Foundry + APIM + AI Search</span><span>20.6</span></div><div class='bar'><span style='width:100.00%'></span></div></div><div class='decision'><div class='row'><strong>Route B</strong><span>not_measured</span></div><div class='row'><span>AWS KYC stack</span><span>23.8</span></div><div class='bar'><span style='width:86.55%'></span></div></div><div class='decision'><div class='row'><strong>Route C</strong><span>not_measured</span></div><div class='row'><span>GCP KYC stack</span><span>24.2</span></div><div class='bar'><span style='width:85.12%'></span></div></div><div class='decision'><div class='row'><strong>Route D</strong><span>not_measured</span></div><div class='row'><span>Open-source self-managed</span><span>26.4</span></div><div class='bar'><span style='width:78.03%'></span></div></div><div class="footer">2/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+<section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>完整评估矩阵（含动作建议）</h1><table><thead><tr><th>SCENARIO</th><th>QUESTION/TASK</th><th>MODEL ANSWER</th><th>ACTION</th></tr></thead><tbody><tr><td>normal_review</td><td>性能坐标是否可用？</td><td>cold/warm/rps/intercept 均为 null；无运行样本</td><td>Send to a human</td></tr><tr><td>normal_review</td><td>当前轮可比较什么？</td><td>只比较架构边界与 sealed TCO 输入</td><td>Confirm</td></tr><tr><td>normal_review</td><td>是否可给生产结论？</td><td>不可；仅条件化 synthetic envelope</td><td>Send to a human</td></tr></tbody></table><div class="split"><div class="box">门禁：性能字段为 not_measured，排名不使用时延/吞吐。</div><div class="box">失败分析：缺少运行样本或成本分母，不能给出生产优越性结论。</div></div><div class="footer">3/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+<section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>协议与确定性校验流程</h1><div class="split"><pre class="codeblock">{
   &quot;round&quot;: 2,
   &quot;workload_profile&quot;: &quot;kyc-case-triage-multijurisdiction&quot;,
   &quot;scenario&quot;: {
@@ -91,47 +35,12 @@
     &quot;policy_intercept_rate_pct&quot;: null
   },
   &quot;provenance&quot;: &quot;synthetic_scenario_model&quot;
-}</pre>
-        <pre class="codeblock">for route in tco.routes:
+}</pre><pre class="codeblock">for route in tco.routes:
   total = platform + runtime + compliance + operations
   assert total == reported_total
 assert perf_fields in {null, not_measured}
-emit conditional comparison only</pre>
-      </div>
-      <div class="footer">4/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-
-    <section class="card">
-      <h2>5 / 7 · ROBUSTNESS CHECK</h2>
-      <h1>扰动一致性表（无实测坐标）</h1>
-      <table><thead><tr><th>QUESTION/ANSWER</th><th>ORIGINAL</th><th>REVERSED/PERTURBED</th><th>CHANGE (PTS)</th></tr></thead><tbody><tr><td>Option-order reversal</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr><tr><td>Prompt perturbation</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr><tr><td>Repeat run stability</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr></tbody></table>
-      <div class="footer">5/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-
-    <section class="card">
-      <h2>6 / 7 · LATENCY</h2>
-      <h1>延迟卡：无证据时不造柱图</h1>
-      <table>
-        <thead><tr><th>Path</th><th>P50</th><th>P95</th><th>Evidence</th></tr></thead>
-        <tbody>
-          <tr><td>Primary path</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr>
-          <tr><td>Baseline path</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr>
-        </tbody>
-      </table>
-      <div class="box">本轮仅 sealed TCO 计算具备可量化依据。</div>
-      <div class="footer">6/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-
-    <section class="card">
-      <h2>7 / 7 · MY TAKE</h2>
-      <h1>适配 vs 不适配 + 落地准备度</h1>
-      <div class="split">
-        <div class="good"><strong>✅ 适合</strong><p>强监管、需治理可追溯、先做方案预研。</p></div>
-        <div class="bad"><strong>⛔ 不适合</strong><p>缺真实压测/财务分母时，不可当作生产验收证据。</p></div>
-      </div>
-      <div class="codeblock" style="margin-top:10px;"><strong>Readiness</strong> · 仅 synthetic 包络；independently_reproduced=false；生产门禁前需替换为实测样本。</div>
-      <div class="footer">7/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div>
-    </section>
-  </div>
-</body>
-</html>
+emit conditional comparison only</pre></div><div class="footer">4/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+<section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>扰动一致性表（无实测坐标）</h1><table><thead><tr><th>QUESTION/ANSWER</th><th>ORIGINAL</th><th>REVERSED/PERTURBED</th><th>CHANGE (PTS)</th></tr></thead><tbody><tr><td>Option-order reversal</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr><tr><td>Prompt perturbation</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr><tr><td>Repeat run stability</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr></tbody></table><div class="footer">5/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+<section class="card"><h2>6 / 7 · LATENCY</h2><h1>延迟卡：无证据时不造柱图</h1><table><thead><tr><th>Path</th><th>P50</th><th>P95</th><th>Evidence</th></tr></thead><tbody><tr><td>Primary path</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr><tr><td>Baseline path</td><td>not_measured</td><td>not_measured</td><td>not_measured</td></tr></tbody></table><div class="box">本轮仅 sealed TCO 计算具备可量化依据。</div><div class="footer">6/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+<section class="card"><h2>7 / 7 · MY TAKE</h2><h1>适配 vs 不适配 + 落地准备度</h1><div class="split"><div class="good"><strong>✅ 适合</strong><p>强监管、需治理可追溯、先做方案预研。</p></div><div class="bad"><strong>⛔ 不适合</strong><p>缺真实压测/财务分母时，不可当作生产验收证据。</p></div></div><div class="codeblock" style="margin-top:10px;"><strong>Readiness</strong> · 仅 synthetic 包络；independently_reproduced=false；生产门禁前需替换为实测样本。</div><div class="footer">7/7 · source: benchmark-data-round2.json + tco-inputs-round2.json · provenance: synthetic_scenario_model</div></section>
+</div></body></html>
