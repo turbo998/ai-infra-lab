@@ -4,7 +4,8 @@
     "round": 17,
     "workload_profile": "healthcare-priorauth-multiregion",
     "provenance": "synthetic_scenario_model",
-    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+    "notes": "Synthetic architecture-comparison envelope; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
   },
   "scenarios": [
     {
@@ -27,38 +28,42 @@
     {
       "id": "A",
       "name": "Azure Foundry + APIM + AI Search",
-      "cold_start_p95_ms": 1910,
-      "warm_resume_p95_ms": 700,
-      "throughput_rps": 676,
-      "policy_intercept_rate_pct": 98.0,
-      "session_cost_usd": 0.0073
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0073,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "B",
       "name": "AWS priorauth stack",
-      "cold_start_p95_ms": 1990,
-      "warm_resume_p95_ms": 720,
-      "throughput_rps": 659,
-      "policy_intercept_rate_pct": 97.9,
-      "session_cost_usd": 0.0081
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0081,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "C",
       "name": "GCP priorauth stack",
-      "cold_start_p95_ms": 1990,
-      "warm_resume_p95_ms": 720,
-      "throughput_rps": 648,
-      "policy_intercept_rate_pct": 96.8,
-      "session_cost_usd": 0.0085
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0085,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "D",
       "name": "Open-source self-managed",
-      "cold_start_p95_ms": 2570,
-      "warm_resume_p95_ms": 950,
-      "throughput_rps": 569,
-      "policy_intercept_rate_pct": 93.8,
-      "session_cost_usd": 0.0106
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0106,
+      "performance_evidence": "not_measured"
     }
   ]
 }

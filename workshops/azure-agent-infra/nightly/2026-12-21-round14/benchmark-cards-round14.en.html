@@ -18,12 +18,12 @@
 </head>
 <body>
   <div class="deck">
-    <section class="card"><h2>1 / 7 · HANDS-ON · Public-Safety Incident Platform</h2><h1>Round 14 is a synthetic scenario comparison deck</h1><p>Source: benchmark-data-round14.json (synthetic_scenario_model).</p></section>
-    <section class="card"><h2>2 / 7 · SCENARIO: regional_peak</h2><h1>Route A scores highest under the storm-peak synthetic envelope</h1><p>Cold P95: 1820ms, Warm P95: 640ms, intercept: 98.3%.</p></section>
-    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>Cross-route benchmark snapshot</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>1820</td><td>640</td><td>362</td><td>$0.0081</td></tr><tr><td>B</td><td>1900</td><td>650</td><td>355</td><td>$0.0089</td></tr><tr><td>C</td><td>1920</td><td>670</td><td>349</td><td>$0.0093</td></tr><tr><td>D</td><td>2510 ✕</td><td>900 ✕</td><td>315</td><td>$0.0116</td></tr></table></section>
-    <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>Fixed workload envelopes and deterministic replay scoring</h1><p>Metrics include latency, throughput, policy intercept, and unit-event cost.</p></section>
-    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>Route A shows lowest volatility across scenario transitions</h1><p>Warm P95 and intercept drift are both smallest on Route A.</p></section>
-    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>Cold and warm paths lead under synthetic assumptions</h1><p>Real cloud load tests are still required before production acceptance.</p></section>
+    <section class="card"><h2>1 / 7 · HANDS-ON · Public-Safety Incident Platform</h2><h1>Synthetic architecture comparison deck with sealed TCO assumptions</h1><p>Source: benchmark-data-round14.json (synthetic_scenario_model).</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: synthetic_envelope</h2><h1>Performance coordinates are intentionally not measured in this round</h1><p>Cold/Warm/Throughput/Intercept are set to not_measured (null in benchmark-data).</p></section>
+    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>Cross-route benchmark snapshot</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>refer to tco-inputs</td></tr><tr><td>B</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>refer to tco-inputs</td></tr><tr><td>C</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>refer to tco-inputs</td></tr><tr><td>D</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>refer to tco-inputs</td></tr></table></section>
+    <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>Fixed workload envelopes and deterministic replay scoring</h1><p>Latency, throughput, and policy-intercept coordinates are not measured here; this card keeps architecture and sealed TCO assumptions only.</p></section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>No volatility ranking without measured evidence</h1><p>Performance coordinates remain not_measured and are excluded from route ranking.</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>Latency coordinates are intentionally omitted from ranking</h1><p>Only architecture and sealed TCO assumptions are carried in this round.</p></section>
     <section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit / Not for</h1><p>✅ Good for design-stage multi-region high-audit planning; ⛔ not valid as standalone production proof.</p></section>
   </div>
 </body>

@@ -18,12 +18,12 @@
 </head>
 <body>
   <div class="deck">
-    <section class="card"><h2>1 / 7 · HANDS-ON · 理赔分流平台</h2><h1>Route A 在理赔监管场景下综合最优</h1><p>来源：benchmark-data-round3.json（synthetic_scenario_model）。</p></section>
-    <section class="card"><h2>2 / 7 · SCENARIO: fraud_alert_burst</h2><h1>高压欺诈波峰下 Route A 仍满足阈值</h1><p>Cold P95: 1880ms，Warm P95: 660ms，拦截率 99.1%。</p></section>
-    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>四条路线基准对比</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>1880</td><td>660</td><td>338</td><td>$0.0114</td></tr><tr><td>B</td><td>2050</td><td>730</td><td>309</td><td>$0.0128</td></tr><tr><td>C</td><td>2110</td><td>770</td><td>298</td><td>$0.0131</td></tr><tr><td>D</td><td>2690 ✕</td><td>950 ✕</td><td>264</td><td>$0.0159</td></tr></table></section>
+    <section class="card"><h2>1 / 7 · HANDS-ON · 理赔分流平台</h2><h1>本卡组仅用于 synthetic 架构与 TCO 假设比较</h1><p>来源：benchmark-data-round3.json（synthetic_scenario_model）。</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: synthetic_envelope</h2><h1>本轮不提供性能评测坐标</h1><p>冷启动/热恢复/吞吐/拦截均标记为 not_measured（benchmark-data 中为 null）。</p></section>
+    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>四条路线基准对比</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr><tr><td>B</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr><tr><td>C</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr><tr><td>D</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr></table></section>
     <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>固定负载包 + 同构回放，避免手工坐标漂移</h1><p>指标覆盖时延、吞吐、拦截率、单案件成本，使用统一评分函数。</p></section>
-    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>Route A 在场景切换中波动最小</h1><p>Warm P95 与拦截率下降幅度均为最小。</p></section>
-    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>Cold/Warm 双路径均领先</h1><p>Route A 在两类时延指标都领先替代路线。</p></section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>无实测证据时不提供波动排序</h1><p>性能坐标均为 not_measured，不参与路线优劣结论。</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>延迟坐标刻意不用于排名</h1><p>本轮仅保留架构对比与封存 TCO 假设。</p></section>
     <section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit / Not for</h1><p>✅ 适合多法域、强审计理赔分流；⛔ 不适合低并发、低合规短期任务。</p></section>
   </div>
 </body>

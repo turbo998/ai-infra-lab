@@ -4,7 +4,8 @@
     "round": 4,
     "workload_profile": "telecom-outage-triage-multiregion",
     "provenance": "synthetic_scenario_model",
-    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+    "notes": "Synthetic architecture-comparison envelope; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
   },
   "scenarios": [
     {
@@ -27,38 +28,42 @@
     {
       "id": "A",
       "name": "Azure Foundry + APIM + AI Search",
-      "cold_start_p95_ms": 1760,
-      "warm_resume_p95_ms": 590,
-      "throughput_rps": 728,
-      "policy_intercept_rate_pct": 99.0,
-      "session_cost_usd": 0.0092
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0092,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "B",
       "name": "AWS telecom stack",
-      "cold_start_p95_ms": 1980,
-      "warm_resume_p95_ms": 680,
-      "throughput_rps": 662,
-      "policy_intercept_rate_pct": 97.6,
-      "session_cost_usd": 0.0108
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0108,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "C",
       "name": "GCP telecom stack",
-      "cold_start_p95_ms": 2040,
-      "warm_resume_p95_ms": 710,
-      "throughput_rps": 643,
-      "policy_intercept_rate_pct": 97.9,
-      "session_cost_usd": 0.0111
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0111,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "D",
       "name": "Open-source self-managed",
-      "cold_start_p95_ms": 2590,
-      "warm_resume_p95_ms": 880,
-      "throughput_rps": 586,
-      "policy_intercept_rate_pct": 94.7,
-      "session_cost_usd": 0.0139
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0139,
+      "performance_evidence": "not_measured"
     }
   ]
 }

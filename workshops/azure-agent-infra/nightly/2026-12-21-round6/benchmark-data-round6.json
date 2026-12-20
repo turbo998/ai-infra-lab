@@ -4,7 +4,8 @@
     "round": 6,
     "workload_profile": "airport-ground-operations-multiterminal",
     "provenance": "synthetic_scenario_model",
-    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+    "notes": "Synthetic architecture-comparison envelope; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
   },
   "scenarios": [
     {
@@ -27,38 +28,42 @@
     {
       "id": "A",
       "name": "Azure Foundry + APIM + AI Search",
-      "cold_start_p95_ms": 1740,
-      "warm_resume_p95_ms": 580,
-      "throughput_rps": 812,
-      "policy_intercept_rate_pct": 99.2,
-      "session_cost_usd": 0.0094
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0094,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "B",
       "name": "AWS airport stack",
-      "cold_start_p95_ms": 1960,
-      "warm_resume_p95_ms": 670,
-      "throughput_rps": 744,
-      "policy_intercept_rate_pct": 97.8,
-      "session_cost_usd": 0.0109
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0109,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "C",
       "name": "GCP airport stack",
-      "cold_start_p95_ms": 2020,
-      "warm_resume_p95_ms": 700,
-      "throughput_rps": 721,
-      "policy_intercept_rate_pct": 98.0,
-      "session_cost_usd": 0.0112
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0112,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "D",
       "name": "Open-source self-managed",
-      "cold_start_p95_ms": 2580,
-      "warm_resume_p95_ms": 870,
-      "throughput_rps": 658,
-      "policy_intercept_rate_pct": 94.9,
-      "session_cost_usd": 0.0141
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0141,
+      "performance_evidence": "not_measured"
     }
   ]
 }

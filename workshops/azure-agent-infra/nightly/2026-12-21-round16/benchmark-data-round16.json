@@ -4,7 +4,8 @@
     "round": 16,
     "workload_profile": "insurance-claims-fraud-multiregion",
     "provenance": "synthetic_scenario_model",
-    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+    "notes": "Synthetic architecture-comparison envelope; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
   },
   "scenarios": [
     {
@@ -27,38 +28,42 @@
     {
       "id": "A",
       "name": "Azure Foundry + APIM + AI Search",
-      "cold_start_p95_ms": 1880,
-      "warm_resume_p95_ms": 680,
-      "throughput_rps": 698,
-      "policy_intercept_rate_pct": 98.1,
-      "session_cost_usd": 0.0076
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0076,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "B",
       "name": "AWS claims-fraud stack",
-      "cold_start_p95_ms": 1960,
-      "warm_resume_p95_ms": 700,
-      "throughput_rps": 683,
-      "policy_intercept_rate_pct": 97.9,
-      "session_cost_usd": 0.0084
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0084,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "C",
       "name": "GCP claims-fraud stack",
-      "cold_start_p95_ms": 1960,
-      "warm_resume_p95_ms": 700,
-      "throughput_rps": 673,
-      "policy_intercept_rate_pct": 96.9,
-      "session_cost_usd": 0.0088
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0088,
+      "performance_evidence": "not_measured"
     },
     {
       "id": "D",
       "name": "Open-source self-managed",
-      "cold_start_p95_ms": 2550,
-      "warm_resume_p95_ms": 930,
-      "throughput_rps": 590,
-      "policy_intercept_rate_pct": 94.0,
-      "session_cost_usd": 0.0109
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0109,
+      "performance_evidence": "not_measured"
     }
   ]
 }

@@ -20,58 +20,27 @@
 </head>
 <body>
   <div class="deck">
-    <section class="card">
-      <h2>1 / 7 · HANDS-ON · 客户支持 Agent 平台</h2>
-      <h1>Route A 在并发与治理双目标下在 synthetic 输入下综合得分领先</h1>
-      <p>数据来源：<code>benchmark-data-round1.json</code> 与 <code>tco-derived-round1.json</code>（synthetic 场景建模，非生产实测）。样本场景覆盖稳态流量、营销峰值、故障突发三类负载。</p>
-      <ul>
-        <li>峰值并发：8,600</li>
-        <li>吞吐上限：682 rps（Route A）</li>
-        <li>策略拦截率：99.2%（Route A）</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>2 / 7 · SCENARIO: incident_burst</h2>
-      <h1>故障突发下 Route A 仍满足 P95 与治理阈值</h1>
-      <table>
-        <tr><th>指标</th><th>Route A</th><th>阈值</th></tr>
-        <tr><td>Cold P95</td><td>1840 ms</td><td>&lt; 2300 ms</td></tr>
-        <tr><td>Warm P95</td><td>620 ms</td><td>&lt; 800 ms</td></tr>
-        <tr><td>Policy intercept</td><td>99.2%</td><td>&gt;= 98.5%</td></tr>
-      </table>
-    </section>
+    <section class="card"><h2>1 / 7 · HANDS-ON · 客户支持 Agent 平台</h2><h1>本卡组仅用于 synthetic 架构与 TCO 假设比较</h1><p>来源：benchmark-data-round1.json 与 tco-inputs-round1.json。性能坐标在本轮刻意不测量。</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: synthetic_envelope</h2><h1>本轮不提供性能评测坐标</h1><p>冷启动/热恢复/吞吐/拦截均标记为 not_measured（benchmark-data 中为 null）。</p></section>
     <section class="card">
       <h2>3 / 7 · WHAT I TESTED</h2>
       <h1>四条路线在吞吐、时延、拦截与成本维度全量对比</h1>
       <table>
         <tr><th>Route</th><th>Cold P95</th><th>Warm P95</th><th>Throughput</th><th>Cost/Session</th></tr>
-        <tr><td>A</td><td>1840</td><td>620</td><td>682</td><td>$0.0086</td></tr>
-        <tr><td>B</td><td>2070</td><td>710</td><td>615</td><td>$0.0101</td></tr>
-        <tr><td>C</td><td>2130</td><td>760</td><td>592</td><td>$0.0104</td></tr>
-        <tr><td>D</td><td>2680 ✕</td><td>910 ✕</td><td>543</td><td>$0.0128</td></tr>
+        <tr><td>A</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr>
+        <tr><td>B</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr>
+        <tr><td>C</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr>
+        <tr><td>D</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr>
       </table>
     </section>
     <section class="card">
       <h2>4 / 7 · UNDER THE HOOD</h2>
       <h1>协议与评分采用固定输入窗口与同构场景重放</h1>
-      <p>输入包含并发、请求速率、策略命中、会话成本；输出按统一函数生成综合分，避免手工坐标漂移。</p>
+      <p>本卡仅保留架构比较与封存 TCO 假设；延迟/吞吐/拦截坐标不作为实测依据。</p>
       <p>数据标签：<strong>synthetic_scenario_model</strong>。</p>
     </section>
-    <section class="card">
-      <h2>5 / 7 · ROBUSTNESS CHECK</h2>
-      <h1>负载从稳态到突发时，Route A 波动幅度最小</h1>
-      <p>Warm P95 波动（steady 到 burst）：A +140ms，B +170ms，C +190ms，D +240ms。</p>
-      <p>策略拦截率下降幅度：A 0.3pp，B 0.8pp，C 0.7pp，D 1.4pp。</p>
-    </section>
-    <section class="card">
-      <h2>6 / 7 · LATENCY</h2>
-      <h1>Route A 在 Cold/Warm 两条路径均领先</h1>
-      <p>Cold P95（越低越好）</p>
-      <div class="bar"><span style="width:68%"></span></div>
-      <p>Warm P95（越低越好）</p>
-      <div class="bar"><span style="width:76%"></span></div>
-      <p>注：条长按 Route D 归一化。</p>
-    </section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>无实测证据时不提供波动排序</h1><p>性能坐标均为 not_measured，不参与路线优劣结论。</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>延迟坐标刻意不用于排名</h1><p>本轮仅保留架构对比与封存 TCO 假设。</p></section>
     <section class="card">
       <h2>7 / 7 · MY TAKE</h2>
       <h1>Good fit / Not for 与上线判定</h1>
