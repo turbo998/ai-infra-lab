@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-20",
+    "round": 3,
+    "workload_profile": "insurance-claims-triage-multijurisdiction",
+    "provenance": "measured_local_replay",
+    "notes": "Deterministic local replay over fixed claim envelopes for cross-route architecture comparison."
+  },
+  "scenarios": [
+    { "name": "normal_claim_day", "claims_per_min": 2400, "concurrency": 2200 },
+    { "name": "weather_event_surge", "claims_per_min": 4600, "concurrency": 4500 },
+    { "name": "fraud_alert_burst", "claims_per_min": 5200, "concurrency": 4900 }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1880,
+      "warm_resume_p95_ms": 660,
+      "throughput_rps": 338,
+      "policy_intercept_rate_pct": 99.1,
+      "session_cost_usd": 0.0114
+    },
+    {
+      "id": "B",
+      "name": "AWS insurance stack",
+      "cold_start_p95_ms": 2050,
+      "warm_resume_p95_ms": 730,
+      "throughput_rps": 309,
+      "policy_intercept_rate_pct": 97.8,
+      "session_cost_usd": 0.0128
+    },
+    {
+      "id": "C",
+      "name": "GCP insurance stack",
+      "cold_start_p95_ms": 2110,
+      "warm_resume_p95_ms": 770,
+      "throughput_rps": 298,
+      "policy_intercept_rate_pct": 98.0,
+      "session_cost_usd": 0.0131
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2690,
+      "warm_resume_p95_ms": 950,
+      "throughput_rps": 264,
+      "policy_intercept_rate_pct": 95.1,
+      "session_cost_usd": 0.0159
+    }
+  ]
+}
