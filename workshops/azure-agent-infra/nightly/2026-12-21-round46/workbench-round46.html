@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 46 Workbench - Regional Blood Bank Allocation Agent</title>
+  <style>
+    body { font-family: Segoe UI, system-ui, sans-serif; margin: 0; background: #0b1220; color: #e6ecff; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { background: #111a2e; border: 1px solid #253457; border-radius: 12px; padding: 16px; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    h2 { font-size: 16px; margin: 0 0 12px; color: #9cc0ff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #253457; padding: 8px; text-align: left; }
+    .kpi { font-size: 28px; font-weight: 700; }
+    input[type=range] { width: 100%; }
+    .muted { color: #9ab0d6; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Enterprise Regional Blood Bank Allocation Workbench (Round 46)</h1>
+    <p class="muted">Synthetic scenario-model comparison for Azure, AWS, GCP, and open-source routes under shortage command orchestration.</p>
+    <div class="grid">
+      <section class="card">
+        <h2>Scenario input</h2>
+        <label>Concurrent disruption cases: <span id="conVal">3180</span></label>
+        <input id="concurrency" type="range" min="1000" max="9000" value="3180" step="100" />
+        <label>Ops events per minute: <span id="opmVal">3520</span></label>
+        <input id="opm" type="range" min="1000" max="9000" value="3520" step="100" />
+      </section>
+      <section class="card">
+        <h2>Projected cost per event (USD)</h2>
+        <div class="kpi" id="costOut">$0.0080</div>
+        <p class="muted" id="routeOut">Route A currently projects the lowest cost in this synthetic envelope; performance coordinates are not measured.</p>
+      </section>
+      <section class="card">
+        <h2>Scenario route summary</h2>
+        <table>
+          <thead><tr><th>Route</th><th>Performance evidence</th><th>Cost baseline</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <section class="card">
+        <h2>Policy guidance</h2>
+        <ul>
+          <li>Treat this result as design-stage synthetic guidance, not production proof.</li>
+          <li>Use Route B/C as transitional options for narrower compliance scope.</li>
+          <li>Avoid Route D when continuous 24x7 compliance operations are not mature.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <script>
+    const data = [
+      { id: "A", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0080, routePenalty: 0.6 },
+      { id: "B", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0089, routePenalty: 0.8 },
+      { id: "C", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0095, routePenalty: 0.9 },
+      { id: "D", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0124, routePenalty: 1.2 }
+    ];
+    const rows = document.getElementById("rows");
+    const sliders = document.querySelectorAll('input[type="range"]');
+    const con = document.getElementById("concurrency") || sliders[0];
+    const opm = document.getElementById("opm") || sliders[1] || sliders[0];
+    const labels = document.querySelectorAll('label span');
+    const conVal = document.getElementById("conVal") || labels[0] || null;
+    const opmVal = document.getElementById("opmVal") || labels[1] || conVal;
+    const costOut = document.getElementById("costOut");
+    const routeOut = document.getElementById("routeOut");
+
+    function renderTable() {
+      rows.innerHTML = data.map(function(d) {
+        return '<tr><td>' + d.id + '</td><td>not_measured</td><td>$' + d.baseCost.toFixed(4) + '</td></tr>';
+      }).join('');
+    }
+
+    function update() {
+      const cc = Number((con && con.value) || 0);
+      const pp = Number((opm && opm.value) || 0);
+      if (conVal) { conVal.textContent = cc.toString(); }
+      if (opmVal) { opmVal.textContent = pp.toString(); }
+      const stress = Math.max(0, (cc - 3500) / 3500) + Math.max(0, (pp - 3800) / 3800);
+      const ranked = data.map(function(d) {
+        return { ...d, score: -(d.baseCost * 1000) - stress * (1.0 + d.routePenalty) };
+      }).sort(function(x, y) { return y.score - x.score; });
+      const best = ranked[0];
+      costOut.textContent = '$' + (best.baseCost * (1 + stress * 0.1)).toFixed(4);
+      routeOut.textContent = 'Route ' + best.id + ' currently projects the lowest cost in this synthetic load envelope; performance coordinates remain not_measured.';
+    }
+
+    renderTable();
+    update();
+    if (con) { con.addEventListener("input", update); }
+    if (opm) { opm.addEventListener("input", update); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 46,
+    "workload_profile": "regional-blood-bank-allocation-command-multiregion",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Synthetic architecture-comparison envelope for regional blood bank allocation command; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "requests_per_min": 1490,
+      "concurrency": 1180
+    },
+    {
+      "name": "queue_backlog",
+      "requests_per_min": 2890,
+      "concurrency": 2440
+    },
+    {
+      "name": "citywide_peak",
+      "requests_per_min": 3470,
+      "concurrency": 3090
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.008,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "B",
+      "name": "AWS blood-bank-allocation stack",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0089,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "C",
+      "name": "GCP blood-bank-allocation stack",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0095,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0124,
+      "performance_evidence": "not_measured"
+    }
+  ]
+}
