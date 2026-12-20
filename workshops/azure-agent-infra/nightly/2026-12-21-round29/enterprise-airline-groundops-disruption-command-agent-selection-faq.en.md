@@ -3,7 +3,7 @@
 ## 1. Executive Summary (business outcome)
 - **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for flight disruption triage, ground-operations coordination, cross-airport orchestration, and audit traceability.  
 - **Operational gates (scenario inputs):** daily event flow `>= 196,000`, peak concurrency `>= 3,200`, cross-airport coordination `>= 5`, critical-chain target `P95 < 3.9s`.  
-- **Cost outcome (3-year):** under this **synthetic scenario input**, Route A estimates about `18%`, `22%`, and `40%` lower risk-adjusted TCO than Route B/C/D.  
+- **Cost outcome (3-year):** under this **synthetic scenario input**, Route A estimates about `17.5676%`, `21.7949%`, and `40.1961%` lower risk-adjusted TCO than Route B/C/D.  
 - **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).  
 
 ## 2. Q&A (architect practical decisions)

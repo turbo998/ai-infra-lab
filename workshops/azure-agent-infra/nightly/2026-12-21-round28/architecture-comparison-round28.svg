@@ -29,19 +29,19 @@
   <text class="t" x="450" y="210">Strong elasticity with layered governance integration</text>
   <text class="t" x="450" y="240">Moderate cross-domain policy effort</text>
   <rect class="mid" x="450" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="462" y="343">TCO 3-year: $6.70M (1.16x)</text>
+  <text class="t" x="462" y="343">TCO 3-year: $6.90M (1.19x)</text>
 
   <rect class="panel" x="820" y="130" width="370" height="790"/>
   <text class="h" x="840" y="170">Route C · GCP</text>
   <text class="t" x="840" y="210">Analytics collaboration with higher policy-loop complexity</text>
   <text class="t" x="840" y="240">Good data collaboration, more governance stitching</text>
   <rect class="mid" x="840" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="852" y="343">TCO 3-year: $7.10M (1.22x)</text>
+  <text class="t" x="852" y="343">TCO 3-year: $7.20M (1.24x)</text>
 
   <rect class="panel" x="1210" y="130" width="350" height="790"/>
   <text class="h" x="1230" y="170">Route D · Open Source</text>
   <text class="t" x="1230" y="210">Flexible custom stack with higher evidence burden</text>
   <text class="t" x="1230" y="240">Highest Day-2 operations and compliance effort</text>
   <rect class="risk" x="1230" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="1242" y="343">TCO 3-year: $9.50M (1.64x)</text>
+  <text class="t" x="1242" y="343">TCO 3-year: $9.60M (1.66x)</text>
 </svg>

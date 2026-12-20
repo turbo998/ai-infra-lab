@@ -3,7 +3,7 @@
 ## 1. Executive Summary (business outcome)
 - **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for emergency triage, bed-operations coordination, cross-campus orchestration, and audit traceability.  
 - **Operational gates (scenario inputs):** daily event flow `>= 210,000`, peak concurrency `>= 3,600`, cross-campus coordination `>= 6`, critical-chain target `P95 < 4.2s`.  
-- **Cost outcome (3-year):** under this **synthetic scenario input**, Route A estimates about `17%`, `20%`, and `37%` lower risk-adjusted TCO than Route B/C/D.  
+- **Cost outcome (3-year):** under this **synthetic scenario input**, Route A estimates about `17.0732%`, `20.0000%`, and `37.0370%` lower risk-adjusted TCO than Route B/C/D.  
 - **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).  
 
 ## 2. Q&A (architect practical decisions)

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 1 Workbench - Customer Support Agent Architecture</title>
   <style>
@@ -26,8 +27,8 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent sessions: <span id="conVal">8000</span></label>
-        <input id="concurrency" type="range" min="1000" max="12000" value="8000" step="100" />
+        <label>Concurrent sessions: <span id="conVal">8600</span></label>
+        <input id="concurrency" type="range" min="1000" max="12000" value="8600" step="100" />
         <label>Requests per minute: <span id="rpmVal">32000</span></label>
         <input id="rpm" type="range" min="5000" max="50000" value="32000" step="500" />
         <div style="margin-top:12px">

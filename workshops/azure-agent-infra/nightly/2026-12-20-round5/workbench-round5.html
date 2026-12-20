@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 5 Workbench - Hospital Capacity Command Agent</title>
   <style>
@@ -25,8 +26,8 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent events: <span id="conVal">6100</span></label>
-        <input id="concurrency" type="range" min="1000" max="8000" value="6100" step="100" />
+        <label>Concurrent events: <span id="conVal">6200</span></label>
+        <input id="concurrency" type="range" min="1000" max="8000" value="6200" step="100" />
         <label>Events per minute: <span id="epmVal">6500</span></label>
         <input id="epm" type="range" min="1000" max="8000" value="6500" step="100" />
       </section>

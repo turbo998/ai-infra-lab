@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 3 Workbench - Insurance Claims Triage Agent</title>
   <style>
@@ -25,8 +26,8 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent claims: <span id="conVal">4700</span></label>
-        <input id="concurrency" type="range" min="1000" max="7000" value="4700" step="100" />
+        <label>Concurrent claims: <span id="conVal">4900</span></label>
+        <input id="concurrency" type="range" min="1000" max="7000" value="4900" step="100" />
         <label>Claims per minute: <span id="cpmVal">5000</span></label>
         <input id="cpm" type="range" min="1000" max="7000" value="5000" step="100" />
       </section>

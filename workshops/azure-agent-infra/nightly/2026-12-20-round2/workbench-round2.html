@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 2 Workbench - KYC Case Triage Agent</title>
   <style>
@@ -25,8 +26,8 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent cases: <span id="conVal">5200</span></label>
-        <input id="concurrency" type="range" min="1000" max="7000" value="5200" step="100" />
+        <label>Concurrent cases: <span id="conVal">5600</span></label>
+        <input id="concurrency" type="range" min="1000" max="7000" value="5600" step="100" />
         <label>Cases per minute: <span id="cpmVal">5600</span></label>
         <input id="cpm" type="range" min="1000" max="7000" value="5600" step="100" />
       </section>

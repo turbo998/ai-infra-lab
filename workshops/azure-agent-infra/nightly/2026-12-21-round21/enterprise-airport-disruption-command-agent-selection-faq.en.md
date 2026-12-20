@@ -70,8 +70,8 @@ flowchart LR
 | Route | Platform and subscriptions | Runtime and elasticity | Compliance and audit | Operations and risk exposure | 3-year total (multiplier) |
 |---|---:|---:|---:|---:|---:|
 | Route A (Azure recommended) | $2.10M | $1.70M | $1.40M | $1.00M | **$6.20M (1.00x)** |
-| Route B (AWS) | $2.40M | $1.90M | $1.60M | $1.30M | **$7.20M (1.16x)** |
-| Route C (GCP) | $2.30M | $2.00M | $1.80M | $1.50M | **$7.60M (1.23x)** |
+| Route B (AWS) | $2.10M | $1.90M | $1.60M | $1.30M | **$6.90M (1.11x)** |
+| Route C (GCP) | $2.10M | $1.90M | $1.60M | $1.30M | **$6.90M (1.11x)** |
 | Route D (open-source self-managed) | $1.70M | $2.90M | $2.30M | $3.10M | **$10.00M (1.61x)** |
 
 Boundary guidance:  

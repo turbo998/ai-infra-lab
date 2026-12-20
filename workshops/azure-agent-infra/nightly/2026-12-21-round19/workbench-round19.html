@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 19 Workbench - Retail Supply Disruption Agent</title>
   <style>
@@ -25,10 +26,10 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent supply disruptions: <span id="conVal">5900</span></label>
-        <input id="concurrency" type="range" min="1000" max="9000" value="3400" step="100" />
-        <label>Supply-disruption events per minute: <span id="opmVal">6100</span></label>
-        <input id="opm" type="range" min="1000" max="9000" value="3400" step="100" />
+        <label>Concurrent supply disruptions: <span id="conVal">3300</span></label>
+        <input id="concurrency" type="range" min="1000" max="9000" value="3300" step="100" />
+        <label>Supply-disruption events per minute: <span id="opmVal">3700</span></label>
+        <input id="opm" type="range" min="1000" max="9000" value="3700" step="100" />
       </section>
       <section class="card">
         <h2>Projected cost per event (USD)</h2>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 15 Workbench - Banking AML Investigation Agent</title>
   <style>
@@ -25,10 +26,10 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent AML incidents: <span id="conVal">5900</span></label>
+        <label>Concurrent AML incidents: <span id="conVal">3900</span></label>
         <input id="concurrency" type="range" min="1000" max="9000" value="3900" step="100" />
-        <label>AML events per minute: <span id="opmVal">6100</span></label>
-        <input id="opm" type="range" min="1000" max="9000" value="3900" step="100" />
+        <label>AML events per minute: <span id="opmVal">4200</span></label>
+        <input id="opm" type="range" min="1000" max="9000" value="4200" step="100" />
       </section>
       <section class="card">
         <h2>Projected cost per event (USD)</h2>
@@ -56,7 +57,7 @@
     const data = [
       { id: "A", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0079, routePenalty: 0.6 },
       { id: "B", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0087, routePenalty: 0.8 },
-      { id: "C", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0090, routePenalty: 0.9 },
+      { id: "C", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.009, routePenalty: 0.9 },
       { id: "D", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0112, routePenalty: 1.2 }
     ];
     const rows = document.getElementById("rows");

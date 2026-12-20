@@ -70,10 +70,10 @@ flowchart LR
 ## 5. Cost/TCO and boundary conditions
 | Route | Platform and subscriptions | Runtime and elasticity | Compliance and audit | Operations and risk exposure | 3-year total (multiplier) |
 |---|---:|---:|---:|---:|---:|
-| Route A (Azure recommended) | $3.40M | $2.90M | $2.20M | $1.70M | **$10.10M (1.00x)** |
-| Route B (AWS) | $3.80M | $3.20M | $2.60M | $2.20M | **$11.60M (1.15x)** |
-| Route C (GCP) | $3.70M | $3.30M | $2.70M | $2.30M | **$11.90M (1.18x)** |
-| Route D (open-source self-managed) | $2.70M | $4.10M | $3.10M | $4.00M | **$13.70M (1.36x)** |
+| Route A (Azure recommended) | $3.40M | $2.90M | $2.20M | $1.70M | **$10.20M (1.00x)** |
+| Route B (AWS) | $3.80M | $3.20M | $2.60M | $2.20M | **$11.80M (1.16x)** |
+| Route C (GCP) | $3.70M | $3.30M | $2.70M | $2.30M | **$12.00M (1.18x)** |
+| Route D (open-source self-managed) | $2.70M | $4.10M | $3.10M | $4.00M | **$13.90M (1.36x)** |
 
 Boundary guidance:
 - This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round7.json for design-stage comparison.

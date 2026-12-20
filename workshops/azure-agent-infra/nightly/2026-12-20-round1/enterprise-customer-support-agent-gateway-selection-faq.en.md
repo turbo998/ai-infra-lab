@@ -3,7 +3,7 @@
 ## 1. Executive Summary (business outcome)
 - **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for integrated customer support, retrieval, and compliance evidence.  
 - **Trigger conditions:** daily requests `>= 1.2M`, concurrent sessions `>= 8,000`, data-sovereignty constraints across `>= 3` jurisdictions, target `P95 < 2.8s`, and auditable evidence retention.  
-- **Primary gain:** unified control-plane governance, isolated data-plane execution, least-privilege identity, and enforceable egress policy; using sealed inputs in `tco-inputs-round1.json`, the computed 3-year cost reduction of Route A vs Route B/C/D is `15.7895%`, `17.9487%`, and `28.8889%`.  
+- **Cost outcome (3-year):** under this **synthetic scenario input**, Route A estimates about `15.7895%`, `17.9487%`, and `28.8889%` lower risk-adjusted TCO than Route B/C/D.  
 
 - **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).
 - **Assumption inputs:** performance, governance, and cost parameters are sealed in `benchmark-data-round1.json` and `tco-inputs-round1.json` for design-stage comparison only.

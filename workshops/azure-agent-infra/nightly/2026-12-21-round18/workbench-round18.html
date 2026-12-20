@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Round 18 Workbench - Telecom Outage Agent</title>
   <style>
@@ -25,10 +26,10 @@
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent outage incidents: <span id="conVal">5900</span></label>
-        <input id="concurrency" type="range" min="1000" max="9000" value="3600" step="100" />
-        <label>Outage events per minute: <span id="opmVal">6100</span></label>
-        <input id="opm" type="range" min="1000" max="9000" value="3600" step="100" />
+        <label>Concurrent outage incidents: <span id="conVal">3700</span></label>
+        <input id="concurrency" type="range" min="1000" max="9000" value="3700" step="100" />
+        <label>Outage events per minute: <span id="opmVal">3900</span></label>
+        <input id="opm" type="range" min="1000" max="9000" value="3900" step="100" />
       </section>
       <section class="card">
         <h2>Projected cost per event (USD)</h2>
@@ -57,7 +58,7 @@
       { id: "A", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0076, routePenalty: 0.6 },
       { id: "B", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0084, routePenalty: 0.8 },
       { id: "C", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0088, routePenalty: 0.9 },
-      { id: "D", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.0110, routePenalty: 1.2 }
+      { id: "D", cold: null, warm: null, tps: null, intercept: null, baseCost: 0.011, routePenalty: 1.2 }
     ];
     const rows = document.getElementById("rows");
     const con = document.getElementById("concurrency");

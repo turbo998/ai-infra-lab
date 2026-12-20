@@ -22,27 +22,27 @@
   <text class="t" x="60" y="240">Unified identity and policy ring governance</text>
   <text class="t" x="60" y="270">Balanced latency, governance, and evidence retention</text>
   <rect class="ok" x="60" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="72" y="343">TCO 3-year: $10.10M (1.00x)</text>
+  <text class="t" x="72" y="343">TCO 3-year: $10.20M (1.00x)</text>
 
   <rect class="panel" x="430" y="130" width="370" height="790"/>
   <text class="h" x="450" y="170">Route B · AWS</text>
   <text class="t" x="450" y="210">Strong elasticity with layered governance integration</text>
   <text class="t" x="450" y="240">Moderate cross-domain policy effort</text>
   <rect class="mid" x="450" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="462" y="343">TCO 3-year: $11.60M (1.15x)</text>
+  <text class="t" x="462" y="343">TCO 3-year: $11.80M (1.16x)</text>
 
   <rect class="panel" x="820" y="130" width="370" height="790"/>
   <text class="h" x="840" y="170">Route C · GCP</text>
   <text class="t" x="840" y="210">Analytics collaboration with higher policy-loop complexity</text>
   <text class="t" x="840" y="240">Good data collaboration, more governance stitching</text>
   <rect class="mid" x="840" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="852" y="343">TCO 3-year: $11.90M (1.18x)</text>
+  <text class="t" x="852" y="343">TCO 3-year: $12.00M (1.18x)</text>
 
   <rect class="panel" x="1210" y="130" width="350" height="790"/>
   <text class="h" x="1230" y="170">Route D · Open Source</text>
   <text class="t" x="1230" y="210">Flexible custom stack with higher evidence burden</text>
   <text class="t" x="1230" y="240">Highest Day-2 operations and compliance effort</text>
   <rect class="risk" x="1230" y="320" width="290" height="34" rx="8"/>
-  <text class="t" x="1242" y="343">TCO 3-year: $13.70M (1.36x)</text>
+  <text class="t" x="1242" y="343">TCO 3-year: $13.90M (1.36x)</text>
 </svg>
 

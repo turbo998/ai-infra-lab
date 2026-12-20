@@ -3,7 +3,7 @@
 ## 1. Executive Summary（业务结论）
 - **候选基线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于船期异常处置、堆场调度联动、跨码头协同与审计追踪。  
 - **业务门槛（情景输入）**：日事件流 `>= 188,000`、峰值并发 `>= 3,100`、跨码头协同 `>= 5`、关键链路目标 `P95 < 4.0s`。  
-- **成本结论（3 年）**：在本轮 **synthetic 场景输入** 下，Route A 相对 Route B/C/D 的风险调整后 TCO 低约 `16%`、`20%`、`36%`。  
+- **成本结论（3 年）**：在本轮 **synthetic 场景输入** 下，Route A 相对 Route B/C/D 的风险调整后 TCO 低约 `15.7895%`、`20.0000%`、`36.0000%`。  
 - **证据标签**：`synthetic_scenario_model`（非生产实测，不能替代真实云压测与财务结算）。  
 
 ## 2. Q&A（架构师常见问题）

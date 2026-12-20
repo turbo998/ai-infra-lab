@@ -3,7 +3,7 @@
 ## 1. Executive Summary（业务结论）
 - **候选基线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于跨区域客户支持、知识检索与合规审计一体化落地。  
 - **业务触发条件**：日请求量 `>= 1.2M`、并发会话 `>= 8,000`、多区域数据主权约束 `>= 3` 法域、需要 `P95 < 2.8s` 响应且必须保留可追溯证据链。  
-- **关键收益**：控制平面统一、数据平面隔离、身份权限最小化、出站策略可审计；按 `tco-inputs-round1.json` 的封存输入自动计算，Route A 相对 Route B/C/D 的三年总成本降幅分别为 `15.7895%`、`17.9487%`、`28.8889%`。  
+- **成本结论（3 年）**：在本轮 **synthetic 场景输入** 下，Route A 相对 Route B/C/D 的风险调整后 TCO 低约 `15.7895%`、`17.9487%`、`28.8889%`。  
 
 - **证据标签**：`synthetic_scenario_model`（非生产实测，不能替代真实云压测与财务结算）。
 - **假设输入**：性能、治理与成本参数来自 `benchmark-data-round1.json` 与 `tco-inputs-round1.json`，仅用于方案比选预研。
