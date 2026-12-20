@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 30,
+    "workload_profile": "hospital-command-center-multiregion",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Synthetic architecture-comparison envelope; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
+  },
+  "scenarios": [
+    {
+      "name": "normal_intake",
+      "events_per_min": 1860,
+      "concurrency": 1650
+    },
+    {
+      "name": "local_surge",
+      "events_per_min": 3520,
+      "concurrency": 3180
+    },
+    {
+      "name": "regional_overflow",
+      "events_per_min": 3850,
+      "concurrency": 3600
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0076,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "B",
+      "name": "AWS healthcare-agent stack",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0084,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "C",
+      "name": "GCP healthcare-agent stack",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0088,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0115,
+      "performance_evidence": "not_measured"
+    }
+  ]
+}

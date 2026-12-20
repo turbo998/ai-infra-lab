@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 30,
+    "classification": "synthetic_assumption_baseline",
+    "currency": "USD",
+    "horizon_years": 3
+  },
+  "workload_assumptions": {
+    "daily_events": 210000,
+    "peak_concurrency": 3600,
+    "cross_region_count": 6,
+    "p95_target_ms": 4200
+  },
+  "cost_buckets": [
+    "platform_and_subscriptions",
+    "runtime_and_elasticity",
+    "compliance_and_audit",
+    "operations_and_risk_exposure"
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure baseline",
+      "platform_and_subscriptions_musd": 2.4,
+      "runtime_and_elasticity_musd": 1.9,
+      "compliance_and_audit_musd": 1.3,
+      "operations_and_risk_exposure_musd": 1.2
+    },
+    {
+      "id": "B",
+      "name": "AWS baseline",
+      "platform_and_subscriptions_musd": 2.8,
+      "runtime_and_elasticity_musd": 2.1,
+      "compliance_and_audit_musd": 1.6,
+      "operations_and_risk_exposure_musd": 1.7
+    },
+    {
+      "id": "C",
+      "name": "GCP baseline",
+      "platform_and_subscriptions_musd": 2.7,
+      "runtime_and_elasticity_musd": 2.2,
+      "compliance_and_audit_musd": 1.7,
+      "operations_and_risk_exposure_musd": 1.9
+    },
+    {
+      "id": "D",
+      "name": "Open-source baseline",
+      "platform_and_subscriptions_musd": 2.0,
+      "runtime_and_elasticity_musd": 3.4,
+      "compliance_and_audit_musd": 2.5,
+      "operations_and_risk_exposure_musd": 2.9
+    }
+  ],
+  "disclaimer": "Synthetic planning assumptions only. This file is not billing evidence and must be replaced with measured cloud and finance data during production readiness."
+}
