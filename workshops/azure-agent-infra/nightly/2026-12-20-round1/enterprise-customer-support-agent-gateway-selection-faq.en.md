@@ -25,7 +25,7 @@
 **A5:** Customer-support agents commonly call CRM, ticketing, order, and payment tools; without hard controls, overreach and leakage risks grow quickly. Gateway-level allowlists, protocol constraints, rate quotas, and output redaction block violations early and preserve policy evidence. Whether to enforce strict gateway-first controls should be decided by compliance tier, data classification, and on-call maturity.  
 
 **Q6:** What is the practical difference versus AWS, GCP, and open-source routes?  
-**A6:** Azure’s advantage is governance consistency across identity, policy, telemetry, and evidence. AWS can match specific single-region throughput targets but often needs more cross-domain governance assembly. GCP can be strong in analytics-adjacent workflows, yet policy back-propagation is usually more complex. Open-source routes offer flexibility but carry materially higher Day-2 operations and compliance proof burden. For `P95 < 2.8s`, `>= 365`-day evidence retention, and `3`-jurisdiction compliance, Route A is generally the most controllable operating point in this synthetic envelope and not a production superiority claim.  
+**A6:** Azure’s advantage is governance consistency across identity, policy, telemetry, and evidence. AWS offers strong elasticity but often needs more cross-domain governance assembly. GCP can be strong in analytics-adjacent workflows, yet policy back-propagation is usually more complex. Open-source routes offer flexibility but carry materially higher Day-2 operations and compliance proof burden. When the main objective is consistent multi-jurisdiction governance, auditable evidence closure, and repeatable cross-system orchestration, Route A is often easier to operationalize in this synthetic envelope; this remains a synthetic planning conclusion, not a production superiority claim.  
 
 ## 3. Mermaid end-to-end architecture (control plane, data plane, identity, observability, egress)
 ```mermaid
@@ -79,7 +79,7 @@ flowchart LR
 Boundary guidance:  
 - This document is a synthetic estimate baseline only; inputs are sealed in `tco-inputs-round1.json` for design-stage comparison.  
 - If daily demand remains below `150k` with a single compliance zone, Route B or C can be acceptable for fast initial rollout.  
-- Once operations move into multi-jurisdiction governance with strict audit evidence, Route A typically gains measurable operating advantage within `6-9` months.  
+- Once operations move into multi-jurisdiction governance with strict audit evidence, Route A is typically easier to operationalize with consistent policy and audit closure.  
 - Teams without stable `24x7` platform operations capacity should avoid Route D for regulated customer-support workflows because labor and audit burdens usually erase initial cost optimism.  
 
 ## 6. Checklist (go-live readiness)
