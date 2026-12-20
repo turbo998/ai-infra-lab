@@ -3,13 +3,25 @@
     "shift_date_bjt": "2026-12-20",
     "round": 5,
     "workload_profile": "hospital-capacity-command-multicampus",
-    "provenance": "measured_local_replay",
-    "notes": "Deterministic local replay over fixed hospital-capacity envelopes for cross-route architecture comparison."
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
   },
   "scenarios": [
-    { "name": "normal_shift_load", "events_per_min": 3100, "concurrency": 2800 },
-    { "name": "er_surge", "events_per_min": 5900, "concurrency": 5600 },
-    { "name": "regional_transfer_peak", "events_per_min": 6600, "concurrency": 6200 }
+    {
+      "name": "normal_shift_load",
+      "events_per_min": 3100,
+      "concurrency": 2800
+    },
+    {
+      "name": "er_surge",
+      "events_per_min": 5900,
+      "concurrency": 5600
+    },
+    {
+      "name": "regional_transfer_peak",
+      "events_per_min": 6600,
+      "concurrency": 6200
+    }
   ],
   "routes": [
     {

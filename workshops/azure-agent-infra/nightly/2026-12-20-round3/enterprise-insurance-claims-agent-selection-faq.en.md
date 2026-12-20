@@ -1,9 +1,11 @@
 # Enterprise Insurance Claims-Triage Agent Platform Selection FAQ (Round 3)
 
 ## 1. Executive Summary (business outcome)
-- **Recommended route (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for claims triage, evidence retrieval, human-review coordination, and audit retention.  
+- **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for claims triage, evidence retrieval, human-review coordination, and audit retention.  
 - **Operational gates:** daily claims `>= 210,000`, peak concurrency `>= 4,800`, compliance across `>= 3` jurisdictions, high-risk claim target `P95 < 3.0s`.  
 - **Outcome:** with unified control-plane governance and regional data-plane isolation, three-year risk-adjusted TCO is `14%` to `33%` lower than alternatives.  
+
+- **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).
 
 ## 2. Q&A (architect practical decisions)
 **Q1:** Why is control-plane governance the first requirement for claims-triage agents?  
@@ -22,7 +24,7 @@
 **A5:** Claims data includes personal identity, medical invoices, repair records, and third-party investigation artifacts. Without centralized egress constraints, leakage risk rises materially. APIM-level allowlists, quota controls, redaction, and evidence retention can sustain about `99.1%` interception of non-compliant outbound attempts at roughly `48ms` overhead.  
 
 **Q6:** What materially differentiates Azure from AWS, GCP, and open-source routes in this domain?  
-**A6:** Azure’s strongest advantage is governance consistency across identity, policy, telemetry, and evidence retention. AWS remains robust on elasticity but often needs more cross-domain governance assembly. GCP can be strong in analytics collaboration while requiring additional policy back-propagation design. Open-source routes maximize flexibility but increase Day-2 operations and compliance-proof burden. For `>= 3` jurisdictions and `P95 < 3.0s`, Route A is generally the most controllable operating point.  
+**A6:** Azure’s strongest advantage is governance consistency across identity, policy, telemetry, and evidence retention. AWS remains robust on elasticity but often needs more cross-domain governance assembly. GCP can be strong in analytics collaboration while requiring additional policy back-propagation design. Open-source routes maximize flexibility but increase Day-2 operations and compliance-proof burden. For `>= 3` jurisdictions and `P95 < 3.0s`, Route A is generally the most controllable operating point in this synthetic envelope and not a production superiority claim.  
 
 ## 3. Mermaid end-to-end architecture (control plane, data plane, identity, observability, egress)
 ```mermaid
@@ -73,7 +75,9 @@ flowchart LR
 | Route C (GCP) | $3.30M | $3.10M | $2.50M | $2.00M | **$10.90M (1.16x)** |
 | Route D (open-source self-managed) | $2.20M | $3.70M | $3.00M | $3.60M | **$12.50M (1.33x)** |
 
-Boundary guidance:  
+Boundary guidance:
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round3.json for design-stage comparison.
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round3.json for design-stage comparison.  
 - Route B/C can be acceptable for short-lived, low-audit, single-jurisdiction operations.  
 - Under stricter multi-jurisdiction compliance and audit demands, Route A typically gains measurable operating advantage within `2` to `3` quarters.  
 - Without mature `24x7` operations, Route D is usually not suitable for regulated claims production.  

@@ -1,9 +1,11 @@
 # 企业电信故障分诊 Agent 平台选型 FAQ（Round 4）
 
 ## 1. Executive Summary（业务结论）
-- **推荐路线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于电信故障分诊、跨域知识检索与应急协同。  
+- **候选基线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于电信故障分诊、跨域知识检索与应急协同。  
 - **业务门槛**：日工单 `>= 480,000`、峰值并发 `>= 9,500`、跨区域运营 `>= 5`、关键告警 `P95 < 2.6s`。  
 - **价值摘要**：在控制平面统一和数据平面区域化前提下，三年风险调整后 TCO 对比替代路线可节约 `17%` 到 `39%`。  
+
+- **证据标签**：`synthetic_scenario_model`（非生产实测，不能替代真实云压测与财务结算）。
 
 ## 2. Q&A（架构师常见问题）
 **Q1:** 为什么电信分诊 Agent 必须优先建设控制平面？  

@@ -21,7 +21,7 @@
 <body>
   <div class="wrap">
     <h1>Enterprise Insurance Claims-Triage Workbench (Round 3)</h1>
-    <p class="muted">Measured local replay comparison for Azure, AWS, GCP, and open-source routes under regulated insurance claims operations.</p>
+    <p class="muted">Synthetic scenario-model comparison for Azure, AWS, GCP, and open-source routes under regulated insurance claims operations.</p>
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
@@ -33,10 +33,10 @@
       <section class="card">
         <h2>Projected cost per claim (USD)</h2>
         <div class="kpi" id="costOut">$0.0114</div>
-        <p class="muted" id="routeOut">Route A recommended for current claims envelope.</p>
+        <p class="muted" id="routeOut">Route A currently scores highest in this synthetic claims envelope.</p>
       </section>
       <section class="card">
-        <h2>Measured route summary</h2>
+        <h2>Scenario route summary</h2>
         <table>
           <thead><tr><th>Route</th><th>Cold P95</th><th>Warm P95</th><th>Throughput</th><th>Intercept</th></tr></thead>
           <tbody id="rows"></tbody>

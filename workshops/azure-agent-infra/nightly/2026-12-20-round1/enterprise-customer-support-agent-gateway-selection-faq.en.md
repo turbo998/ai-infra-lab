@@ -1,9 +1,11 @@
 # Enterprise Multi-Region Customer Support Agent Gateway Selection FAQ (Round 1)
 
 ## 1. Executive Summary (business outcome)
-- **Recommended route (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for integrated customer support, retrieval, and compliance evidence.  
+- **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for integrated customer support, retrieval, and compliance evidence.  
 - **Trigger conditions:** daily requests `>= 1.2M`, concurrent sessions `>= 8,000`, data-sovereignty constraints across `>= 3` jurisdictions, target `P95 < 2.8s`, and auditable evidence retention.  
 - **Primary gain:** unified control-plane governance, isolated data-plane execution, least-privilege identity, and enforceable egress policy; three-year risk-adjusted TCO savings of `19%` to `41%` versus alternatives.  
+
+- **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).
 
 ## 2. Q&A (architect practical decisions)
 **Q1:** Why separate control plane and data plane instead of one integrated deployment?  
@@ -22,7 +24,7 @@
 **A5:** Customer-support agents commonly call CRM, ticketing, order, and payment tools; without hard controls, overreach and leakage risks grow quickly. Gateway-level allowlists, protocol constraints, rate quotas, and output redaction block violations early and preserve policy evidence. Under equivalent traffic, enforced egress policy can reach `99.2%` interception of non-compliant attempts with roughly `45ms` added latency.  
 
 **Q6:** What is the practical difference versus AWS, GCP, and open-source routes?  
-**A6:** Azure’s advantage is governance consistency across identity, policy, telemetry, and evidence. AWS can match specific single-region throughput targets but often needs more cross-domain governance assembly. GCP can be strong in analytics-adjacent workflows, yet policy back-propagation is usually more complex. Open-source routes offer flexibility but carry materially higher Day-2 operations and compliance proof burden. For `P95 < 2.8s`, `>= 365`-day evidence retention, and `3`-jurisdiction compliance, Route A is generally the most controllable operating point.  
+**A6:** Azure’s advantage is governance consistency across identity, policy, telemetry, and evidence. AWS can match specific single-region throughput targets but often needs more cross-domain governance assembly. GCP can be strong in analytics-adjacent workflows, yet policy back-propagation is usually more complex. Open-source routes offer flexibility but carry materially higher Day-2 operations and compliance proof burden. For `P95 < 2.8s`, `>= 365`-day evidence retention, and `3`-jurisdiction compliance, Route A is generally the most controllable operating point in this synthetic envelope and not a production superiority claim.  
 
 ## 3. Mermaid end-to-end architecture (control plane, data plane, identity, observability, egress)
 ```mermaid
@@ -73,7 +75,9 @@ flowchart LR
 | Route C (GCP) | $3.20M | $4.00M | $2.40M | $2.10M | **$11.70M (1.22x)** |
 | Route D (open-source self-managed) | $2.10M | $4.60M | $2.90M | $3.90M | **$13.50M (1.41x)** |
 
-Boundary guidance:  
+Boundary guidance:
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round1.json for design-stage comparison.
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round1.json for design-stage comparison.  
 - If daily demand remains below `150k` with a single compliance zone, Route B or C can be acceptable for fast initial rollout.  
 - Once operations move into multi-jurisdiction governance with strict audit evidence, Route A typically gains measurable operating advantage within `6-9` months.  
 - Teams without stable `24x7` platform operations capacity should avoid Route D for regulated customer-support workflows because labor and audit burdens usually erase initial cost optimism.  

@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 9,
+    "workload_profile": "water-utility-leak-response-multiplant",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "events_per_min": 3600,
+      "concurrency": 3100
+    },
+    {
+      "name": "storm_backlog",
+      "events_per_min": 6100,
+      "concurrency": 5500
+    },
+    {
+      "name": "regional_peak",
+      "events_per_min": 6700,
+      "concurrency": 6200
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1690,
+      "warm_resume_p95_ms": 560,
+      "throughput_rps": 804,
+      "policy_intercept_rate_pct": 99.1,
+      "session_cost_usd": 0.0091
+    },
+    {
+      "id": "B",
+      "name": "AWS leak-response stack",
+      "cold_start_p95_ms": 1900,
+      "warm_resume_p95_ms": 650,
+      "throughput_rps": 739,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.0105
+    },
+    {
+      "id": "C",
+      "name": "GCP leak-response stack",
+      "cold_start_p95_ms": 1950,
+      "warm_resume_p95_ms": 680,
+      "throughput_rps": 721,
+      "policy_intercept_rate_pct": 98.0,
+      "session_cost_usd": 0.0109
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2480,
+      "warm_resume_p95_ms": 870,
+      "throughput_rps": 662,
+      "policy_intercept_rate_pct": 95.4,
+      "session_cost_usd": 0.0136
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 # Enterprise Hospital Capacity-Command Agent Platform Selection FAQ (Round 5)
 
 ## 1. Executive Summary (business outcome)
-- **Recommended route (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for hospital capacity orchestration, emergency triage, cross-system coordination, and audit traceability.  
+- **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for hospital capacity orchestration, emergency triage, cross-system coordination, and audit traceability.  
 - **Operational gates:** daily event flow `>= 260,000`, peak concurrency `>= 6,200`, cross-campus coordination `>= 4` zones, critical dispatch target `P95 < 2.9s`.  
 - **Outcome:** with unified control-plane governance and regionalized data-plane execution, three-year risk-adjusted TCO is `15%` to `35%` lower than alternatives.  
+
+- **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).
 
 ## 2. Q&A (architect practical decisions)
 **Q1:** Why should hospital capacity-command agents prioritize control-plane governance first?  
@@ -22,7 +24,7 @@
 **A5:** Healthcare workflows touch patient privacy, clinical records, capacity plans, and external service APIs; deferred controls increase breach risk during surge operations. APIM-level allowlists, quota controls, redaction, and evidence retention can sustain about `99.3%` interception of non-compliant outbound attempts with around `46ms` overhead.  
 
 **Q6:** What materially differentiates Azure from AWS, GCP, and open-source routes here?  
-**A6:** Azure’s strongest advantage is governance consistency across identity, policy, telemetry, and evidence chain. AWS offers strong elasticity but often with higher cross-domain governance assembly cost. GCP can be strong in data collaboration while needing more policy feedback design. Open-source routes maximize flexibility but increase Day-2 operations and compliance-proof burden. For `P95 < 2.9s` and multi-campus compliance, Route A is generally the most controllable operating point.  
+**A6:** Azure’s strongest advantage is governance consistency across identity, policy, telemetry, and evidence chain. AWS offers strong elasticity but often with higher cross-domain governance assembly cost. GCP can be strong in data collaboration while needing more policy feedback design. Open-source routes maximize flexibility but increase Day-2 operations and compliance-proof burden. For `P95 < 2.9s` and multi-campus compliance, Route A is generally the most controllable operating point in this synthetic envelope and not a production superiority claim.  
 
 ## 3. Mermaid end-to-end architecture (control plane, data plane, identity, observability, egress)
 ```mermaid
@@ -73,7 +75,9 @@ flowchart LR
 | Route C (GCP) | $3.50M | $3.20M | $2.80M | $2.10M | **$11.60M (1.17x)** |
 | Route D (open-source self-managed) | $2.50M | $3.90M | $3.20M | $3.80M | **$13.40M (1.35x)** |
 
-Boundary guidance:  
+Boundary guidance:
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round5.json for design-stage comparison.
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round5.json for design-stage comparison.  
 - Route B/C can be acceptable for short-lived, low-audit, single-campus operations.  
 - Under stricter multi-campus compliance and orchestration demands, Route A typically gains measurable operating advantage within `2` to `3` quarters.  
 - Without mature `24x7` operations, Route D is usually not suitable for regulated healthcare orchestration.  

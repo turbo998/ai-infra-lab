@@ -1,9 +1,11 @@
 # 企业机场地面运行指挥 Agent 平台选型 FAQ（Round 6）
 
 ## 1. Executive Summary（业务结论）
-- **推荐路线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于机位调度、地服协同、放行决策与审计追踪。  
+- **候选基线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于机位调度、地服协同、放行决策与审计追踪。  
 - **业务门槛**：日事件流 `>= 340,000`、峰值并发 `>= 7,400`、多航站区协同 `>= 4`、关键链路 `P95 < 2.7s`。  
 - **价值摘要**：在控制平面统一治理与数据平面区域隔离前提下，三年风险调整后 TCO 对比替代路线可节约 `16%` 到 `36%`。  
+
+- **证据标签**：`synthetic_scenario_model`（非生产实测，不能替代真实云压测与财务结算）。
 
 ## 2. Q&A（架构师常见问题）
 **Q1:** 机场地面运行 Agent 为什么必须优先建设控制平面？  

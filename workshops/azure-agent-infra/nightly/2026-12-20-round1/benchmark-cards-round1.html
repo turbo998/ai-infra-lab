@@ -22,8 +22,8 @@
   <div class="deck">
     <section class="card">
       <h2>1 / 7 · HANDS-ON · 客户支持 Agent 平台</h2>
-      <h1>Route A 在并发与治理双目标下保持最佳综合得分</h1>
-      <p>测量来源：<code>benchmark-data-round1.json</code>（本地重放测量）。样本场景覆盖稳态流量、营销峰值、故障突发三类负载。</p>
+      <h1>Route A 在并发与治理双目标下在 synthetic 输入下综合得分领先</h1>
+      <p>测量来源：<code>benchmark-data-round1.json</code>（synthetic 场景建模）。样本场景覆盖稳态流量、营销峰值、故障突发三类负载。</p>
       <ul>
         <li>峰值并发：8,600</li>
         <li>吞吐上限：682 rps（Route A）</li>
@@ -55,7 +55,7 @@
       <h2>4 / 7 · UNDER THE HOOD</h2>
       <h1>协议与评分采用固定输入窗口与同构场景重放</h1>
       <p>输入包含并发、请求速率、策略命中、会话成本；输出按统一函数生成综合分，避免手工坐标漂移。</p>
-      <p>数据标签：<strong>measured_local_replay</strong>。</p>
+      <p>数据标签：<strong>synthetic_scenario_model</strong>。</p>
     </section>
     <section class="card">
       <h2>5 / 7 · ROBUSTNESS CHECK</h2>

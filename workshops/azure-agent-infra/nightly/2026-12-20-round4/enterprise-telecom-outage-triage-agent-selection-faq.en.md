@@ -1,9 +1,11 @@
 # Enterprise Telecom Outage-Triage Agent Platform Selection FAQ (Round 4)
 
 ## 1. Executive Summary (business outcome)
-- **Recommended route (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for outage triage, cross-domain retrieval, and incident-response coordination.  
+- **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor` for outage triage, cross-domain retrieval, and incident-response coordination.  
 - **Operational gates:** daily tickets `>= 480,000`, peak concurrency `>= 9,500`, operations across `>= 5` regions, critical alert target `P95 < 2.6s`.  
 - **Outcome:** with unified control-plane governance and regionalized data-plane execution, three-year risk-adjusted TCO is `17%` to `39%` lower than alternatives.  
+
+- **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).
 
 ## 2. Q&A (architect practical decisions)
 **Q1:** Why is control-plane governance mandatory for telecom outage agents?  
@@ -22,7 +24,7 @@
 **A5:** Outage workflows touch topology maps, configuration states, customer-sensitive data, and third-party network tools. During incident pressure, deferred controls increase leakage risk. Gateway-level allowlists, quota, redaction, and evidence retention can sustain about `99.0%` interception of non-compliant outbound attempts with around `42ms` overhead.  
 
 **Q6:** What materially differentiates Azure from AWS, GCP, and open-source routes here?  
-**A6:** Azure’s strongest advantage is governance consistency across identity, policy, telemetry, and evidence chain. AWS offers strong elasticity but often with higher cross-domain governance assembly cost. GCP can be strong in data analysis collaboration while needing more policy feedback design. Open-source routes maximize flexibility but increase Day-2 operations and compliance-proof burden. For `P95 < 2.6s` and multi-region compliance, Route A is generally the most controllable operating point.  
+**A6:** Azure’s strongest advantage is governance consistency across identity, policy, telemetry, and evidence chain. AWS offers strong elasticity but often with higher cross-domain governance assembly cost. GCP can be strong in data analysis collaboration while needing more policy feedback design. Open-source routes maximize flexibility but increase Day-2 operations and compliance-proof burden. For `P95 < 2.6s` and multi-region compliance, Route A is generally the most controllable operating point in this synthetic envelope and not a production superiority claim.  
 
 ## 3. Mermaid end-to-end architecture (control plane, data plane, identity, observability, egress)
 ```mermaid
@@ -73,7 +75,9 @@ flowchart LR
 | Route C (GCP) | $3.90M | $3.50M | $2.70M | $2.40M | **$12.50M (1.17x)** |
 | Route D (open-source self-managed) | $2.80M | $4.40M | $3.20M | $4.10M | **$14.50M (1.36x)** |
 
-Boundary guidance:  
+Boundary guidance:
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round4.json for design-stage comparison.
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round4.json for design-stage comparison.  
 - Route B/C can be acceptable for short-lived, low-audit, single-region operations.  
 - Under stricter multi-region compliance and incident-governance demands, Route A typically gains measurable operating advantage within `2` to `3` quarters.  
 - Without mature `24x7` operations, Route D is usually not suitable for regulated outage production.  

@@ -18,7 +18,7 @@
 </head>
 <body>
   <div class="deck">
-    <section class="card"><h2>1 / 7 · HANDS-ON · 机场地面运行平台</h2><h1>Route A 在机场高并发场景下综合最优</h1><p>来源：benchmark-data-round6.json（measured_local_replay）。</p></section>
+    <section class="card"><h2>1 / 7 · HANDS-ON · 机场地面运行平台</h2><h1>Route A 在机场高并发场景下综合最优</h1><p>来源：benchmark-data-round6.json（synthetic_scenario_model）。</p></section>
     <section class="card"><h2>2 / 7 · SCENARIO: turnaround_peak</h2><h1>多航站地面波峰下 Route A 仍满足阈值</h1><p>Cold P95: 1740ms，Warm P95: 580ms，拦截率 99.2%。</p></section>
     <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>四条路线基准对比</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>1820</td><td>640</td><td>402</td><td>$0.0094</td></tr><tr><td>B</td><td>2010</td><td>720</td><td>369</td><td>$0.0109</td></tr><tr><td>C</td><td>2070</td><td>750</td><td>356</td><td>$0.0112</td></tr><tr><td>D</td><td>2640 ✕</td><td>920 ✕</td><td>319</td><td>$0.0141</td></tr></table></section>
     <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>固定负载包 + 同构回放，避免手工坐标漂移</h1><p>指标覆盖时延、吞吐、拦截率、单事件成本，使用统一评分函数。</p></section>

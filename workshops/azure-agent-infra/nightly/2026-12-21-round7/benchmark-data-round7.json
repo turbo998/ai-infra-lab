@@ -3,8 +3,8 @@
     "shift_date_bjt": "2026-12-21",
     "round": 7,
     "workload_profile": "port-logistics-dispatch-multiterminal",
-    "provenance": "measured_local_replay",
-    "notes": "Deterministic local replay over fixed port logistics envelopes for cross-route architecture comparison."
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
   },
   "scenarios": [
     {

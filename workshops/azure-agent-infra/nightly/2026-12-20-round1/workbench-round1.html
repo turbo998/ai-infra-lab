@@ -39,10 +39,10 @@
       <section class="card">
         <h2>Estimated session cost (USD)</h2>
         <div class="kpi" id="costOut">$0.0086</div>
-        <p class="muted" id="routeOut">Route A recommended for current workload profile.</p>
+        <p class="muted" id="routeOut">Route A currently scores highest in this synthetic workload profile.</p>
       </section>
       <section class="card">
-        <h2>Measured benchmark summary</h2>
+        <h2>Scenario benchmark summary</h2>
         <table>
           <thead>
             <tr><th>Route</th><th>Cold P95</th><th>Warm P95</th><th>Throughput</th><th>Policy intercept</th></tr>
@@ -53,7 +53,7 @@
       <section class="card">
         <h2>Decision guidance</h2>
         <ul>
-          <li>If compliance evidence and egress governance are hard requirements, prioritize Route A.</li>
+          <li>Treat this result as design-stage synthetic guidance, not production proof.</li>
           <li>If single-region speed-to-market dominates and governance scope is narrower, Route B/C can be transitional paths.</li>
           <li>Avoid Route D for regulated workloads without mature 24x7 platform operations.</li>
         </ul>
@@ -92,7 +92,7 @@
       const best = ranked[0];
       const projected = best.baseCost * (1 + stress * 0.12);
       costOut.textContent = `$${projected.toFixed(4)}`;
-      routeOut.textContent = `Route ${best.id} recommended under current load envelope.`;
+      routeOut.textContent = `Route ${best.id} currently scores highest in this synthetic load envelope.`;
     }
 
     renderTable();

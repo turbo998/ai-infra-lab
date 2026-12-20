@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "round": 3,
+    "classification": "synthetic_assumption_baseline",
+    "currency": "USD",
+    "horizon_years": 3
+  },
+  "source_faq_en": "enterprise-insurance-claims-agent-selection-faq.en.md",
+  "routes": [
+    {
+      "id": "A",
+      "platform_and_subscriptions_musd": 3.1,
+      "runtime_and_elasticity_musd": 2.7,
+      "compliance_and_audit_musd": 2.1,
+      "operations_and_risk_exposure_musd": 1.5,
+      "total_musd": 9.4,
+      "multiplier": "1.00x"
+    },
+    {
+      "id": "B",
+      "platform_and_subscriptions_musd": 3.4,
+      "runtime_and_elasticity_musd": 3.0,
+      "compliance_and_audit_musd": 2.4,
+      "operations_and_risk_exposure_musd": 1.9,
+      "total_musd": 10.7,
+      "multiplier": "1.14x"
+    },
+    {
+      "id": "C",
+      "platform_and_subscriptions_musd": 3.3,
+      "runtime_and_elasticity_musd": 3.1,
+      "compliance_and_audit_musd": 2.5,
+      "operations_and_risk_exposure_musd": 2.0,
+      "total_musd": 10.9,
+      "multiplier": "1.16x"
+    },
+    {
+      "id": "D",
+      "platform_and_subscriptions_musd": 2.2,
+      "runtime_and_elasticity_musd": 3.7,
+      "compliance_and_audit_musd": 3.0,
+      "operations_and_risk_exposure_musd": 3.6,
+      "total_musd": 12.5,
+      "multiplier": "1.33x"
+    }
+  ],
+  "disclaimer": "Synthetic planning assumptions only. This file is not billing evidence and must be replaced with measured cloud and finance data during production readiness."
+}

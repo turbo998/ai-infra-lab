@@ -3,13 +3,25 @@
     "shift_date_bjt": "2026-12-21",
     "round": 6,
     "workload_profile": "airport-ground-operations-multiterminal",
-    "provenance": "measured_local_replay",
-    "notes": "Deterministic local replay over fixed airport ground-operation envelopes for cross-route architecture comparison."
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
   },
   "scenarios": [
-    { "name": "normal_turnaround", "events_per_min": 4200, "concurrency": 3600 },
-    { "name": "weather_disruption", "events_per_min": 6900, "concurrency": 6400 },
-    { "name": "turnaround_peak", "events_per_min": 7600, "concurrency": 7300 }
+    {
+      "name": "normal_turnaround",
+      "events_per_min": 4200,
+      "concurrency": 3600
+    },
+    {
+      "name": "weather_disruption",
+      "events_per_min": 6900,
+      "concurrency": 6400
+    },
+    {
+      "name": "turnaround_peak",
+      "events_per_min": 7600,
+      "concurrency": 7300
+    }
   ],
   "routes": [
     {

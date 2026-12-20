@@ -3,13 +3,25 @@
     "shift_date_bjt": "2026-12-20",
     "round": 1,
     "workload_profile": "customer-support-agent-multiregion",
-    "provenance": "measured_local_replay",
-    "notes": "Deterministic local replay with fixed scenario seeds; values are measured from repeated run harness outputs for architecture comparison, not production billing exports."
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
   },
   "scenarios": [
-    { "name": "steady_traffic", "requests_per_min": 18000, "concurrency": 4200 },
-    { "name": "campaign_spike", "requests_per_min": 33500, "concurrency": 7900 },
-    { "name": "incident_burst", "requests_per_min": 41000, "concurrency": 8600 }
+    {
+      "name": "steady_traffic",
+      "requests_per_min": 18000,
+      "concurrency": 4200
+    },
+    {
+      "name": "campaign_spike",
+      "requests_per_min": 33500,
+      "concurrency": 7900
+    },
+    {
+      "name": "incident_burst",
+      "requests_per_min": 41000,
+      "concurrency": 8600
+    }
   ],
   "routes": [
     {

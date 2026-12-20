@@ -1,9 +1,11 @@
 # 企业医疗容量指挥 Agent 平台选型 FAQ（Round 5）
 
 ## 1. Executive Summary（业务结论）
-- **推荐路线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于医院容量调度、急诊分流、跨系统协同与审计追踪。  
+- **候选基线（Route A）**：`Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Azure Monitor`，用于医院容量调度、急诊分流、跨系统协同与审计追踪。  
 - **业务门槛**：日事件流 `>= 260,000`、峰值并发 `>= 6,200`、院区/区域协同 `>= 4`、关键调度 `P95 < 2.9s`。  
 - **价值摘要**：在控制平面统一治理与数据平面区域隔离前提下，三年风险调整后 TCO 对比替代路线可节约 `15%` 到 `35%`。  
+
+- **证据标签**：`synthetic_scenario_model`（非生产实测，不能替代真实云压测与财务结算）。
 
 ## 2. Q&A（架构师常见问题）
 **Q1:** 医疗容量指挥 Agent 为什么必须优先构建控制平面？  

@@ -3,13 +3,25 @@
     "shift_date_bjt": "2026-12-20",
     "round": 3,
     "workload_profile": "insurance-claims-triage-multijurisdiction",
-    "provenance": "measured_local_replay",
-    "notes": "Deterministic local replay over fixed claim envelopes for cross-route architecture comparison."
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
   },
   "scenarios": [
-    { "name": "normal_claim_day", "claims_per_min": 2400, "concurrency": 2200 },
-    { "name": "weather_event_surge", "claims_per_min": 4600, "concurrency": 4500 },
-    { "name": "fraud_alert_burst", "claims_per_min": 5200, "concurrency": 4900 }
+    {
+      "name": "normal_claim_day",
+      "claims_per_min": 2400,
+      "concurrency": 2200
+    },
+    {
+      "name": "weather_event_surge",
+      "claims_per_min": 4600,
+      "concurrency": 4500
+    },
+    {
+      "name": "fraud_alert_burst",
+      "claims_per_min": 5200,
+      "concurrency": 4900
+    }
   ],
   "routes": [
     {

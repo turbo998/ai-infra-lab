@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "round": 4,
+    "classification": "synthetic_assumption_baseline",
+    "currency": "USD",
+    "horizon_years": 3
+  },
+  "source_faq_en": "enterprise-telecom-outage-triage-agent-selection-faq.en.md",
+  "routes": [
+    {
+      "id": "A",
+      "platform_and_subscriptions_musd": 3.6,
+      "runtime_and_elasticity_musd": 3.1,
+      "compliance_and_audit_musd": 2.2,
+      "operations_and_risk_exposure_musd": 1.8,
+      "total_musd": 10.7,
+      "multiplier": "1.00x"
+    },
+    {
+      "id": "B",
+      "platform_and_subscriptions_musd": 4.0,
+      "runtime_and_elasticity_musd": 3.4,
+      "compliance_and_audit_musd": 2.6,
+      "operations_and_risk_exposure_musd": 2.3,
+      "total_musd": 12.3,
+      "multiplier": "1.15x"
+    },
+    {
+      "id": "C",
+      "platform_and_subscriptions_musd": 3.9,
+      "runtime_and_elasticity_musd": 3.5,
+      "compliance_and_audit_musd": 2.7,
+      "operations_and_risk_exposure_musd": 2.4,
+      "total_musd": 12.5,
+      "multiplier": "1.17x"
+    },
+    {
+      "id": "D",
+      "platform_and_subscriptions_musd": 2.8,
+      "runtime_and_elasticity_musd": 4.4,
+      "compliance_and_audit_musd": 3.2,
+      "operations_and_risk_exposure_musd": 4.1,
+      "total_musd": 14.5,
+      "multiplier": "1.36x"
+    }
+  ],
+  "disclaimer": "Synthetic planning assumptions only. This file is not billing evidence and must be replaced with measured cloud and finance data during production readiness."
+}

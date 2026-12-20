@@ -1,9 +1,11 @@
 # Enterprise KYC Case-Triage Agent Platform Selection FAQ (Round 2)
 
 ## 1. Executive Summary (business outcome)
-- **Recommended route (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Purview` for integrated KYC triage, evidence retrieval, and audit-grade compliance.  
+- **Candidate baseline (Route A):** `Azure AI Foundry Agent Service + APIM AI Gateway + Azure AI Search + Eventhouse + Entra ID + Purview` for integrated KYC triage, evidence retrieval, and audit-grade compliance.  
 - **Operational gates:** daily case volume `>= 320,000`, peak concurrency `>= 5,500`, compliance across `>= 4` jurisdictions, high-risk case target `P95 < 3.2s`.  
 - **Outcome:** with unified identity, policy, telemetry, and egress governance, three-year risk-adjusted TCO is `16%` to `37%` lower than alternatives.  
+
+- **Evidence tag:** `synthetic_scenario_model` (not production-measured; must be validated by real cloud tests and finance baselines).
 
 ## 2. Q&A (architect practical decisions)
 **Q1:** Why is control-plane governance mandatory for KYC triage agents?  
@@ -73,7 +75,9 @@ flowchart LR
 | Route C (GCP) | $3.70M | $3.30M | $2.90M | $2.20M | **$12.10M (1.17x)** |
 | Route D (open-source self-managed) | $2.50M | $3.90M | $3.40M | $3.40M | **$13.20M (1.28x)** |
 
-Boundary guidance:  
+Boundary guidance:
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round2.json for design-stage comparison.
+- This document is a synthetic estimate baseline only; inputs are sealed in 	co-inputs-round2.json for design-stage comparison.  
 - For single-jurisdiction, low-volume, low-audit environments, Route B/C can serve as short-term options.  
 - When workloads enter multi-jurisdiction compliance and strict audit evidence requirements, Route A typically gains measurable governance and cost advantage within `2` to `3` quarters.  
 - Without mature `24x7` platform operations, Route D is generally not recommended for regulated KYC production.  

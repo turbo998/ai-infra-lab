@@ -21,7 +21,7 @@
 <body>
   <div class="wrap">
     <h1>Enterprise Telecom Outage-Triage Workbench (Round 4)</h1>
-    <p class="muted">Measured local replay comparison for Azure, AWS, GCP, and open-source routes under telecom outage operations.</p>
+    <p class="muted">Synthetic scenario-model comparison for Azure, AWS, GCP, and open-source routes under telecom outage operations.</p>
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
@@ -33,10 +33,10 @@
       <section class="card">
         <h2>Projected cost per incident (USD)</h2>
         <div class="kpi" id="costOut">$0.0092</div>
-        <p class="muted" id="routeOut">Route A recommended for current outage envelope.</p>
+        <p class="muted" id="routeOut">Route A currently scores highest in this synthetic outage envelope.</p>
       </section>
       <section class="card">
-        <h2>Measured route summary</h2>
+        <h2>Scenario route summary</h2>
         <table>
           <thead><tr><th>Route</th><th>Cold P95</th><th>Warm P95</th><th>Throughput</th><th>Intercept</th></tr></thead>
           <tbody id="rows"></tbody>

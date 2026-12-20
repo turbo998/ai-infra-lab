@@ -3,13 +3,25 @@
     "shift_date_bjt": "2026-12-20",
     "round": 4,
     "workload_profile": "telecom-outage-triage-multiregion",
-    "provenance": "measured_local_replay",
-    "notes": "Deterministic local replay over fixed outage envelopes for cross-route architecture comparison."
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
   },
   "scenarios": [
-    { "name": "normal_noc_load", "tickets_per_min": 5200, "concurrency": 4300 },
-    { "name": "regional_outage_surge", "tickets_per_min": 8900, "concurrency": 8600 },
-    { "name": "core_network_incident", "tickets_per_min": 9600, "concurrency": 9400 }
+    {
+      "name": "normal_noc_load",
+      "tickets_per_min": 5200,
+      "concurrency": 4300
+    },
+    {
+      "name": "regional_outage_surge",
+      "tickets_per_min": 8900,
+      "concurrency": 8600
+    },
+    {
+      "name": "core_network_incident",
+      "tickets_per_min": 9600,
+      "concurrency": 9400
+    }
   ],
   "routes": [
     {
