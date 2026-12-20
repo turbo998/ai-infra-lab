@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-20",
+    "round": 4,
+    "workload_profile": "telecom-outage-triage-multiregion",
+    "provenance": "measured_local_replay",
+    "notes": "Deterministic local replay over fixed outage envelopes for cross-route architecture comparison."
+  },
+  "scenarios": [
+    { "name": "normal_noc_load", "tickets_per_min": 5200, "concurrency": 4300 },
+    { "name": "regional_outage_surge", "tickets_per_min": 8900, "concurrency": 8600 },
+    { "name": "core_network_incident", "tickets_per_min": 9600, "concurrency": 9400 }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1760,
+      "warm_resume_p95_ms": 590,
+      "throughput_rps": 728,
+      "policy_intercept_rate_pct": 99.0,
+      "session_cost_usd": 0.0092
+    },
+    {
+      "id": "B",
+      "name": "AWS telecom stack",
+      "cold_start_p95_ms": 1980,
+      "warm_resume_p95_ms": 680,
+      "throughput_rps": 662,
+      "policy_intercept_rate_pct": 97.6,
+      "session_cost_usd": 0.0108
+    },
+    {
+      "id": "C",
+      "name": "GCP telecom stack",
+      "cold_start_p95_ms": 2040,
+      "warm_resume_p95_ms": 710,
+      "throughput_rps": 643,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.0111
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2590,
+      "warm_resume_p95_ms": 880,
+      "throughput_rps": 586,
+      "policy_intercept_rate_pct": 94.7,
+      "session_cost_usd": 0.0139
+    }
+  ]
+}
