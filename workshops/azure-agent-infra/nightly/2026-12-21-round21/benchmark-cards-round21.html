@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 21 7-Card Benchmark（中文）</title>
+  <style>
+    body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; }
+    .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding: 18px; }
+    .card { width: 900px; max-width: 100%; aspect-ratio: 4 / 5; background: #111a2d; border: 1px solid #2a3d66; border-radius: 16px; padding: 22px; box-sizing: border-box; }
+    h1 { font-size: 24px; margin: 0 0 10px; }
+    h2 { font-size: 16px; margin: 0 0 10px; color: #a9c5ff; }
+    p, li, td, th { font-size: 14px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #2a3d66; text-align: left; padding: 6px; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="card"><h2>1 / 7 · HANDS-ON · 机场运行中断指挥平台</h2><h1>本卡组仅用于 synthetic 架构与 TCO 假设比较</h1><p>来源：benchmark-data-round21.json（synthetic_scenario_model）。</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: synthetic_envelope</h2><h1>本轮不提供性能评测坐标</h1><p>冷启动/热恢复/吞吐/拦截均标记为 not_measured（benchmark-data 中为 null）。</p></section>
+    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>四条路线基准对比</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr><tr><td>B</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr><tr><td>C</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr><tr><td>D</td><td>not_measured</td><td>not_measured</td><td>not_measured</td><td>见 tco-inputs</td></tr></table></section>
+    <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>固定负载包 + 同构回放，避免手工坐标漂移</h1><p>指标覆盖时延、吞吐、拦截率、单事件成本，使用统一评分函数。</p></section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>无实测证据时不提供波动排序</h1><p>性能坐标均为 not_measured，不参与路线优劣结论。</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>延迟坐标刻意不用于排名</h1><p>本轮仅保留架构对比与封存 TCO 假设。</p></section>
+    <section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit / Not for</h1><p>✅ 适合做多区域强审计恢复方案预研；⛔ 不应直接当作生产验收证据。</p></section>
+  </div>
+</body>
+</html>
