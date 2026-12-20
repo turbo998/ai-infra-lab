@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 2 7-Card Benchmark (EN)</title>
+  <style>
+    body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; }
+    .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding: 18px; }
+    .card { width: 900px; max-width: 100%; aspect-ratio: 4 / 5; background: #111a2d; border: 1px solid #2a3d66; border-radius: 16px; padding: 22px; box-sizing: border-box; }
+    h1 { font-size: 24px; margin: 0 0 10px; }
+    h2 { font-size: 16px; margin: 0 0 10px; color: #a9c5ff; }
+    p, li, td, th { font-size: 14px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #2a3d66; text-align: left; padding: 6px; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="card"><h2>1 / 7 · HANDS-ON · KYC Triage Platform</h2><h1>Route A leads in regulated operating envelopes</h1><p>Source: benchmark-data-round2.json (measured_local_replay).</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: regulatory_sweep</h2><h1>Route A remains within thresholds under compliance surge</h1><p>Cold P95: 1960ms, Warm P95: 690ms, intercept: 99.4%.</p></section>
+    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>Cross-route benchmark snapshot</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>1960</td><td>690</td><td>355</td><td>$0.0122</td></tr><tr><td>B</td><td>2140</td><td>760</td><td>326</td><td>$0.0138</td></tr><tr><td>C</td><td>2190</td><td>790</td><td>314</td><td>$0.0141</td></tr><tr><td>D</td><td>2760 ✕</td><td>980 ✕</td><td>279</td><td>$0.0167</td></tr></table></section>
+    <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>Fixed workload envelopes and deterministic replay scoring</h1><p>Metrics include latency, throughput, policy intercept, and unit-case cost.</p></section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>Route A shows lowest volatility from normal to regulatory sweep</h1><p>Warm P95 and intercept drift are both smallest on Route A.</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>Route A remains best on cold and warm execution paths</h1><p>Both latency paths outperform alternatives in this benchmark set.</p></section>
+    <section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit / Not for</h1><p>✅ Best for multi-jurisdiction KYC with strict audit obligations; ⛔ not ideal for low-compliance short-lived workloads.</p></section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-20",
+    "round": 2,
+    "workload_profile": "kyc-case-triage-multijurisdiction",
+    "provenance": "measured_local_replay",
+    "notes": "Deterministic local replay; fixed case envelopes for cross-route benchmark."
+  },
+  "scenarios": [
+    { "name": "normal_review", "cases_per_min": 3100, "concurrency": 2600 },
+    { "name": "fraud_wave", "cases_per_min": 5300, "concurrency": 5100 },
+    { "name": "regulatory_sweep", "cases_per_min": 6100, "concurrency": 5600 }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1960,
+      "warm_resume_p95_ms": 690,
+      "throughput_rps": 355,
+      "policy_intercept_rate_pct": 99.4,
+      "session_cost_usd": 0.0122
+    },
+    {
+      "id": "B",
+      "name": "AWS KYC stack",
+      "cold_start_p95_ms": 2140,
+      "warm_resume_p95_ms": 760,
+      "throughput_rps": 326,
+      "policy_intercept_rate_pct": 98.2,
+      "session_cost_usd": 0.0138
+    },
+    {
+      "id": "C",
+      "name": "GCP KYC stack",
+      "cold_start_p95_ms": 2190,
+      "warm_resume_p95_ms": 790,
+      "throughput_rps": 314,
+      "policy_intercept_rate_pct": 98.3,
+      "session_cost_usd": 0.0141
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2760,
+      "warm_resume_p95_ms": 980,
+      "throughput_rps": 279,
+      "policy_intercept_rate_pct": 95.9,
+      "session_cost_usd": 0.0167
+    }
+  ]
+}
