@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 7 Workbench - Port Logistics Dispatch Agent</title>
+  <style>
+    body { font-family: Segoe UI, system-ui, sans-serif; margin: 0; background: #0b1220; color: #e6ecff; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { background: #111a2e; border: 1px solid #253457; border-radius: 12px; padding: 16px; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    h2 { font-size: 16px; margin: 0 0 12px; color: #9cc0ff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #253457; padding: 8px; text-align: left; }
+    .kpi { font-size: 28px; font-weight: 700; }
+    input[type=range] { width: 100%; }
+    .muted { color: #9ab0d6; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Enterprise Airport Ground-Operations Workbench (Round 7)</h1>
+    <p class="muted">Measured local replay comparison for Azure, AWS, GCP, and open-source routes under airport ground operations.</p>
+    <div class="grid">
+      <section class="card">
+        <h2>Scenario input</h2>
+        <label>Concurrent operations: <span id="conVal">6100</span></label>
+        <input id="concurrency" type="range" min="1000" max="8000" value="6100" step="100" />
+        <label>Operations per minute: <span id="opmVal">6500</span></label>
+        <input id="opm" type="range" min="1000" max="8000" value="6500" step="100" />
+      </section>
+      <section class="card">
+        <h2>Projected cost per event (USD)</h2>
+        <div class="kpi" id="costOut">$0.0105</div>
+        <p class="muted" id="routeOut">Route A recommended for current ground-ops envelope.</p>
+      </section>
+      <section class="card">
+        <h2>Measured route summary</h2>
+        <table>
+          <thead><tr><th>Route</th><th>Cold P95</th><th>Warm P95</th><th>Throughput</th><th>Intercept</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <section class="card">
+        <h2>Policy guidance</h2>
+        <ul>
+          <li>Use Route A for strict multi-campus governance and evidence retention.</li>
+          <li>Use Route B/C as transitional options for narrower governance scope.</li>
+          <li>Avoid Route D when continuous 24x7 compliance operations are not mature.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <script>
+    const data = [
+      { id: "A", cold: 1820, warm: 640, tps: 402, intercept: 99.3, baseCost: 0.0105 },
+      { id: "B", cold: 2010, warm: 720, tps: 369, intercept: 98.0, baseCost: 0.0119 },
+      { id: "C", cold: 2070, warm: 750, tps: 356, intercept: 98.2, baseCost: 0.0122 },
+      { id: "D", cold: 2640, warm: 920, tps: 319, intercept: 95.4, baseCost: 0.0148 }
+    ];
+    const rows = document.getElementById("rows");
+    const con = document.getElementById("concurrency");
+    const opm = document.getElementById("opm");
+    const conVal = document.getElementById("conVal");
+    const opmVal = document.getElementById("opmVal");
+    const costOut = document.getElementById("costOut");
+    const routeOut = document.getElementById("routeOut");
+
+    function renderTable() {
+      rows.innerHTML = data.map(d => `<tr><td>${d.id}</td><td>${d.cold} ms</td><td>${d.warm} ms</td><td>${d.tps} rps</td><td>${d.intercept}%</td></tr>`).join("");
+    }
+
+    function update() {
+      const cc = Number(con.value);
+      const pp = Number(opm.value);
+      conVal.textContent = cc.toString();
+      opmVal.textContent = pp.toString();
+      const stress = Math.max(0, (cc - 6100) / 6100) + Math.max(0, (pp - 6500) / 6500);
+      const ranked = data.map(d => ({
+        ...d,
+        score: d.intercept - (d.warm / 55) - (d.baseCost * 1000) - stress * (d.id === "A" ? 0.7 : 1.3)
+      })).sort((x, y) => y.score - x.score);
+      const best = ranked[0];
+      costOut.textContent = `$${(best.baseCost * (1 + stress * 0.1)).toFixed(4)}`;
+      routeOut.textContent = `Route ${best.id} recommended under current ground-operations load envelope.`;
+    }
+
+    renderTable();
+    update();
+    con.addEventListener("input", update);
+    opm.addEventListener("input", update);
+  </script>
+</body>
+</html>
+

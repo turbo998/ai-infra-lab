@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 7,
+    "workload_profile": "port-logistics-dispatch-multiterminal",
+    "provenance": "measured_local_replay",
+    "notes": "Deterministic local replay over fixed port logistics envelopes for cross-route architecture comparison."
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "events_per_min": 3900,
+      "concurrency": 3400
+    },
+    {
+      "name": "weather_backlog",
+      "events_per_min": 6700,
+      "concurrency": 6200
+    },
+    {
+      "name": "berth_peak",
+      "events_per_min": 7400,
+      "concurrency": 7000
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1710,
+      "warm_resume_p95_ms": 560,
+      "throughput_rps": 788,
+      "policy_intercept_rate_pct": 99.1,
+      "session_cost_usd": 0.0091
+    },
+    {
+      "id": "B",
+      "name": "AWS port logistics stack",
+      "cold_start_p95_ms": 1940,
+      "warm_resume_p95_ms": 660,
+      "throughput_rps": 722,
+      "policy_intercept_rate_pct": 97.7,
+      "session_cost_usd": 0.0107
+    },
+    {
+      "id": "C",
+      "name": "GCP port logistics stack",
+      "cold_start_p95_ms": 1990,
+      "warm_resume_p95_ms": 690,
+      "throughput_rps": 704,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.011
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2540,
+      "warm_resume_p95_ms": 850,
+      "throughput_rps": 641,
+      "policy_intercept_rate_pct": 94.8,
+      "session_cost_usd": 0.0138
+    }
+  ]
+}
