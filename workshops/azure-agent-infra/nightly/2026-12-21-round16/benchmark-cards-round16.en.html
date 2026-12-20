@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 16 7-Card Benchmark (EN)</title>
+  <style>
+    body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; }
+    .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding: 18px; }
+    .card { width: 900px; max-width: 100%; aspect-ratio: 4 / 5; background: #111a2d; border: 1px solid #2a3d66; border-radius: 16px; padding: 22px; box-sizing: border-box; }
+    h1 { font-size: 24px; margin: 0 0 10px; }
+    h2 { font-size: 16px; margin: 0 0 10px; color: #a9c5ff; }
+    p, li, td, th { font-size: 14px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #2a3d66; text-align: left; padding: 6px; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="card"><h2>1 / 7 · HANDS-ON · Insurance Claims-Fraud Platform</h2><h1>Round 16 is a synthetic scenario comparison deck</h1><p>Source: benchmark-data-round16.json (synthetic_scenario_model).</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: regional_peak</h2><h1>Route A scores highest under the storm-peak synthetic envelope</h1><p>Cold P95: 1880ms, Warm P95: 680ms, intercept: 98.1%.</p></section>
+    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>Cross-route benchmark snapshot</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>1880</td><td>680</td><td>339</td><td>$0.0076</td></tr><tr><td>B</td><td>1950</td><td>690</td><td>331</td><td>$0.0084</td></tr><tr><td>C</td><td>1960</td><td>700</td><td>325</td><td>$0.0088</td></tr><tr><td>D</td><td>2550 ✕</td><td>930 ✕</td><td>297</td><td>$0.0109</td></tr></table></section>
+    <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>Fixed workload envelopes and deterministic replay scoring</h1><p>Metrics include latency, throughput, policy intercept, and unit-event cost.</p></section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>Route A shows lowest volatility across scenario transitions</h1><p>Warm P95 and intercept drift are both smallest on Route A.</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>Cold and warm paths lead under synthetic assumptions</h1><p>Real cloud load tests are still required before production acceptance.</p></section>
+    <section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit / Not for</h1><p>✅ Good for design-stage multi-region high-audit planning; ⛔ not valid as standalone production proof.</p></section>
+  </div>
+</body>
+</html>
