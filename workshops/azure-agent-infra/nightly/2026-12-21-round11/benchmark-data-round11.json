@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 11,
+    "workload_profile": "retail-loss-prevention-multiregion",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "events_per_min": 2900,
+      "concurrency": 2600
+    },
+    {
+      "name": "storm_backlog",
+      "events_per_min": 5200,
+      "concurrency": 4700
+    },
+    {
+      "name": "regional_peak",
+      "events_per_min": 5500,
+      "concurrency": 5000
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1710,
+      "warm_resume_p95_ms": 570,
+      "throughput_rps": 801,
+      "policy_intercept_rate_pct": 98.8,
+      "session_cost_usd": 0.0089
+    },
+    {
+      "id": "B",
+      "name": "AWS retail stack",
+      "cold_start_p95_ms": 1840,
+      "warm_resume_p95_ms": 620,
+      "throughput_rps": 768,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.0098
+    },
+    {
+      "id": "C",
+      "name": "GCP retail stack",
+      "cold_start_p95_ms": 1880,
+      "warm_resume_p95_ms": 620,
+      "throughput_rps": 752,
+      "policy_intercept_rate_pct": 97.6,
+      "session_cost_usd": 0.0101
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2430,
+      "warm_resume_p95_ms": 840,
+      "throughput_rps": 679,
+      "policy_intercept_rate_pct": 95.0,
+      "session_cost_usd": 0.0129
+    }
+  ]
+}
