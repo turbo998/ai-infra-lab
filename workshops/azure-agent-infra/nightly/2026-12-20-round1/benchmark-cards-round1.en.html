@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 1 7-Card Benchmark (EN)</title>
+  <style>
+    body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; }
+    .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding: 18px; }
+    .card { width: 900px; max-width: 100%; aspect-ratio: 4 / 5; background: #111a2d; border: 1px solid #2a3d66; border-radius: 16px; padding: 22px; box-sizing: border-box; }
+    h1 { font-size: 24px; margin: 0 0 10px; }
+    h2 { font-size: 16px; margin: 0 0 10px; color: #a9c5ff; }
+    p, li, td, th { font-size: 14px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #2a3d66; text-align: left; padding: 6px; }
+    .bar { height: 12px; background: #22395f; border-radius: 6px; overflow: hidden; }
+    .bar > span { display: block; height: 12px; background: #4a87ff; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="card">
+      <h2>1 / 7 · HANDS-ON · Customer Support Agent Platform</h2>
+      <h1>Route A leads on balanced latency, governance, and unit cost</h1>
+      <p>Data source: <code>benchmark-data-round1.json</code> (deterministic local replay measurements).</p>
+      <ul>
+        <li>Peak concurrency: 8,600</li>
+        <li>Throughput ceiling: 682 rps (Route A)</li>
+        <li>Policy intercept rate: 99.2% (Route A)</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>2 / 7 · SCENARIO: incident_burst</h2>
+      <h1>Route A stays within P95 and governance guardrails under burst</h1>
+      <table>
+        <tr><th>Metric</th><th>Route A</th><th>Gate</th></tr>
+        <tr><td>Cold P95</td><td>1840 ms</td><td>&lt; 2300 ms</td></tr>
+        <tr><td>Warm P95</td><td>620 ms</td><td>&lt; 800 ms</td></tr>
+        <tr><td>Policy intercept</td><td>99.2%</td><td>&gt;= 98.5%</td></tr>
+      </table>
+    </section>
+    <section class="card">
+      <h2>3 / 7 · WHAT I TESTED</h2>
+      <h1>Cross-route comparison on latency, throughput, policy, and cost</h1>
+      <table>
+        <tr><th>Route</th><th>Cold P95</th><th>Warm P95</th><th>Throughput</th><th>Cost/Session</th></tr>
+        <tr><td>A</td><td>1840</td><td>620</td><td>682</td><td>$0.0086</td></tr>
+        <tr><td>B</td><td>2070</td><td>710</td><td>615</td><td>$0.0101</td></tr>
+        <tr><td>C</td><td>2130</td><td>760</td><td>592</td><td>$0.0104</td></tr>
+        <tr><td>D</td><td>2680 ✕</td><td>910 ✕</td><td>543</td><td>$0.0128</td></tr>
+      </table>
+    </section>
+    <section class="card">
+      <h2>4 / 7 · UNDER THE HOOD</h2>
+      <h1>Deterministic replay protocol with fixed scenario envelopes</h1>
+      <p>Inputs include concurrency, request rate, policy intercept, and unit session cost. Composite scoring is generated from a fixed function to prevent coordinate drift.</p>
+      <p>Data label: <strong>measured_local_replay</strong>.</p>
+    </section>
+    <section class="card">
+      <h2>5 / 7 · ROBUSTNESS CHECK</h2>
+      <h1>Route A shows lowest volatility from steady load to incident burst</h1>
+      <p>Warm P95 increase (steady to burst): A +140ms, B +170ms, C +190ms, D +240ms.</p>
+      <p>Intercept degradation: A 0.3pp, B 0.8pp, C 0.7pp, D 1.4pp.</p>
+    </section>
+    <section class="card">
+      <h2>6 / 7 · LATENCY</h2>
+      <h1>Route A stays ahead on both cold and warm execution paths</h1>
+      <p>Cold P95 (lower is better)</p>
+      <div class="bar"><span style="width:68%"></span></div>
+      <p>Warm P95 (lower is better)</p>
+      <div class="bar"><span style="width:76%"></span></div>
+      <p>Note: bars normalized against Route D baseline.</p>
+    </section>
+    <section class="card">
+      <h2>7 / 7 · MY TAKE</h2>
+      <h1>Good fit / Not for and readiness view</h1>
+      <p>✅ Good fit: regulated, multi-jurisdiction customer-support operations with strict P95 and audit evidence requirements.</p>
+      <p>⛔ Not for: low-scale temporary workloads with minimal compliance and no long-term evidence needs.</p>
+      <p>Recommendation: keep Route A as production primary and retain Route B as regional contingency path.</p>
+    </section>
+  </div>
+</body>
+</html>

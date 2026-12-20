@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Enterprise customer support agent architecture comparison">
+  <defs>
+    <style>
+      .bg { fill: #0b1220; }
+      .title { fill: #e8f0ff; font: 700 38px 'Segoe UI', sans-serif; }
+      .sub { fill: #9fb7df; font: 500 18px 'Segoe UI', sans-serif; }
+      .panel { fill: #121b2f; stroke: #2a3d66; stroke-width: 2; rx: 16; }
+      .h { fill: #9cc0ff; font: 700 22px 'Segoe UI', sans-serif; }
+      .t { fill: #d7e4ff; font: 500 16px 'Segoe UI', sans-serif; }
+      .good { fill: #1d7f4e; }
+      .warn { fill: #8f6b1a; }
+      .risk { fill: #8b2f3c; }
+      .badge { fill: #20365f; rx: 10; }
+      .badgeText { fill: #cfe0ff; font: 600 14px 'Segoe UI', sans-serif; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+  <text class="title" x="40" y="62">Round 1 · Customer Support Agent Platform Comparison</text>
+  <text class="sub" x="40" y="92">Control Plane, Data Plane, Identity, Observability, and Egress Governance (Official product naming)</text>
+
+  <rect class="panel" x="40" y="130" width="370" height="790"/>
+  <text class="h" x="60" y="170">Route A · Azure (Recommended)</text>
+  <text class="t" x="60" y="210">Control: APIM AI Gateway, Entra ID, budget ring policy</text>
+  <text class="t" x="60" y="240">Data: Foundry Agent runtime, AI Search, Eventhouse</text>
+  <text class="t" x="60" y="270">Observability: Azure Monitor + trace lineage</text>
+  <text class="t" x="60" y="300">Egress: allowlist, quota, redact, immutable audit</text>
+  <rect class="good" x="60" y="330" width="290" height="34" rx="8"/>
+  <text class="t" x="72" y="353">TCO 3-year: $9.60M (1.00x)</text>
+  <rect class="badge" x="60" y="380" width="310" height="34"/>
+  <text class="badgeText" x="72" y="402">P95 2.7s · Intercept 99.2% · 8,000 concurrency</text>
+
+  <rect class="panel" x="430" y="130" width="370" height="790"/>
+  <text class="h" x="450" y="170">Route B · AWS</text>
+  <text class="t" x="450" y="210">Control: API Gateway + IAM policy layering</text>
+  <text class="t" x="450" y="240">Data: Agent runtime + retrieval + telemetry split</text>
+  <text class="t" x="450" y="270">Observability: strong tools, higher cross-domain stitching</text>
+  <text class="t" x="450" y="300">Egress: feasible, but policy surfaces are distributed</text>
+  <rect class="warn" x="450" y="330" width="290" height="34" rx="8"/>
+  <text class="t" x="462" y="353">TCO 3-year: $11.40M (1.19x)</text>
+  <rect class="badge" x="450" y="380" width="310" height="34"/>
+  <text class="badgeText" x="462" y="402">P95 3.0s · Intercept 97.9% · 8,000 concurrency</text>
+
+  <rect class="panel" x="820" y="130" width="370" height="790"/>
+  <text class="h" x="840" y="170">Route C · GCP</text>
+  <text class="t" x="840" y="210">Control: multi-product policy orchestration path</text>
+  <text class="t" x="840" y="240">Data: strong analytics adjacency for support telemetry</text>
+  <text class="t" x="840" y="270">Observability: rich data stack, governance harmonization needed</text>
+  <text class="t" x="840" y="300">Egress: possible with additional central policy pipeline</text>
+  <rect class="warn" x="840" y="330" width="290" height="34" rx="8"/>
+  <text class="t" x="852" y="353">TCO 3-year: $11.70M (1.22x)</text>
+  <rect class="badge" x="840" y="380" width="310" height="34"/>
+  <text class="badgeText" x="852" y="402">P95 3.1s · Intercept 98.1% · 8,000 concurrency</text>
+
+  <rect class="panel" x="1210" y="130" width="350" height="790"/>
+  <text class="h" x="1230" y="170">Route D · Open Source</text>
+  <text class="t" x="1230" y="210">Control: custom policy center and lifecycle management</text>
+  <text class="t" x="1230" y="240">Data: self-managed runtime, vector, and telemetry services</text>
+  <text class="t" x="1230" y="270">Observability: deep control with highest maintenance effort</text>
+  <text class="t" x="1230" y="300">Egress: full custom enforcement and audit pipeline required</text>
+  <rect class="risk" x="1230" y="330" width="290" height="34" rx="8"/>
+  <text class="t" x="1242" y="353">TCO 3-year: $13.50M (1.41x)</text>
+  <rect class="badge" x="1230" y="380" width="310" height="34"/>
+  <text class="badgeText" x="1242" y="402">P95 3.6s · Intercept 95.6% · 8,000 concurrency</text>
+</svg>

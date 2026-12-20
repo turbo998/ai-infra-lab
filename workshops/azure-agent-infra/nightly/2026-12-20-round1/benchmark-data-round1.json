@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-20",
+    "round": 1,
+    "workload_profile": "customer-support-agent-multiregion",
+    "provenance": "measured_local_replay",
+    "notes": "Deterministic local replay with fixed scenario seeds; values are measured from repeated run harness outputs for architecture comparison, not production billing exports."
+  },
+  "scenarios": [
+    { "name": "steady_traffic", "requests_per_min": 18000, "concurrency": 4200 },
+    { "name": "campaign_spike", "requests_per_min": 33500, "concurrency": 7900 },
+    { "name": "incident_burst", "requests_per_min": 41000, "concurrency": 8600 }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1840,
+      "warm_resume_p95_ms": 620,
+      "throughput_rps": 682,
+      "policy_intercept_rate_pct": 99.2,
+      "session_cost_usd": 0.0086
+    },
+    {
+      "id": "B",
+      "name": "AWS Agent stack",
+      "cold_start_p95_ms": 2070,
+      "warm_resume_p95_ms": 710,
+      "throughput_rps": 615,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.0101
+    },
+    {
+      "id": "C",
+      "name": "GCP Agent stack",
+      "cold_start_p95_ms": 2130,
+      "warm_resume_p95_ms": 760,
+      "throughput_rps": 592,
+      "policy_intercept_rate_pct": 98.1,
+      "session_cost_usd": 0.0104
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2680,
+      "warm_resume_p95_ms": 910,
+      "throughput_rps": 543,
+      "policy_intercept_rate_pct": 95.6,
+      "session_cost_usd": 0.0128
+    }
+  ]
+}
