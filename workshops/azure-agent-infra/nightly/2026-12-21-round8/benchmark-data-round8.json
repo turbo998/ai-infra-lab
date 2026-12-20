@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 8,
+    "workload_profile": "power-grid-restoration-command-multiregion",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "events_per_min": 4200,
+      "concurrency": 3600
+    },
+    {
+      "name": "storm_backlog",
+      "events_per_min": 7900,
+      "concurrency": 6900
+    },
+    {
+      "name": "regional_peak",
+      "events_per_min": 8800,
+      "concurrency": 8200
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1760,
+      "warm_resume_p95_ms": 590,
+      "throughput_rps": 836,
+      "policy_intercept_rate_pct": 99.3,
+      "session_cost_usd": 0.0098
+    },
+    {
+      "id": "B",
+      "name": "AWS restoration stack",
+      "cold_start_p95_ms": 1980,
+      "warm_resume_p95_ms": 700,
+      "throughput_rps": 764,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.0113
+    },
+    {
+      "id": "C",
+      "name": "GCP restoration stack",
+      "cold_start_p95_ms": 2030,
+      "warm_resume_p95_ms": 730,
+      "throughput_rps": 748,
+      "policy_intercept_rate_pct": 98.0,
+      "session_cost_usd": 0.0116
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2710,
+      "warm_resume_p95_ms": 940,
+      "throughput_rps": 688,
+      "policy_intercept_rate_pct": 95.1,
+      "session_cost_usd": 0.0151
+    }
+  ]
+}
