@@ -1,0 +1,28 @@
+{
+  "source": "tco-inputs-round1.json",
+  "formula": "savings_pct_vs_route=(route_total-routeA_total)/route_total*100",
+  "derived_at": "2026-12-21T00:56:01.0690482+08:00",
+  "results": [
+    {
+      "route": "B",
+      "route_total_musd": 11.4,
+      "routeA_total_musd": 9.6,
+      "savings_pct_vs_route": 15.7895,
+      "route_premium_pct_vs_A": 18.75
+    },
+    {
+      "route": "C",
+      "route_total_musd": 11.7,
+      "routeA_total_musd": 9.6,
+      "savings_pct_vs_route": 17.9487,
+      "route_premium_pct_vs_A": 21.875
+    },
+    {
+      "route": "D",
+      "route_total_musd": 13.5,
+      "routeA_total_musd": 9.6,
+      "savings_pct_vs_route": 28.8889,
+      "route_premium_pct_vs_A": 40.625
+    }
+  ]
+}
