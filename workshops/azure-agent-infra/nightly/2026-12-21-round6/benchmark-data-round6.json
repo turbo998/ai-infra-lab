@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 6,
+    "workload_profile": "airport-ground-operations-multiterminal",
+    "provenance": "measured_local_replay",
+    "notes": "Deterministic local replay over fixed airport ground-operation envelopes for cross-route architecture comparison."
+  },
+  "scenarios": [
+    { "name": "normal_turnaround", "events_per_min": 4200, "concurrency": 3600 },
+    { "name": "weather_disruption", "events_per_min": 6900, "concurrency": 6400 },
+    { "name": "turnaround_peak", "events_per_min": 7600, "concurrency": 7300 }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1740,
+      "warm_resume_p95_ms": 580,
+      "throughput_rps": 812,
+      "policy_intercept_rate_pct": 99.2,
+      "session_cost_usd": 0.0094
+    },
+    {
+      "id": "B",
+      "name": "AWS airport stack",
+      "cold_start_p95_ms": 1960,
+      "warm_resume_p95_ms": 670,
+      "throughput_rps": 744,
+      "policy_intercept_rate_pct": 97.8,
+      "session_cost_usd": 0.0109
+    },
+    {
+      "id": "C",
+      "name": "GCP airport stack",
+      "cold_start_p95_ms": 2020,
+      "warm_resume_p95_ms": 700,
+      "throughput_rps": 721,
+      "policy_intercept_rate_pct": 98.0,
+      "session_cost_usd": 0.0112
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2580,
+      "warm_resume_p95_ms": 870,
+      "throughput_rps": 658,
+      "policy_intercept_rate_pct": 94.9,
+      "session_cost_usd": 0.0141
+    }
+  ]
+}
