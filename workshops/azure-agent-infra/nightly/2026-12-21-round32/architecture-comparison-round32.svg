@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Energy grid operations architecture comparison">
+  <defs>
+    <style>
+      .bg { fill: #0b1220; }
+      .title { fill: #e8f0ff; font: 700 36px 'Segoe UI', sans-serif; }
+      .sub { fill: #9fb7df; font: 500 18px 'Segoe UI', sans-serif; }
+      .panel { fill: #121b2f; stroke: #2a3d66; stroke-width: 2; rx: 16; }
+      .h { fill: #9cc0ff; font: 700 22px 'Segoe UI', sans-serif; }
+      .t { fill: #d7e4ff; font: 500 16px 'Segoe UI', sans-serif; }
+      .ok { fill: #1d7f4e; }
+      .mid { fill: #8f6b1a; }
+      .risk { fill: #8b2f3c; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+  <text class="title" x="40" y="60">Round 32 · Energy Grid Operations Command Agent Platform Comparison</text>
+  <text class="sub" x="40" y="90">Control Plane, Data Plane, Identity, Audit, and Egress Governance</text>
+
+  <rect class="panel" x="40" y="130" width="370" height="790"/>
+  <text class="h" x="60" y="170">Route A · Azure (Recommended)</text>
+  <text class="t" x="60" y="210">APIM + Foundry Agent + AI Search + Eventhouse</text>
+  <text class="t" x="60" y="240">Unified identity and policy ring governance</text>
+  <text class="t" x="60" y="270">Balanced control-plane consistency and audit closure</text>
+  <rect class="ok" x="60" y="320" width="290" height="34" rx="8"/>
+  <text class="t" x="72" y="343">TCO 3-year: $7.00M (1.00x)</text>
+
+  <rect class="panel" x="430" y="130" width="370" height="790"/>
+  <text class="h" x="450" y="170">Route B · AWS</text>
+  <text class="t" x="450" y="210">Strong elasticity with layered governance integration</text>
+  <text class="t" x="450" y="240">Moderate cross-domain policy effort</text>
+  <rect class="mid" x="450" y="320" width="290" height="34" rx="8"/>
+  <text class="t" x="462" y="343">TCO 3-year: $8.40M (1.20x)</text>
+
+  <rect class="panel" x="820" y="130" width="370" height="790"/>
+  <text class="h" x="840" y="170">Route C · GCP</text>
+  <text class="t" x="840" y="210">Analytics collaboration with higher policy-loop complexity</text>
+  <text class="t" x="840" y="240">Good data collaboration, more governance stitching</text>
+  <rect class="mid" x="840" y="320" width="290" height="34" rx="8"/>
+  <text class="t" x="852" y="343">TCO 3-year: $8.70M (1.24x)</text>
+
+  <rect class="panel" x="1210" y="130" width="350" height="790"/>
+  <text class="h" x="1230" y="170">Route D · Open Source</text>
+  <text class="t" x="1230" y="210">Flexible custom stack with higher evidence burden</text>
+  <text class="t" x="1230" y="240">Highest Day-2 operations and compliance effort</text>
+  <rect class="risk" x="1230" y="320" width="290" height="34" rx="8"/>
+  <text class="t" x="1242" y="343">TCO 3-year: $10.80M (1.54x)</text>
+</svg>
