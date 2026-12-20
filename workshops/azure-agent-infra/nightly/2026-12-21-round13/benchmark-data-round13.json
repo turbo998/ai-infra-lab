@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 13,
+    "workload_profile": "manufacturing-quality-incident-multiregion",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Deterministic synthetic envelope scoring for architecture comparison; not production cloud measurement."
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "events_per_min": 2400,
+      "concurrency": 2200
+    },
+    {
+      "name": "storm_backlog",
+      "events_per_min": 4700,
+      "concurrency": 4200
+    },
+    {
+      "name": "regional_peak",
+      "events_per_min": 4700,
+      "concurrency": 4400
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": 1790,
+      "warm_resume_p95_ms": 620,
+      "throughput_rps": 758,
+      "policy_intercept_rate_pct": 98.5,
+      "session_cost_usd": 0.0084
+    },
+    {
+      "id": "B",
+      "name": "AWS manufacturing quality stack",
+      "cold_start_p95_ms": 1880,
+      "warm_resume_p95_ms": 640,
+      "throughput_rps": 741,
+      "policy_intercept_rate_pct": 97.9,
+      "session_cost_usd": 0.0092
+    },
+    {
+      "id": "C",
+      "name": "GCP manufacturing quality stack",
+      "cold_start_p95_ms": 1900,
+      "warm_resume_p95_ms": 640,
+      "throughput_rps": 729,
+      "policy_intercept_rate_pct": 97.4,
+      "session_cost_usd": 0.0096
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": 2490,
+      "warm_resume_p95_ms": 880,
+      "throughput_rps": 645,
+      "policy_intercept_rate_pct": 94.6,
+      "session_cost_usd": 0.0120
+    }
+  ]
+}

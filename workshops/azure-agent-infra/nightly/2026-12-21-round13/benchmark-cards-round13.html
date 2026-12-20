@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round 13 7-Card Benchmark（中文）</title>
+  <style>
+    body { margin: 0; background: #070b16; color: #e7eeff; font-family: Segoe UI, system-ui, sans-serif; }
+    .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding: 18px; }
+    .card { width: 900px; max-width: 100%; aspect-ratio: 4 / 5; background: #111a2d; border: 1px solid #2a3d66; border-radius: 16px; padding: 22px; box-sizing: border-box; }
+    h1 { font-size: 24px; margin: 0 0 10px; }
+    h2 { font-size: 16px; margin: 0 0 10px; color: #a9c5ff; }
+    p, li, td, th { font-size: 14px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #2a3d66; text-align: left; padding: 6px; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="card"><h2>1 / 7 · HANDS-ON · 制造质量事件指挥平台</h2><h1>Round 13 为 synthetic 场景比选卡组</h1><p>来源：benchmark-data-round13.json（synthetic_scenario_model）。</p></section>
+    <section class="card"><h2>2 / 7 · SCENARIO: regional_peak</h2><h1>风暴高峰 synthetic 包络下 Route A 得分领先</h1><p>Cold P95: 1790ms，Warm P95: 620ms，拦截率 98.5%。</p></section>
+    <section class="card"><h2>3 / 7 · WHAT I TESTED</h2><h1>四条路线基准对比</h1><table><tr><th>Route</th><th>Cold</th><th>Warm</th><th>RPS</th><th>Cost</th></tr><tr><td>A</td><td>1790</td><td>620</td><td>376</td><td>$0.0084</td></tr><tr><td>B</td><td>1880</td><td>640</td><td>370</td><td>$0.0092</td></tr><tr><td>C</td><td>1900</td><td>660</td><td>363</td><td>$0.0096</td></tr><tr><td>D</td><td>2490 ✕</td><td>880 ✕</td><td>326</td><td>$0.0120</td></tr></table></section>
+    <section class="card"><h2>4 / 7 · UNDER THE HOOD</h2><h1>固定负载包 + 同构回放，避免手工坐标漂移</h1><p>指标覆盖时延、吞吐、拦截率、单事件成本，使用统一评分函数。</p></section>
+    <section class="card"><h2>5 / 7 · ROBUSTNESS CHECK</h2><h1>Route A 在场景切换中波动最小</h1><p>Warm P95 与拦截率下降幅度均为最小。</p></section>
+    <section class="card"><h2>6 / 7 · LATENCY</h2><h1>Cold/Warm 指标在 synthetic 输入下最优</h1><p>需在真实云压测中复核后再形成生产结论。</p></section>
+    <section class="card"><h2>7 / 7 · MY TAKE</h2><h1>Good fit / Not for</h1><p>✅ 适合做多区域强审计恢复方案预研；⛔ 不应直接当作生产验收证据。</p></section>
+  </div>
+</body>
+</html>
