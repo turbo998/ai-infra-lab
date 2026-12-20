@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "shift_date_bjt": "2026-12-21",
+    "round": 27,
+    "workload_profile": "water-utility-multiregion",
+    "provenance": "synthetic_scenario_model",
+    "notes": "Synthetic architecture-comparison envelope; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "measurement_status": "not_measured"
+  },
+  "scenarios": [
+    {
+      "name": "normal_ops",
+      "events_per_min": 1660,
+      "concurrency": 1450
+    },
+    {
+      "name": "storm_backlog",
+      "events_per_min": 3300,
+      "concurrency": 2900
+    },
+    {
+      "name": "regional_peak",
+      "events_per_min": 3500,
+      "concurrency": 3100
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "Azure Foundry + APIM + AI Search",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.00680,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "B",
+      "name": "AWS water-utility stack",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.00687,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "C",
+      "name": "GCP water-utility stack",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.00790,
+      "performance_evidence": "not_measured"
+    },
+    {
+      "id": "D",
+      "name": "Open-source self-managed",
+      "cold_start_p95_ms": null,
+      "warm_resume_p95_ms": null,
+      "throughput_rps": null,
+      "policy_intercept_rate_pct": null,
+      "session_cost_usd": 0.0103,
+      "performance_evidence": "not_measured"
+    }
+  ]
+}
