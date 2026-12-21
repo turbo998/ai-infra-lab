@@ -31,9 +31,10 @@
 ## 4）端到端架构职责分层
 - **控制平面（Control Plane）**：
   - 身份与策略（`Entra ID`、RBAC/ABAC、环境策略）。
-  - API 暴露、限流、租户边界与策略治理（`APIM`）。
+  - API 策略配置、策略版本治理与治理元数据（`APIM` 控制配置）。
   - 发布门禁与回滚控制。
 - **运行数据平面（Runtime Data Plane）**：
+  - APIM 运行时请求处理（鉴权校验、限流执行、路由转发）。
   - 长周期状态机与定时器（`Durable Functions` 或 `Temporal`）。
   - 事件传输与顺序处理（`Service Bus Sessions`）。
   - 授权账本（`Azure SQL` / `Cosmos DB`）。
@@ -43,6 +44,8 @@
   - 超时提醒、升级与人工接管。
 
 ## 5）12 维四路线对比矩阵
+- **商业平台证据边界（RFI/POC 前均未核实）**：本矩阵中 Route B 的描述属于设计期假设与定位摘要，不应视作“已对该赔付幂等场景完成产品能力实证”。  
+
 | 维度 | Route A：Foundry + Durable + SB + SQL/Cosmos | Route B：Tavant/Pega | Route C：Temporal + LangGraph | Route D：邮件/表格/RPA |
 |---|---|---|---|---|
 | 1. 编排确定性 | 强，可代码化状态机 | 中，依产品配置深度 | 强，事件历史可回放 | 弱，跨工具割裂 |
@@ -151,46 +154,25 @@ flowchart LR
 
 ## 11）Mermaid：补件循环、欺诈分支、审批门禁与结算回执流程
 ```mermaid
-sequenceDiagram
-  participant C as 受理入口
-  participant O as 编排器
-  participant R as 规则引擎
-  participant F as 欺诈复核台
-  participant H as 审批队列
-  participant L as 授权账本
-  participant X as Outbox
-  participant S as 结算系统
-  participant Q as 对账队列
-
-  C->>O: 提交索赔（tenant/claim/version/event）
-  O->>R: 执行资格与金额规则
-  alt 缺件
-    O-->>C: 发起补件请求
-    O->>O: 等待补件截止
-    alt 截止前收到补件
-      O->>R: 按新证据重跑规则
-    else 超时
-      O->>Q: 标记过期并转人工跟进
-    end
-  end
-  alt 疑点命中
-    O->>F: 下发欺诈复核任务
-    F-->>O: clear 或 deny
-    alt deny
-      O->>Q: 标记拒绝并终止赔付
-    end
-  end
-  O->>H: 下发审批任务（对象/版本/金额/有效期）
-  H-->>O: approve 或 reject
-  alt 批准且 now < approval_expiry
-    O->>L: 提交幂等授权键
-    L->>X: 生成结算 outbox 事件
-    X->>S: 发送结算请求
-    S-->>Q: ack=ok 或 ack=uncertain/none
-    O->>Q: settled 或 pending_reconciliation
-  else 拒绝或过期
-    O->>Q: 释放预留并人工接管
-  end
+flowchart TD
+  A[受理索赔] --> B[执行资格与金额规则]
+  B -->|缺件| C[发起补件并等待截止]
+  C -->|收到补件| D[重跑规则]
+  D -->|仍缺件或不合格| T1([终止：转人工跟进，不可授权])
+  C -->|超时| T1
+  B -->|规则通过| E{疑点信号?}
+  D -->|规则通过| E
+  E -->|deny| T2([终止：欺诈拒绝，不可授权])
+  E -->|clear| F[创建审批任务（对象/版本/金额/有效期）]
+  F --> G{审批决策}
+  G -->|reject| T3([终止：审批拒绝，不可授权])
+  G -->|决策时已过期| T4([终止：审批过期，不可授权])
+  G -->|approve 且未过期| H{授权门禁}
+  H -->|业务键冲突或重复| T5([终止：人工复核，不新增授权])
+  H -->|新授权写入成功| I[仅发送一次结算 outbox 事件]
+  I --> J{结算回执}
+  J -->|ack=ok| T6([终止：已结算])
+  J -->|ack=uncertain 或 none| T7([终止：待人工对账])
 ```
 
 ## 12）量化 Q&A #1：达到多少案件规模才跨过投入盈亏平衡？
@@ -202,7 +184,7 @@ sequenceDiagram
 | DuplicateRateReduction | 0.18 | 比例 | 重复返工下降假设 |
 | ReworkMinutes | 11 | 分钟/件 | 可避免返工时长 |
 | LoadedRatePerHour | 52 | USD/小时 | 综合人力单价 |
-| MonthlyIncrementalInvestment | 70,000 | USD/月 | 相对基线的月化增量投入 |
+| MonthlyIncrementalInvestment | 70,000 | USD/月 | 敏感性场景输入；独立于第 17 节路线总额 |
 
 - 公式：
   - `SavingsPerCase = DuplicateRateReduction * ReworkMinutes / 60 * LoadedRatePerHour = 1.716 USD/件`
@@ -210,6 +192,7 @@ sequenceDiagram
   - `BreakEvenCases = ceil(MonthlyIncrementalInvestment / SavingsPerCase) = 40,793 件/月`
 - 解释：
   - 在该组假设下，`42,000 > 40,793`，月度节省可覆盖月度增量投入。
+  - 该值属于独立敏感性场景，不是由第 17 节路线总额直接推导。
 
 ## 13）量化 Q&A #2：审批席位怎么估算？
 - 公式：
@@ -264,30 +247,36 @@ sequenceDiagram
 - 边界：
   - 当不确定率超过 `2.5%`，应触发集成与流程联动复盘。
 
-## 17）三年 TCO：单位、参数与推导（synthetic）
+## 17）三年 TCO：独立占位式 synthetic 规划表
 - 下表是**sealed synthetic planning inputs**，不是供应商报价，也不是实测性能结论。
 
-| 分项公式 | Route A | Route B | Route C | Route D |
+| 分项（独立 synthetic 占位） | Route A | Route B | Route C | Route D |
 |---|---:|---:|---:|---:|
-| 平台/运行时 = `monthly_budget_usd * 36` | 420,000 | `unknown` | 280,000 | 95,000 |
-| 集成人工 = `eng_hours * loaded_rate` | 360,000 | 210,000 | 520,000 | 340,000 |
-| 运维人工 = `ops_hours * loaded_rate` | 390,000 | 270,000 | 510,000 | 620,000 |
-| 事故返工 = `events * avg_loss_per_event` | 180,000 | 230,000 | 240,000 | 760,000 |
+| 平台/运行时预算占位 | 420,000 | `unknown` | 280,000 | 95,000 |
+| 集成人工占位 | 360,000 | 210,000 | 520,000 | 340,000 |
+| 运维人工占位 | 390,000 | 270,000 | 510,000 | 620,000 |
+| 事故返工占位 | 180,000 | 230,000 | 240,000 | 760,000 |
 | **三年合计** | **1,350,000** | **`unknown`** | **1,550,000** | **1,815,000** |
 
+- 披露：
+  - 这些分项是独立规划占位，不是本文中可完全复算的供应商报价模型；
+  - 不能仅据此宣称某供应商路线“必然更优”。
 - Route B 披露：
   - `known_subtotal = 210,000 + 270,000 + 230,000 = 710,000`
   - 最终总额在供应商报价与范围分解确认前保持 `unknown`。
 - 对商业平台“中/受限”等比较在本文中属于设计假设，必须由 RFI/POC 证据补全。
 
-## 18）同口径盈亏平衡示例（复用第 12 节参数）
+## 18）盈亏平衡敏感性示例（供应商无关假设）
 - 复用参数：
   - `SavingsPerCase = 1.716 USD/件`
   - `MonthlyIncrementalInvestment = 70,000 USD/月`
   - `BreakEvenCases = 40,793 件/月`
+- 边界：
+  - `MonthlyIncrementalInvestment = 70,000` 是独立敏感性假设，并非由第 17 节路线总额直接推导；
+  - 不能仅凭该值得出“某供应商路线必然优于其他路线”的结论。
 - 规划解释：
   - 低于该规模时，更适合分阶段上线或缩小覆盖范围；
-  - 高于该规模时，Route A 的治理收益更容易覆盖投入成本。
+  - 高于该规模时，示例敏感性计算显示治理投入更容易被业务量吸收。
 - 本节为规划估算，不宣称排队时延或 SLA 的生产实测。
 
 ## 19）企业场景 A：全球 OEM 经销商保修网络
@@ -338,7 +327,7 @@ sequenceDiagram
 ```python
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from decimal import Decimal
+from typing import Literal
 
 @dataclass(frozen=True)
 class ClaimEvent:
@@ -356,9 +345,10 @@ class ClaimEvent:
 
 class ClaimEngine:
     def __init__(self) -> None:
-        self.seen_events: set[str] = set()
-        self.business_auth: dict[tuple[str, str, str], tuple[str, int, str]] = {}
+        self.seen_events: set[tuple[str, str]] = set()
+        self.business_auth: dict[tuple[str, str, str], dict[str, object]] = {}
         self.audit: list[tuple[str, str]] = []
+        self.outbox_dispatch_count = 0
 
     @staticmethod
     def _business_key(e: ClaimEvent) -> tuple[str, str, str]:
@@ -372,22 +362,20 @@ class ClaimEngine:
         if e.action != "authorize":
             self.audit.append((e.claim_id, "invalid_action"))
             return "invalid_action"
+        if isinstance(e.amount_cents, bool) or not isinstance(e.amount_cents, int):
+            self.audit.append((e.claim_id, "invalid_amount_type"))
+            return "invalid_amount_type"
         if e.amount_cents <= 0:
-            self.audit.append((e.claim_id, "invalid_amount"))
-            return "invalid_amount"
-        if e.event_id in self.seen_events:
+            self.audit.append((e.claim_id, "invalid_amount_value"))
+            return "invalid_amount_value"
+        if e.approved not in {True, False, None}:
+            self.audit.append((e.claim_id, "invalid_approved_type"))
+            return "invalid_approved_type"
+        tenant_event_key = (e.tenant_id, e.event_id)
+        if tenant_event_key in self.seen_events:
             self.audit.append((e.claim_id, "duplicate_event_replay_ignored"))
             return "duplicate_event_replay_ignored"
-        self.seen_events.add(e.event_id)
-        if now >= e.approval_expiry:
-            self.audit.append((e.claim_id, "approval_expired_release_reservation"))
-            return "approval_expired_release_reservation"
-        if e.approved is False:
-            self.audit.append((e.claim_id, "rejected_manual_followup"))
-            return "rejected_manual_followup"
-        if e.approved is None:
-            self.audit.append((e.claim_id, "pending_human_approval"))
-            return "pending_human_approval"
+        self.seen_events.add(tenant_event_key)
         if e.settlement_ack not in {None, "ok", "uncertain"}:
             self.audit.append((e.claim_id, "invalid_settlement_ack"))
             return "invalid_settlement_ack"
@@ -396,14 +384,39 @@ class ClaimEngine:
         fp = self._fingerprint(e)
         existing = self.business_auth.get(key)
         if existing is not None:
-            if existing != fp:
+            old_fp = existing["fingerprint"]
+            old_status = existing["status"]
+            if old_fp != fp:
                 self.audit.append((e.claim_id, "business_conflict_manual_review"))
                 return "business_conflict_manual_review"
+            if old_status == "authorized_pending_reconciliation" and e.settlement_ack == "ok":
+                existing["status"] = "authorized_and_settled"
+                self.audit.append((e.claim_id, "reconciliation_confirmed_settled"))
+                return "reconciliation_confirmed_settled"
+            if old_status == "authorized_pending_reconciliation" and e.settlement_ack in {None, "uncertain"}:
+                self.audit.append((e.claim_id, "reconciliation_still_pending_manual"))
+                return "reconciliation_still_pending_manual"
             self.audit.append((e.claim_id, "duplicate_business_authorization_blocked"))
             return "duplicate_business_authorization_blocked"
 
-        self.business_auth[key] = fp
+        if e.approved is False:
+            self.audit.append((e.claim_id, "rejected_manual_followup"))
+            return "rejected_manual_followup"
+        if e.approved is None:
+            self.audit.append((e.claim_id, "pending_human_approval"))
+            return "pending_human_approval"
+        if now >= e.approval_expiry:
+            self.audit.append((e.claim_id, "approval_expired_manual_followup"))
+            return "approval_expired_manual_followup"
+
+        status: Literal["authorized_and_settled", "authorized_pending_reconciliation"]
         if e.settlement_ack == "ok":
+            status = "authorized_and_settled"
+        else:
+            status = "authorized_pending_reconciliation"
+        self.business_auth[key] = {"fingerprint": fp, "status": status, "authorization_count": 1}
+        self.outbox_dispatch_count += 1
+        if status == "authorized_and_settled":
             self.audit.append((e.claim_id, "authorized_and_settled"))
             return "authorized_and_settled"
         self.audit.append((e.claim_id, "authorized_pending_reconciliation"))
@@ -412,19 +425,24 @@ class ClaimEngine:
 if __name__ == "__main__":
     now = datetime(2026, 12, 22, 1, 0, 0)
     engine = ClaimEngine()
-    t = "tenant-a"
-    base = dict(tenant_id=t, contract_id="CTR-1", rule_version="r5")
+    base = dict(contract_id="CTR-1", rule_version="r5")
 
     cases = [
-        ("approved_ok", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "authorized_and_settled"),
-        ("rejected", ClaimEvent(**base, claim_id="CLM-REJ", authorization_version="v1", event_id="evt-b", action="authorize", amount_cents=78000, approval_expiry=now + timedelta(minutes=10), approved=False, settlement_ack=None), "rejected_manual_followup"),
-        ("expired_at_now", ClaimEvent(**base, claim_id="CLM-EXP", authorization_version="v1", event_id="evt-c", action="authorize", amount_cents=62000, approval_expiry=now, approved=True, settlement_ack="ok"), "approval_expired_release_reservation"),
-        ("same_event_replay", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_event_replay_ignored"),
-        ("same_business_new_event", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-d", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_business_authorization_blocked"),
-        ("business_conflict_amount", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-e", action="authorize", amount_cents=54100, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "business_conflict_manual_review"),
-        ("no_ack", ClaimEvent(**base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-f", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack=None), "authorized_pending_reconciliation"),
-        ("uncertain_ack", ClaimEvent(**base, claim_id="CLM-UNS", authorization_version="v3", event_id="evt-g", action="authorize", amount_cents=93000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "authorized_pending_reconciliation"),
-        ("invalid_action", ClaimEvent(**base, claim_id="CLM-BAD", authorization_version="v4", event_id="evt-h", action="noop", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_action"),
+        ("approved_ok", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "authorized_and_settled"),
+        ("cross_tenant_same_event_id", ClaimEvent(tenant_id="tenant-b", **base, claim_id="CLM-B-1", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=45000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "authorized_and_settled"),
+        ("rejected", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-REJ", authorization_version="v1", event_id="evt-b", action="authorize", amount_cents=78000, approval_expiry=now + timedelta(minutes=10), approved=False, settlement_ack=None), "rejected_manual_followup"),
+        ("expired_at_now", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-EXP", authorization_version="v1", event_id="evt-c", action="authorize", amount_cents=62000, approval_expiry=now, approved=True, settlement_ack="ok"), "approval_expired_manual_followup"),
+        ("same_event_replay", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_event_replay_ignored"),
+        ("same_business_new_event", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-d", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_business_authorization_blocked"),
+        ("business_conflict_amount", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-e", action="authorize", amount_cents=54100, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "business_conflict_manual_review"),
+        ("no_ack", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-f", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack=None), "authorized_pending_reconciliation"),
+        ("uncertain_ack", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-UNS", authorization_version="v3", event_id="evt-g", action="authorize", amount_cents=93000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "authorized_pending_reconciliation"),
+        ("pending_uncertain_followup", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-j", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "reconciliation_still_pending_manual"),
+        ("pending_to_settled_ack_update_after_expiry", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-i", action="authorize", amount_cents=91000, approval_expiry=now - timedelta(minutes=1), approved=True, settlement_ack="ok"), "reconciliation_confirmed_settled"),
+        ("post_settled_followup", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-m", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "duplicate_business_authorization_blocked"),
+        ("invalid_action", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-BAD", authorization_version="v4", event_id="evt-h", action="noop", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_action"),
+        ("invalid_approved_type", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TYPE", authorization_version="v5", event_id="evt-k", action="authorize", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved="false", settlement_ack="ok"), "invalid_approved_type"),
+        ("invalid_amount_type", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-AMT", authorization_version="v6", event_id="evt-l", action="authorize", amount_cents=0.1, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_amount_type"),
     ]
 
     for label, event, expected in cases:
@@ -432,8 +450,12 @@ if __name__ == "__main__":
         print(label, result)
         assert result == expected, f"{label}: expected {expected}, got {result}"
 
-    assert len(engine.business_auth) == 3, f"expected 3 business authorizations, got {len(engine.business_auth)}"
+    assert len(engine.business_auth) == 4, f"expected 4 business authorizations, got {len(engine.business_auth)}"
+    assert engine.outbox_dispatch_count == 4, f"expected 4 outbox dispatches, got {engine.outbox_dispatch_count}"
+    nack_key = ("tenant-a", "CLM-NACK", "v2")
+    assert engine.business_auth[nack_key]["status"] == "authorized_and_settled"
     print("business_authorizations", len(engine.business_auth))
+    print("outbox_dispatch_count", engine.outbox_dispatch_count)
     print("audit_rows", len(engine.audit))
 ```
 - 工程边界说明：
@@ -444,6 +466,7 @@ if __name__ == "__main__":
 ## 24）Service Bus SDK 适配边界示例（离线可测，不发送真实消息）
 ```python
 from dataclasses import dataclass
+from typing import Any, Protocol
 
 @dataclass(frozen=True)
 class OutboxRecord:
@@ -453,16 +476,38 @@ class OutboxRecord:
     event_id: str
     payload_json: str
 
-def build_service_bus_envelope(rec: OutboxRecord) -> dict:
-    business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
-    return {
-        "message_id": rec.event_id,                # 传输层重放标识
-        "session_id": business_id,                 # 会话内顺序键
-        "application_properties": {"business_id": business_id},
-        "body": rec.payload_json,
-    }
+try:
+    from azure.servicebus import ServiceBusMessage as AzureServiceBusMessage
+except Exception:
+    AzureServiceBusMessage = None
 
-# 处理器仍需在业务层用 business_id + version 做幂等校验。
+class MessageFactory(Protocol):
+    def __call__(self, *, body: str, message_id: str, session_id: str, application_properties: dict[str, str]) -> Any: ...
+
+def build_service_bus_message(rec: OutboxRecord, message_factory: MessageFactory) -> Any:
+    business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
+    return message_factory(
+        body=rec.payload_json,
+        message_id=rec.event_id,                   # 传输层重放标识
+        session_id=business_id,                    # 仅在该 session_id 内保证顺序
+        application_properties={"business_id": business_id},
+    )
+
+if __name__ == "__main__":
+    captured: dict[str, Any] = {}
+    def fake_factory(**kwargs: Any) -> dict[str, Any]:
+        captured.update(kwargs)
+        return {"mock": True, **kwargs}
+
+    record = OutboxRecord("tenant-a", "CLM-100", "v3", "evt-900", "{\"amount\":54000}")
+    _msg = build_service_bus_message(record, fake_factory)
+    assert captured["message_id"] == "evt-900"
+    assert captured["session_id"] == "tenant-a:CLM-100:v3"
+    assert captured["application_properties"]["business_id"] == "tenant-a:CLM-100:v3"
+    print("sdk_adapter_mock_call_ok")
+
+# Session 顺序仅限单一 session_id，不代表跨服务/跨版本业务防重。
+# 即使 Azure SDK 可导入（AzureServiceBusMessage），本示例也不执行真实云发送。
 ```
 
 ## 25）学习入口与来源核验边界
