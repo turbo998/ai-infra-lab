@@ -159,7 +159,10 @@
   - `base_session_cost = 0.0113 USD`
   - `sessions_per_case = 42`
   - `governance_factor = 1.18`
-  - `cost_per_1k = 560.4 USD`
+  - `cost_per_1k = 0.0113 * 42 * 1000 * 1.18 = 560.028 USD`
+  - 四舍五入：两位小数 `560.03 USD`（一位小数 `560.0 USD`）
+
+以上参数已封存于 `benchmark-data-round57.json > model_inputs.cost_guardrail_per_1k_cases`，并标注为 `synthetic`。
 
 ---
 
@@ -176,35 +179,51 @@
   - `retraining_avoidance = 0.17M`
   - `net_benefit = +0.04M`
 - 结论：可作为阶段性过渡，不宜默认长期主路径。
+- 边界：此处仅为封存 synthetic 输入下的条件化比较，不宣称“全局最优”。
 
 ---
 
-## 11）端到端架构图（控制平面 / 数据平面）
+## 11）端到端架构图（Azure 组件映射：控制平面 / 数据平面 / 网络边界）
 
 ```mermaid
 flowchart LR
   subgraph CP[控制平面]
-    P1[策略注册]
-    P2[身份委托/OBO]
-    P3[预算与审批阈值]
-    P4[审计证据账本]
+    P1[API Management Policy Runtime]
+    P2[Entra Workload Identity]
+    P3[Durable Functions Orchestrator]
+    P4[Cosmos DB 审批与审计权威状态库]
+    P5[Azure Monitor / App Insights]
+  end
+
+  subgraph INBOUND[私网入站边界（Private Endpoint）]
+    D1[APIM 私网入口]
   end
 
   subgraph DP[数据平面]
-    D1[转诊请求接入]
-    D2[床位容量状态]
-    D3[运力队列]
-    D4[路由建议引擎]
-    D5[人工审批任务中心]
-    D6[执行与通知]
+    D2[Service Bus transfer-intake queue]
+    D3[Durable Activities: 容量与运力校验]
+    D4[Service Bus dispatch queue]
+    D5[Azure AI Search 运营手册检索]
+    D6[执行适配器: 通知与回写]
   end
 
-  P1 --> D4
+  subgraph OUTBOUND[受控出站边界]
+    E1[Azure Firewall / 网络策略 allowlist]
+  end
+
+  D1 --> D2 --> D3 --> D4 --> D6
+  D3 --> D5
+  D6 --> E1
+  P1 --> D1
   P2 --> D1
-  P3 --> D5
-  D1 --> D2 --> D4 --> D5 --> D6
-  D6 --> P4
+  P3 --> D2
+  D3 --> P4
+  D6 --> P5
 ```
+
+- **入站**：通过 `Private Endpoint` 将 APIM 入口限制在私网连接。  
+- **出站**：通过 `Firewall/网络策略` 控制可访问目标，不等同于入站私网连接能力。  
+- 该图强调组件职责与边界，不代表已完成部署验证。
 
 ---
 
@@ -220,92 +239,85 @@ sequenceDiagram
   participant H2 as 接收医院运营
 
   H1->>CC: 提交转运请求（仅运营字段）
-  CC->>AG: 策略校验 + 容量检索
-  AG-->>CC: 候选路径 + 证据说明
+  CC->>AG: 策略校验 + 生成幂等键
+  AG->>H2: 请求床位预留（含有效期）
+  H2-->>AG: reservation_id + expiry
+  AG->>TR: 预检查运力时窗
+  TR-->>AG: 运力可用性结果
+  AG-->>CC: 候选路径 + reservation_id + idempotency_key
   CC->>AP: 阈值触发审批
-  AP-->>CC: 通过/拒绝/退回补充
-  CC->>TR: 审批后下发运力任务
-  TR->>H2: 同步 ETA 与交接窗口
-  H2-->>CC: 床位接收确认
+  alt 审批通过且 reservation 未过期
+    AP-->>CC: Approve
+    CC->>TR: 提交派单（携带 idempotency_key）
+    TR-->>CC: 派单受理
+    CC->>H2: 确认交接窗口
+  else 审批拒绝 / reservation 过期 / 审批超时
+    AP-->>CC: Reject or Timeout
+    CC->>AG: 释放 reservation + 记录补偿
+    CC-->>CC: 人工接管
+  end
 ```
 
 ---
 
-## 13）SDK 示例（非临床审批感知编排）
+## 13）SDK 示例（非临床检索建议；审批必须由服务端权威记录判定）
+
+前置条件（查阅后按环境核实）：
+- `DefaultAzureCredential` 绑定托管身份，授予 `Search Index Data Reader`（数据平面 RBAC）。
+- `Azure AI Search` 通过私网入口访问，并完成 Private DNS 解析。
+- 示例仅演示检索与建议拼装；不执行真实云调用、不执行审批/派单动作。
 
 ```python
 from azure.identity import DefaultAzureCredential
-from azure.core.credentials import AzureKeyCredential
 from azure.search.documents import SearchClient
 
 credential = DefaultAzureCredential()
 search = SearchClient(
     endpoint="https://contoso-search.search.windows.net",
     index_name="neurocritical-transfer-runbooks",
-    credential=AzureKeyCredential("REPLACE_WITH_KEY")
+    credential=credential
 )
 
-def build_nonclinical_recommendation(request_ctx: dict) -> dict:
+def build_nonclinical_recommendation(request_ctx: dict, approval_record: dict) -> dict:
+    if not approval_record.get("server_verified", False):
+        return {
+            "operation_only": True,
+            "action": "manual_takeover_required",
+            "reason": "approval record not server-verified"
+        }
+
+    # 仅检索非临床运行手册，不执行任何审批或派单
     docs = search.search(
         search_text=request_ctx["incident_type"],
-        filter="domain eq 'operations' and approvalRequired eq true"
+        filter="domain eq 'operations' and approvalRequired eq true",
+        top=5
     )
     evidence = [d["title"] for d in docs]
     return {
         "operation_only": True,
         "requires_human_approval": request_ctx["approval_tier"] >= 2,
-        "evidence_titles": evidence[:5]
+        "evidence_titles": evidence
     }
 ```
 
----
-
-## 14）Bicep 示例（私网与审批队列基线）
-
-```bicep
-param location string = resourceGroup().location
-param apimName string
-param sbNamespace string
-
-resource apim 'Microsoft.ApiManagement/service@2023-05-01-preview' = {
-  name: apimName
-  location: location
-  sku: { name: 'Premium' capacity: 1 }
-  properties: {
-    virtualNetworkType: 'External'
-    publicNetworkAccess: 'Disabled'
-  }
-}
-
-resource sb 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
-  name: sbNamespace
-  location: location
-  sku: { name: 'Premium' tier: 'Premium' capacity: 1 }
-}
-```
+> 不可信任客户端标头（如 `x-scope`、`x-approval-token`）作为权限事实；审批必须由服务端验证的审批记录与业务状态共同判定。
 
 ---
 
-## 15）APIM policy 示例（审批门禁 + 出站边界）
+## 14）私网与审批队列说明（非部署脚本）
 
-```xml
-<policies>
-  <inbound>
-    <base />
-    <check-header name="x-approval-token" failed-check-httpcode="403"
-                  failed-check-error-message="Human approval token required" />
-    <set-variable name="isNonClinical" value="@(context.Request.Headers.GetValueOrDefault("x-scope","") == "operations")" />
-    <choose>
-      <when condition="@(context.Variables.GetValueOrDefault<bool>("isNonClinical") == false)">
-        <return-response>
-          <set-status code="400" reason="Only non-clinical scope allowed" />
-        </return-response>
-      </when>
-    </choose>
-  </inbound>
-  <outbound><base /></outbound>
-</policies>
-```
+- 本轮删除了先前可能误导为“可直接部署”的 Bicep 片段。  
+- 原片段未完整表达 `Private Endpoint / DNS / 子网 / queue` 资源关系，不应作为部署基线。  
+- 请按官方文档在独立 IaC 蓝图中实现并验证，再用于生产门禁（见 §22 参考）。
+
+---
+
+## 15）审批门禁可信性边界说明（非可部署策略证明）
+
+- 本轮删除了先前 XML 片段，避免将“字段存在性检查”误判为可用审批门禁。  
+- 合规门禁至少需要：审批主体、审批对象、有效期、业务状态与幂等关系的服务端联合校验。  
+- 出站控制应由网络策略/Firewall 证明，不应由请求头部检查替代。  
+- 如需 APIM 策略落地，请在已验证的策略仓中配套回归测试与变更审计。
 
 ---
 
@@ -375,6 +387,11 @@ resource sb 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
 - `total_3y = platform + runtime + compliance + operations`
 - `relative_factor = route_total / min(route_total)`
 
+说明：
+
+- 四项分项来自人工规划输入（manual planning inputs），不是供应商账单或实测遥测。
+- 采购或验收前必须用财务与运行数据替换。
+
 盈亏平衡提示：
 
 - 只有当迁移收益（风险下降、合同抵扣、培训节约）长期超过年化 TCO 差额时，才应偏离 Route A。
@@ -391,20 +408,21 @@ resource sb 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
 
 ---
 
-## 22）官方来源锚点（抓取日期：2026-12-21）
+## 22）官方参考（查阅索引，待逐条核验）
 
-- Azure API Management AI Gateway：  
-  `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview`
-- Azure Container Apps Sessions：  
-  `https://learn.microsoft.com/en-us/azure/container-apps/sessions`
-- Azure Monitor：  
-  `https://learn.microsoft.com/en-us/azure/azure-monitor/`
-- AWS Bedrock：  
-  `https://docs.aws.amazon.com/bedrock/`
-- Google Vertex AI：  
-  `https://cloud.google.com/vertex-ai/docs`
-- OpenTelemetry：  
-  `https://opentelemetry.io/docs/`
+- Azure AI Foundry Agent Service（概览，待核验）：  
+  `https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview`
+- Durable Functions（编排与外部事件，待核验）：  
+  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview`  
+  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-external-events`
+- Azure Service Bus（Queue/Topic 概念，待核验）：  
+  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions`
+- Azure AI Search 数据平面 RBAC（待核验）：  
+  `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`
+- API Management AI Gateway 与网络限制（待核验）：  
+  `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview`  
+  `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`  
+  `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`
 
 ---
 

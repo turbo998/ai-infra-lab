@@ -4,7 +4,9 @@
     "round": 57,
     "classification": "synthetic_assumption_baseline",
     "currency": "USD",
-    "horizon_years": 3
+    "horizon_years": 3,
+    "input_kind": "manual_planning_inputs",
+    "input_boundary": "These four cost buckets are human planning assumptions, not cloud provider billing exports or measured runtime telemetry."
   },
   "workload_assumptions": {
     "daily_events": 247000,
@@ -52,5 +54,5 @@
       "operations_and_risk_exposure_musd": 4.6
     }
   ],
-  "disclaimer": "Synthetic planning assumptions only. This file is not billing evidence and must be replaced with measured cloud and finance data during production readiness."
+  "disclaimer": "Synthetic planning assumptions only. The four route cost buckets are manually curated planning inputs, not vendor invoices and not measured performance output. Use only for conditional comparison in this sealed envelope."
 }

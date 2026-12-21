@@ -159,7 +159,10 @@
   - `base_session_cost = 0.0113 USD`
   - `sessions_per_case = 42`
   - `governance_factor = 1.18`
-  - `cost_per_1k = 0.0113 * 42 * 1000 * 1.18 = 560.4 USD`
+  - `cost_per_1k = 0.0113 * 42 * 1000 * 1.18 = 560.028 USD`
+  - Rounded value: `560.03 USD` (2 decimals) / `560.0 USD` (1 decimal)
+
+These parameters are sealed in `benchmark-data-round57.json > model_inputs.cost_guardrail_per_1k_cases` and explicitly labeled `synthetic`.
 
 ---
 
@@ -176,35 +179,51 @@
   - `retraining_avoidance = 0.17M`
   - `net_benefit = 0.64 - 0.60 = +0.04M`
 - Then Route B may be acceptable for transition phase (time-boxed), not default steady-state.
+- Boundary: this is a conditional decision under sealed synthetic assumptions, not a global superiority claim.
 
 ---
 
-## 11) End-to-end architecture diagram (control plane vs data plane)
+## 11) End-to-end architecture diagram (Azure component mapping + network boundaries)
 
 ```mermaid
 flowchart LR
   subgraph CP[Control Plane]
-    P1[Policy Registry]
-    P2[Identity Delegation/OBO]
-    P3[Budget & Approval Rules]
-    P4[Audit Evidence Ledger]
+    P1[API Management Policy Runtime]
+    P2[Entra Workload Identity]
+    P3[Durable Functions Orchestrator]
+    P4[Cosmos DB authoritative approval + audit state]
+    P5[Azure Monitor / App Insights]
+  end
+
+  subgraph INBOUND[Private Endpoint ingress boundary]
+    D1[APIM private ingress]
   end
 
   subgraph DP[Data Plane]
-    D1[Transfer Request Intake]
-    D2[Bed & Capacity State]
-    D3[Transport Dispatch Queue]
-    D4[Routing Suggestion Engine]
-    D5[Human Approval Task Hub]
-    D6[Execution + Notification]
+    D2[Service Bus transfer-intake queue]
+    D3[Durable Activities: bed and transport checks]
+    D4[Service Bus dispatch queue]
+    D5[Azure AI Search operations runbook retrieval]
+    D6[Execution adapters: notify and reconcile]
   end
 
-  P1 --> D4
+  subgraph OUTBOUND[Controlled egress boundary]
+    E1[Azure Firewall / network-policy allowlist]
+  end
+
+  D1 --> D2 --> D3 --> D4 --> D6
+  D3 --> D5
+  D6 --> E1
+  P1 --> D1
   P2 --> D1
-  P3 --> D5
-  D1 --> D2 --> D4 --> D5 --> D6
-  D6 --> P4
+  P3 --> D2
+  D3 --> P4
+  D6 --> P5
 ```
+
+- **Ingress** capability is provided by private endpoint connectivity.
+- **Egress** control is enforced by firewall/network policy and should be validated separately.
+- This section is a component/boundary map, not a deployment proof.
 
 ---
 
@@ -220,93 +239,85 @@ sequenceDiagram
   participant H2 as Receiving Hospital Ops
 
   H1->>CC: Submit transfer request (operational data only)
-  CC->>AG: Validate policy + fetch capacity context
-  AG-->>CC: Ranked routing options + rationale
+  CC->>AG: Validate policy + generate idempotency key
+  AG->>H2: Request bed reservation (with expiry)
+  H2-->>AG: reservation_id + expiry
+  AG->>TR: Pre-check transport slot
+  TR-->>AG: transport feasibility
+  AG-->>CC: Ranked options + reservation_id + idempotency_key
   CC->>AP: Approval request when threshold exceeded
-  AP-->>CC: Approve/Reject/Request edits
-  CC->>TR: Dispatch transport task after approval
-  TR->>H2: ETA + handoff logistics
-  H2-->>CC: Bed acceptance confirmation
+  alt Approved and reservation still valid
+    AP-->>CC: Approve
+    CC->>TR: Submit dispatch with idempotency_key
+    TR-->>CC: Dispatch accepted
+    CC->>H2: Confirm handoff window
+  else Rejected / expired / timeout
+    AP-->>CC: Reject or Timeout
+    CC->>AG: Release reservation + compensation record
+    CC-->>CC: Manual takeover
+  end
 ```
 
 ---
 
-## 13) SDK example (non-clinical approval-aware orchestration)
+## 13) SDK example (non-clinical retrieval only; approval requires server-verified records)
+
+Prerequisites (reference-first, verify in target environment):
+- Managed identity with `DefaultAzureCredential` mapped to `Search Index Data Reader` data-plane role.
+- `Azure AI Search` reachable via private endpoint and private DNS.
+- This snippet demonstrates retrieval shaping only; it must not execute approval/dispatch actions.
 
 ```python
 from azure.identity import DefaultAzureCredential
-from azure.core.credentials import AzureKeyCredential
 from azure.search.documents import SearchClient
 
 credential = DefaultAzureCredential()
 search = SearchClient(
     endpoint="https://contoso-search.search.windows.net",
     index_name="neurocritical-transfer-runbooks",
-    credential=AzureKeyCredential("REPLACE_WITH_KEY")
+    credential=credential
 )
 
-def build_nonclinical_recommendation(request_ctx: dict) -> dict:
-    # Non-clinical context only: bed, transport, queue, approval tier
+def build_nonclinical_recommendation(request_ctx: dict, approval_record: dict) -> dict:
+    if not approval_record.get("server_verified", False):
+        return {
+            "operation_only": True,
+            "action": "manual_takeover_required",
+            "reason": "approval record not server-verified"
+        }
+
+    # Retrieval only for non-clinical operations runbooks.
     docs = search.search(
         search_text=request_ctx["incident_type"],
-        filter="domain eq 'operations' and approvalRequired eq true"
+        filter="domain eq 'operations' and approvalRequired eq true",
+        top=5
     )
     evidence = [d["title"] for d in docs]
     return {
         "operation_only": True,
         "requires_human_approval": request_ctx["approval_tier"] >= 2,
-        "evidence_titles": evidence[:5]
+        "evidence_titles": evidence
     }
 ```
 
----
-
-## 14) Bicep example (private endpoint + approval queue baseline)
-
-```bicep
-param location string = resourceGroup().location
-param apimName string
-param sbNamespace string
-
-resource apim 'Microsoft.ApiManagement/service@2023-05-01-preview' = {
-  name: apimName
-  location: location
-  sku: { name: 'Premium' capacity: 1 }
-  properties: {
-    virtualNetworkType: 'External'
-    publicNetworkAccess: 'Disabled'
-  }
-}
-
-resource sb 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
-  name: sbNamespace
-  location: location
-  sku: { name: 'Premium' tier: 'Premium' capacity: 1 }
-}
-```
+> Never treat client headers (`x-scope`, `x-approval-token`) as authority facts. Approval must be determined by server-validated approval records and business state.
 
 ---
 
-## 15) APIM policy snippet (approval gate + egress boundary)
+## 14) Private-network + approval-queue note (non-deployable summary)
 
-```xml
-<policies>
-  <inbound>
-    <base />
-    <check-header name="x-approval-token" failed-check-httpcode="403"
-                  failed-check-error-message="Human approval token required" />
-    <set-variable name="isNonClinical" value="@(context.Request.Headers.GetValueOrDefault("x-scope","") == "operations")" />
-    <choose>
-      <when condition="@(context.Variables.GetValueOrDefault<bool>("isNonClinical") == false)">
-        <return-response>
-          <set-status code="400" reason="Only non-clinical scope allowed" />
-        </return-response>
-      </when>
-    </choose>
-  </inbound>
-  <outbound><base /></outbound>
-</policies>
-```
+- The previous Bicep snippet was removed to avoid implying deployable completeness.
+- It did not define the full private endpoint/DNS/subnet/queue topology and must not be used as a deployment baseline.
+- Production IaC should be built and validated in dedicated blueprints with explicit resource dependency checks (see §22 references).
+
+---
+
+## 15) Approval-gate trust boundary note (not a deployable policy proof)
+
+- The prior XML snippet was removed because header presence checks can be misread as complete approval validation.
+- A credible approval gate must verify subject/object/expiry/business-state linkage on the server side.
+- Egress control must be proven by network policy/firewall controls, not by request-header checks.
+- Use validated policy repositories with regression tests for production APIM policy rollout.
 
 ---
 
@@ -376,6 +387,11 @@ Formula:
 - `total_3y = platform + runtime + compliance + operations`
 - `relative_factor = route_total / min(route_total)`
 
+Notes:
+
+- The four route cost buckets are manual planning inputs.
+- They are not vendor billing exports and not measured runtime telemetry.
+
 Breakeven reminder:
 
 - You can only override Route A if measurable transition benefits exceed annualized TCO delta under your approved finance model.
@@ -392,20 +408,21 @@ Breakeven reminder:
 
 ---
 
-## 22) Source anchors (official references, retrieved 2026-12-21)
+## 22) Official references (lookup index, pending per-link verification)
 
-- Azure API Management AI Gateway overview:  
-  `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview`
-- Azure Container Apps sessions:  
-  `https://learn.microsoft.com/en-us/azure/container-apps/sessions`
-- Azure Monitor documentation:  
-  `https://learn.microsoft.com/en-us/azure/azure-monitor/`
-- AWS Bedrock documentation:  
-  `https://docs.aws.amazon.com/bedrock/`
-- Google Vertex AI documentation:  
-  `https://cloud.google.com/vertex-ai/docs`
-- OpenTelemetry documentation:  
-  `https://opentelemetry.io/docs/`
+- Azure AI Foundry Agent Service overview (pending verification):  
+  `https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview`
+- Durable Functions orchestration and external events (pending verification):  
+  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview`  
+  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-external-events`
+- Azure Service Bus queue/topic concepts (pending verification):  
+  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions`
+- Azure AI Search data-plane RBAC (pending verification):  
+  `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`
+- API Management AI Gateway and network controls (pending verification):  
+  `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview`  
+  `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`  
+  `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`
 
 ---
 

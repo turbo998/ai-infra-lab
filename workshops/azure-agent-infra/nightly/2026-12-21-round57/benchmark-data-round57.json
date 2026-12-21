@@ -7,6 +7,41 @@
     "notes": "Synthetic architecture-comparison envelope for regional neurocritical transfer command (non-clinical operations only); latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
     "measurement_status": "not_measured"
   },
+  "model_inputs": {
+    "label": "synthetic",
+    "qpi": {
+      "active_cases": 4220,
+      "staffed_beds": 2650,
+      "pending_transfers": 910,
+      "transport_slots": 420
+    },
+    "eta_gap_minutes": {
+      "p90_actual_eta": 118,
+      "p50_actual_eta": 74
+    },
+    "approval_capacity": {
+      "approval_requests_per_hour": 380,
+      "avg_review_minutes": 2.4,
+      "utilization_target": 0.78
+    },
+    "cost_guardrail_per_1k_cases": {
+      "base_session_cost_usd": 0.0113,
+      "sessions_per_case": 42,
+      "governance_factor": 1.18
+    },
+    "breakeven_assumptions_musd": {
+      "migration_risk_reduction": 0.28,
+      "contract_credit": 0.19,
+      "retraining_avoidance": 0.17
+    },
+    "workbench_cost_demo": {
+      "baseline_concurrency": 1700,
+      "baseline_requests_per_min": 2140,
+      "concurrency_alpha": 0.06,
+      "requests_per_min_alpha": 0.04,
+      "sessions_per_case": 42
+    }
+  },
   "scenarios": [
     {
       "name": "normal_ops",
