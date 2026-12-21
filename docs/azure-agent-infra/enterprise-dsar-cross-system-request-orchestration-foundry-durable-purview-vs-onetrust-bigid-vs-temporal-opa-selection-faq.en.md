@@ -159,8 +159,9 @@ flowchart TD
   H -->|No| W[[Wait for trusted follow-up receipts]]
   W --> G
   H -->|Yes + access_export| J[Move to ready_for_delivery and stage export package]
-  J --> K[Re-validate identity, purpose, approval, revocation before delivery]
-  K --> T4([Terminal: completed_access_export])
+  J --> K{Delivery re-validation pass?}
+  K -->|Pass| T4([Terminal: completed_access_export])
+  K -->|Fail| T7([Terminal: delivery_blocked_*_manual_review])
   H -->|Yes + erase| T5([Terminal: completed_erase])
   W -->|Request revoked| T6([Terminal: revoked_after_partial])
   T6 -.note.-> N[Already-effective actions are not auto-reversible]
@@ -327,6 +328,7 @@ class DSAREngine:
         self.plans: dict[tuple[str, str, str], RequestPlan] = {}
         self.source_state: dict[tuple[str, str, str], dict[str, str]] = {}
         self.ready_for_delivery: set[tuple[str, str, str]] = set()
+        self.completed_requests: set[tuple[str, str, str]] = set()
         self.seen_events: set[tuple[str, str]] = set()
         self.dispatched_commands: set[str] = set()
         self.audit: list[tuple[str, str]] = []
@@ -399,9 +401,14 @@ class DSAREngine:
             return "worker_gate_blocked_legal_hold_conflict"
         return None
 
-    def _dispatch_once(self, plan: RequestPlan) -> None:
-        for source in plan.expected_sources:
-            command_id = self._command_id(plan.tenant_id, plan.request_id, plan.operation, source)
+    def _prevalidate_fanout_command_ids(self, plan: RequestPlan) -> list[tuple[str, str]]:
+        return [
+            (source, self._command_id(plan.tenant_id, plan.request_id, plan.operation, source))
+            for source in plan.expected_sources
+        ]
+
+    def _dispatch_once(self, plan: RequestPlan, command_pairs: list[tuple[str, str]]) -> None:
+        for source, command_id in command_pairs:
             if command_id in self.dispatched_commands:
                 continue
             self.dispatched_commands.add(command_id)
@@ -414,12 +421,6 @@ class DSAREngine:
             self.audit.append((e.request_id, shape_error))
             return shape_error
 
-        tenant_event = (e.tenant_id, e.event_id)
-        if tenant_event in self.seen_events:
-            self.audit.append((e.request_id, "duplicate_event_replay_ignored"))
-            return "duplicate_event_replay_ignored"
-        self.seen_events.add(tenant_event)
-
         key = self._request_key(e.tenant_id, e.request_id, e.operation)
         plan = self.plans.get(key)
         if plan is None:
@@ -427,6 +428,9 @@ class DSAREngine:
             reason = "operation_conflict" if other_ops else "blocked_unapproved_plan"
             self.audit.append((e.request_id, reason))
             return reason
+        if key in self.completed_requests:
+            self.audit.append((e.request_id, "request_already_completed"))
+            return "request_already_completed"
 
         if e.policy_version != plan.approved_policy_version:
             self.audit.append((e.request_id, "policy_version_conflict"))
@@ -450,12 +454,24 @@ class DSAREngine:
                 self.audit.append((e.request_id, "invalid_receipt_source_scope"))
                 return "invalid_receipt_source_scope"
 
+        try:
+            command_pairs = self._prevalidate_fanout_command_ids(plan)
+        except ValueError as ex:
+            self.audit.append((e.request_id, str(ex)))
+            return str(ex)
+
+        tenant_event = (e.tenant_id, e.event_id)
+        if tenant_event in self.seen_events:
+            self.audit.append((e.request_id, "duplicate_event_replay_ignored"))
+            return "duplicate_event_replay_ignored"
+        self.seen_events.add(tenant_event)
+
         worker_gate_error = self._worker_gate(plan, now)
         if worker_gate_error:
             self.audit.append((e.request_id, worker_gate_error))
             return worker_gate_error
 
-        self._dispatch_once(plan)
+        self._dispatch_once(plan, command_pairs)
 
         for source, status in e.source_receipts.items():
             if state[source] == "ok":
@@ -469,6 +485,7 @@ class DSAREngine:
                 result = "ready_for_delivery_access_export"
             else:
                 result = "completed_erase"
+                self.completed_requests.add(key)
             self.audit.append((e.request_id, result))
             return result
         self.audit.append((e.request_id, "partial_completed"))
@@ -488,6 +505,7 @@ class DSAREngine:
             return f"delivery_blocked_{worker_gate_error}"
 
         self.ready_for_delivery.remove(key)
+        self.completed_requests.add(key)
         self.audit.append((request_id, "completed_access_export"))
         return "completed_access_export"
 
@@ -546,6 +564,7 @@ if __name__ == "__main__":
 
     # access_export separates ready_for_delivery and final delivery gate completion
     assert engine.deliver_export("t1", "REQ-3", "v3", now) == "completed_access_export"
+    assert engine.process(DSAREvent("t1", "REQ-3", "e4b", "access_export", "v3", {}), now) == "request_already_completed"
     assert engine.deliver_export("t1", "REQ-3", "v3", now) == "delivery_not_ready"
     assert engine.deliver_export("t2", "REQ-9", "v2", now) == "delivery_blocked_policy_version_conflict"
 
@@ -556,6 +575,18 @@ if __name__ == "__main__":
     assert engine.process(DSAREvent("a", "b|c", "pipe-2", "access_export", "v3", {"crm": "ok"}), now) == "ready_for_delivery_access_export"
     pipe_ids = [cmd for (t, r, s, cmd) in engine.outbox if (t, r, s) in {("a|b", "c", "crm"), ("a", "b|c", "crm")}]
     assert len(pipe_ids) == 2 and len(set(pipe_ids)) == 2
+
+    # fan-out prevalidation: one oversized source command_id must not cause partial dispatch or seen_event writes
+    before_outbox = len(engine.outbox)
+    before_queued = engine.queued_command_count
+    before_seen = len(engine.seen_events)
+    engine.register_plan(RequestPlan("t-long", "REQ-LONG", "access_export", "v3", ("crm", "x" * 130), True, True, True, False, False, now + timedelta(hours=8)))
+    long_event = DSAREvent("t-long", "REQ-LONG", "e-long", "access_export", "v3", {"crm": "ok"})
+    assert engine.process(long_event, now) == "command_id_too_long"
+    assert engine.process(long_event, now) == "command_id_too_long"
+    assert len(engine.outbox) == before_outbox
+    assert engine.queued_command_count == before_queued
+    assert len(engine.seen_events) == before_seen
 
     # executable assertions for the 5 quantitative Q&As (synthetic)
     req = Decimal("18000")
