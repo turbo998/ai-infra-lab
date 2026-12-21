@@ -183,46 +183,48 @@
 
 ---
 
-## 11）端到端架构图（Azure 组件映射：控制平面 / 数据平面 / 网络边界）
+## 11）端到端架构图（Azure 组件映射：平台控制面 / 运行数据平面）
 
 ```mermaid
 flowchart LR
-  subgraph CP[控制平面]
-    P1[API Management Policy Runtime]
-    P2[Entra Workload Identity]
-    P3[Durable Functions Orchestrator]
-    P4[Cosmos DB 审批与审计权威状态库]
-    P5[Azure Monitor / App Insights]
+  subgraph CP[平台控制面]
+    P1[APIM Policy 配置与版本治理]
+    P2[Entra 身份与授权策略]
+    P3[受控出站策略（Firewall/Network Policy）]
+    P4[监控与审计配置]
   end
 
   subgraph INBOUND[私网入站边界（Private Endpoint）]
     D1[APIM 私网入口]
   end
 
-  subgraph DP[数据平面]
-    D2[Service Bus transfer-intake queue]
-    D3[Durable Activities: 容量与运力校验]
-    D4[Service Bus dispatch queue]
-    D5[Azure AI Search 运营手册检索]
-    D6[执行适配器: 通知与回写]
+  subgraph DP[运行数据平面/应用工作流]
+    D2[Foundry Agent Service（仅建议与检索工具编排）]
+    D3[模型调用 + AI Search 运营手册检索]
+    D4[Durable Functions 工作流编排]
+    D5[Cosmos DB 业务权威状态]
+    D6[服务端提交门禁：审批记录+reservation有效期+幂等业务状态]
+    D7[Service Bus dispatch queue]
+    D8[执行适配器: 通知与回写]
+    D9[补偿流与人工接管]
   end
 
-  subgraph OUTBOUND[受控出站边界]
-    E1[Azure Firewall / 网络策略 allowlist]
-  end
-
-  D1 --> D2 --> D3 --> D4 --> D6
-  D3 --> D5
-  D6 --> E1
+  D1 --> D2 --> D3 --> D4
+  D4 <--> D5
+  D4 --> D6
+  D6 --通过--> D7 --> D8
+  D6 --拒绝/过期/冲突--> D9
+  D9 --> D5
   P1 --> D1
-  P2 --> D1
-  P3 --> D2
-  D3 --> P4
-  D6 --> P5
+  P2 --> D2
+  P3 --> D8
+  P4 --> D4
 ```
 
 - **入站**：通过 `Private Endpoint` 将 APIM 入口限制在私网连接。  
 - **出站**：通过 `Firewall/网络策略` 控制可访问目标，不等同于入站私网连接能力。  
+- **职责边界**：Foundry Agent Service 仅生成建议与检索证据，不能直接提交派单。  
+- **提交门禁**：派单前必须通过服务端审批记录、reservation 有效期与幂等状态联合校验；失败进入补偿与人工接管。  
 - 该图强调组件职责与边界，不代表已完成部署验证。
 
 ---
@@ -265,7 +267,8 @@ sequenceDiagram
 前置条件（查阅后按环境核实）：
 - `DefaultAzureCredential` 绑定托管身份，授予 `Search Index Data Reader`（数据平面 RBAC）。
 - `Azure AI Search` 通过私网入口访问，并完成 Private DNS 解析。
-- 示例仅演示检索与建议拼装；不执行真实云调用、不执行审批/派单动作。
+- 本次仓内仅做离线语法/桩校验，未执行云调用；但运行此函数会发起 Search 数据平面读取，需凭据/网络/RBAC 就绪。
+- 示例仅演示检索与建议拼装，不执行审批/派单动作。
 
 ```python
 from azure.identity import DefaultAzureCredential

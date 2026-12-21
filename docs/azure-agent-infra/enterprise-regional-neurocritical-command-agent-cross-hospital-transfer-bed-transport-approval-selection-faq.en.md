@@ -183,46 +183,48 @@ These parameters are sealed in `benchmark-data-round57.json > model_inputs.cost_
 
 ---
 
-## 11) End-to-end architecture diagram (Azure component mapping + network boundaries)
+## 11) End-to-end architecture diagram (Azure mapping: platform control vs runtime data plane)
 
 ```mermaid
 flowchart LR
-  subgraph CP[Control Plane]
-    P1[API Management Policy Runtime]
-    P2[Entra Workload Identity]
-    P3[Durable Functions Orchestrator]
-    P4[Cosmos DB authoritative approval + audit state]
-    P5[Azure Monitor / App Insights]
+  subgraph CP[Platform control plane]
+    P1[APIM policy configuration + version governance]
+    P2[Entra identity and authorization policy]
+    P3[Controlled egress policy (Firewall/Network Policy)]
+    P4[Monitoring and audit configuration]
   end
 
   subgraph INBOUND[Private Endpoint ingress boundary]
     D1[APIM private ingress]
   end
 
-  subgraph DP[Data Plane]
-    D2[Service Bus transfer-intake queue]
-    D3[Durable Activities: bed and transport checks]
-    D4[Service Bus dispatch queue]
-    D5[Azure AI Search operations runbook retrieval]
-    D6[Execution adapters: notify and reconcile]
+  subgraph DP[Runtime data plane / application workflow]
+    D2[Foundry Agent Service (suggestion + retrieval orchestration only)]
+    D3[Model call + AI Search operations runbook retrieval]
+    D4[Durable Functions workflow orchestration]
+    D5[Cosmos DB authoritative business state]
+    D6[Server-side submit gate: approval record + reservation validity + idempotent business state]
+    D7[Service Bus dispatch queue]
+    D8[Execution adapters: notify and reconcile]
+    D9[Compensation path + manual takeover]
   end
 
-  subgraph OUTBOUND[Controlled egress boundary]
-    E1[Azure Firewall / network-policy allowlist]
-  end
-
-  D1 --> D2 --> D3 --> D4 --> D6
-  D3 --> D5
-  D6 --> E1
+  D1 --> D2 --> D3 --> D4
+  D4 <--> D5
+  D4 --> D6
+  D6 --approved--> D7 --> D8
+  D6 --rejected/expired/conflict--> D9
+  D9 --> D5
   P1 --> D1
-  P2 --> D1
-  P3 --> D2
-  D3 --> P4
-  D6 --> P5
+  P2 --> D2
+  P3 --> D8
+  P4 --> D4
 ```
 
 - **Ingress** capability is provided by private endpoint connectivity.
 - **Egress** control is enforced by firewall/network policy and should be validated separately.
+- **Responsibility boundary**: Foundry Agent Service provides suggestions/retrieval only and must not dispatch directly.
+- **Submit gate**: dispatch requires server-side approval validation, reservation validity checks, and idempotent business-state checks; failures route to compensation/manual handling.
 - This section is a component/boundary map, not a deployment proof.
 
 ---
@@ -265,6 +267,7 @@ sequenceDiagram
 Prerequisites (reference-first, verify in target environment):
 - Managed identity with `DefaultAzureCredential` mapped to `Search Index Data Reader` data-plane role.
 - `Azure AI Search` reachable via private endpoint and private DNS.
+- In this repository run we only performed offline syntax/stub checks and did not execute cloud calls; invoking this function performs live Search data-plane reads and requires valid credentials/network/RBAC.
 - This snippet demonstrates retrieval shaping only; it must not execute approval/dispatch actions.
 
 ```python
