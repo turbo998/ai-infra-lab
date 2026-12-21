@@ -93,60 +93,70 @@
   - hold 冲突靠人工记忆处理；
   - 部分源失败却误报整单完成。
 
-## 10）Mermaid：端到端架构边界图
+## 10）Mermaid：端到端架构边界图（请求计划先行，动作执行后置）
 ```mermaid
 flowchart LR
   subgraph CP[控制平面]
-    P[策略库: hold/保留/授权矩阵]
-    I[身份核验与用途绑定策略]
+    P[政策库: hold/保留/审批矩阵]
+    RP[服务端请求计划库: 主体/用途/操作/policy版本/源清单]
     V[编排与连接器版本治理]
   end
 
   subgraph DP[运行数据平面]
     G[入口网关与请求归一化]
+    H[服务端门禁: 主体/用途/审批/版本/hold]
     O[Durable/Logic 编排运行时]
-    S[请求状态与证据账本]
-    D[Purview 发现与分类元数据]
-    X[源执行器: CRM/客服/HRIS/SaaS]
-    R[逐源回执采集器]
-    A["Foundry 助手（只读分类摘要）"]
+    S[逐源状态账本 + 证据账本]
+    D[Purview 元数据发现/分类]
+    X[源动作执行器: CRM/客服/HRIS/SaaS]
+    R[逐源回执聚合器]
+    E[访问导出包受控暂存区]
+    A["Foundry 助手（只读摘要）"]
   end
 
   subgraph HP[人工法律平面]
     L[法务审批队列]
-    PR[隐私运营队列]
+    PR[隐私运营审批队列]
   end
 
-  P --> O
-  I --> G
+  P --> H
+  RP --> H
   V --> O
-  G --> O
+  G --> H
+  H -->|通过| O
+  H -->|拒绝| S
   O --> D
   O --> X
   X --> R
   R --> S
   O --> S
+  O --> E
   O --> L
   O --> PR
   A --> O
 ```
 
-## 11）Mermaid：终止态/等待态明确流程图
+## 11）Mermaid：终止态/等待态明确流程图（与最终状态机一致）
 ```mermaid
 flowchart TD
-  A[请求进入] --> B[核实主体身份与用途绑定]
-  B -->|未核实| T1([终止: blocked_unverified_identity])
-  B -->|已核实| C[检查 legal hold 与保留策略]
-  C -->|删除与 hold/保留冲突| T2([终止: blocked_legal_hold_conflict])
-  C -->|通过| D[发现受影响源]
-  D --> E[逐源执行动作]
-  E --> F{逐源结果聚合}
-  F -->|全部成功| T3([终止: completed])
-  F -->|任一 timeout/unknown/failed| G[标记 partial 并进入后续跟进]
-  G --> T4([终止: partial_completed])
-  E -->|请求撤销或策略版本变化| H[重做身份与策略校验]
-  H -->|失败| T5([终止: revoked_or_policy_mismatch])
-  H -->|通过| E
+  A[请求进入] --> B[加载服务端请求计划并校验主体/用途/审批]
+  B -->|无计划或审批缺失| T1([终止: blocked_unapproved_plan])
+  B -->|通过| C[校验撤销/过期/policy版本]
+  C -->|失败| T2([终止: revoked_or_policy_mismatch_or_expired])
+  C -->|通过| D{操作类型}
+  D -->|erase| E[删除前 hold/保留冲突门禁]
+  E -->|冲突| T3([终止: blocked_legal_hold_conflict])
+  E -->|通过| F[按 expected_sources 派发源动作命令]
+  D -->|access_export| F
+  F --> G[接收逐源回执并更新状态账本]
+  G --> H{expected_sources 是否全部 ok}
+  H -->|否| W[[等待后续受信回执更新]]
+  W --> G
+  H -->|是 + access_export| J[受控暂存导出包并在交付前复核主体/用途]
+  J --> T4([终止: completed_access_export])
+  H -->|是 + erase| T5([终止: completed_erase])
+  W -->|请求撤销| T6([终止: revoked_after_partial])
+  T6 -.说明.-> N[已生效动作不可自动逆转]
 ```
 
 ## 12）量化 Q&A #1：每月请求量到多少适合独立编排通道？
@@ -175,7 +185,7 @@ flowchart TD
   - `WorkingDays=22`
   - `MinutesPerSeatPerDay=390`
   - `UtilizationCap=0.78`
-  - `RequiredSeats = ceil(18000*0.28*6.2/(22*390*0.78)) = ceil(4.675) = 5`
+  - `RequiredSeats = ceil(18000*0.28*6.2/(22*390*0.78)) = ceil(4.669176976869...) = 5`
 
 ## 14）量化 Q&A #3：hold 冲突审查工作量有多大？
 - 公式：
@@ -272,84 +282,183 @@ flowchart TD
 9. 调整 timeout 与重试预算。
 10. 法务政策更新后同步授权矩阵。
 
-## 23）离线 dry-run Demo（身份门禁、hold 阻断、逐源 partial）
+## 23）离线 dry-run Demo（最小可信请求计划 + 逐源状态机 + 公式断言）
 ```python
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from decimal import Decimal, ROUND_CEILING, getcontext
 from typing import Literal
+
+getcontext().prec = 50
+ALLOWED_OPERATIONS = {"access_export", "erase"}
+ALLOWED_RECEIPT_STATUS = {"ok", "timeout", "failed", "unknown"}
+
+@dataclass(frozen=True)
+class RequestPlan:
+    tenant_id: str
+    request_id: str
+    operation: str
+    approved_policy_version: str
+    expected_sources: tuple[str, ...]
+    identity_verified: bool
+    purpose_bound: bool
+    legal_privacy_approved: bool
+    legal_hold_conflict: bool
+    revoked: bool
+    expires_at: datetime
 
 @dataclass(frozen=True)
 class DSAREvent:
     tenant_id: str
     request_id: str
-    policy_version: str
     event_id: str
-    operation: Literal["access_export", "erase"]
-    identity_verified: bool
-    legal_hold_conflict: bool
-    revoked: bool
-    expired_at: datetime
-    source_outcomes: dict[str, Literal["ok", "timeout", "failed", "unknown"]]
+    operation: str
+    policy_version: str
+    source_receipts: dict[str, str]
 
 class DSAREngine:
     def __init__(self) -> None:
+        self.plans: dict[tuple[str, str, str], RequestPlan] = {}
+        self.source_state: dict[tuple[str, str, str], dict[str, str]] = {}
         self.seen_events: set[tuple[str, str]] = set()
-        self.executed_business: set[tuple[str, str, str]] = set()
+        self.dispatched_commands: set[str] = set()
         self.audit: list[tuple[str, str]] = []
+        self.outbox: list[tuple[str, str, str, str]] = []
         self.execution_count = 0
 
     @staticmethod
-    def _business_key(e: DSAREvent) -> tuple[str, str, str]:
-        return (e.tenant_id, e.request_id, e.policy_version)
+    def _request_key(tenant_id: str, request_id: str, operation: str) -> tuple[str, str, str]:
+        return (tenant_id, request_id, operation)
+
+    @staticmethod
+    def _is_strict_bool(value: object) -> bool:
+        return type(value) is bool
+
+    def register_plan(self, plan: RequestPlan) -> None:
+        if plan.operation not in ALLOWED_OPERATIONS:
+            raise ValueError("invalid_plan_operation")
+        for field_name in ("identity_verified", "purpose_bound", "legal_privacy_approved", "legal_hold_conflict", "revoked"):
+            if not self._is_strict_bool(getattr(plan, field_name)):
+                raise ValueError(f"invalid_{field_name}_type")
+        if not plan.expected_sources or any((not isinstance(s, str) or not s.strip()) for s in plan.expected_sources):
+            raise ValueError("invalid_expected_sources")
+
+        key = self._request_key(plan.tenant_id, plan.request_id, plan.operation)
+        self.plans[key] = plan
+        self.source_state[key] = {source: "pending" for source in plan.expected_sources}
+
+    def _validate_event_shape(self, e: DSAREvent) -> str | None:
+        if e.operation not in ALLOWED_OPERATIONS:
+            return "invalid_operation"
+        if not isinstance(e.source_receipts, dict):
+            return "invalid_source_receipts_shape"
+        for source, status in e.source_receipts.items():
+            if not isinstance(source, str) or not source.strip():
+                return "invalid_source_key"
+            if status not in ALLOWED_RECEIPT_STATUS:
+                return "invalid_receipt_status"
+        return None
+
+    @staticmethod
+    def _command_id(tenant_id: str, request_id: str, operation: str, source: str) -> str:
+        value = f"{tenant_id}|{request_id}|{operation}|{source}|cmd-v1"
+        if len(value) > 128:
+            raise ValueError("command_id_too_long")
+        return value
+
+    def _dispatch_once(self, plan: RequestPlan) -> None:
+        for source in plan.expected_sources:
+            command_id = self._command_id(plan.tenant_id, plan.request_id, plan.operation, source)
+            if command_id in self.dispatched_commands:
+                continue
+            self.dispatched_commands.add(command_id)
+            self.outbox.append((plan.tenant_id, plan.request_id, source, command_id))
+            self.execution_count += 1
 
     def process(self, e: DSAREvent, now: datetime) -> str:
+        shape_error = self._validate_event_shape(e)
+        if shape_error:
+            self.audit.append((e.request_id, shape_error))
+            return shape_error
+
         tenant_event = (e.tenant_id, e.event_id)
         if tenant_event in self.seen_events:
             self.audit.append((e.request_id, "duplicate_event_replay_ignored"))
             return "duplicate_event_replay_ignored"
         self.seen_events.add(tenant_event)
 
-        if not e.identity_verified:
-            self.audit.append((e.request_id, "blocked_unverified_identity"))
-            return "blocked_unverified_identity"
-        if e.legal_hold_conflict and e.operation == "erase":
-            self.audit.append((e.request_id, "blocked_legal_hold_conflict"))
-            return "blocked_legal_hold_conflict"
-        if e.revoked:
-            self.audit.append((e.request_id, "revoked_request"))
-            return "revoked_request"
-        if now >= e.expired_at:
+        key = self._request_key(e.tenant_id, e.request_id, e.operation)
+        plan = self.plans.get(key)
+        if plan is None:
+            other_ops = [k for k in self.plans.keys() if k[0] == e.tenant_id and k[1] == e.request_id and k[2] != e.operation]
+            reason = "operation_conflict" if other_ops else "blocked_unapproved_plan"
+            self.audit.append((e.request_id, reason))
+            return reason
+
+        if e.policy_version != plan.approved_policy_version:
+            self.audit.append((e.request_id, "policy_version_conflict"))
+            return "policy_version_conflict"
+        if now >= plan.expires_at:
             self.audit.append((e.request_id, "expired_request"))
             return "expired_request"
+        if plan.revoked:
+            self.audit.append((e.request_id, "revoked_request"))
+            return "revoked_request"
+        if not plan.identity_verified or not plan.purpose_bound or not plan.legal_privacy_approved:
+            self.audit.append((e.request_id, "blocked_unapproved_plan"))
+            return "blocked_unapproved_plan"
+        if plan.operation == "erase" and plan.legal_hold_conflict:
+            self.audit.append((e.request_id, "blocked_legal_hold_conflict"))
+            return "blocked_legal_hold_conflict"
 
-        key = self._business_key(e)
-        if key in self.executed_business:
-            self.audit.append((e.request_id, "duplicate_business_execution_blocked"))
-            return "duplicate_business_execution_blocked"
-        self.executed_business.add(key)
-        self.execution_count += 1
+        state = self.source_state[key]
+        for source in e.source_receipts.keys():
+            if source not in state:
+                self.audit.append((e.request_id, "invalid_receipt_source_scope"))
+                return "invalid_receipt_source_scope"
 
-        values = set(e.source_outcomes.values())
-        if values == {"ok"}:
-            self.audit.append((e.request_id, "completed"))
-            return "completed"
+        self._dispatch_once(plan)
+
+        for source, status in e.source_receipts.items():
+            if state[source] == "ok":
+                continue
+            state[source] = status
+
+        all_ok = all(status == "ok" for status in state.values())
+        if all_ok:
+            result = "completed_access_export" if plan.operation == "access_export" else "completed_erase"
+            self.audit.append((e.request_id, result))
+            return result
         self.audit.append((e.request_id, "partial_completed"))
         return "partial_completed"
 
 if __name__ == "__main__":
     now = datetime(2026, 12, 22, 2, 0, 0)
     engine = DSAREngine()
-    base = dict(policy_version="v3")
+    engine.register_plan(RequestPlan("t1", "REQ-1", "access_export", "v3", ("crm",), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-2", "erase", "v3", ("crm",), True, True, True, True, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-3", "access_export", "v3", ("crm", "itsm"), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t2", "REQ-9", "access_export", "v3", ("crm",), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-5", "access_export", "v3", ("crm",), True, True, True, False, False, now))
+    engine.register_plan(RequestPlan("t1", "REQ-6", "erase", "v3", ("crm",), True, True, True, False, True, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-7", "access_export", "v3", ("crm", "itsm"), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-10", "access_export", "v3", ("crm", "itsm"), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-11", "access_export", "v3", ("crm",), True, True, True, False, False, now + timedelta(hours=8)))
 
     cases = [
-        ("identity_unverified", DSAREvent(tenant_id="t1", request_id="REQ-1", event_id="e1", operation="access_export", identity_verified=False, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "blocked_unverified_identity"),
-        ("hold_blocks_erase", DSAREvent(tenant_id="t1", request_id="REQ-2", event_id="e2", operation="erase", identity_verified=True, legal_hold_conflict=True, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "blocked_legal_hold_conflict"),
-        ("partial_source_failure", DSAREvent(tenant_id="t1", request_id="REQ-3", event_id="e3", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok","itsm":"failed"}, **base), "partial_completed"),
-        ("same_business_new_event", DSAREvent(tenant_id="t1", request_id="REQ-3", event_id="e4", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok","itsm":"ok"}, **base), "duplicate_business_execution_blocked"),
-        ("same_event_cross_tenant_ok", DSAREvent(tenant_id="t2", request_id="REQ-9", event_id="e4", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "completed"),
-        ("expired_request", DSAREvent(tenant_id="t1", request_id="REQ-5", event_id="e5", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now, source_outcomes={"crm":"ok"}, **base), "expired_request"),
-        ("revoked_request", DSAREvent(tenant_id="t1", request_id="REQ-6", event_id="e6", operation="erase", identity_verified=True, legal_hold_conflict=False, revoked=True, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "revoked_request"),
-        ("legal_completion", DSAREvent(tenant_id="t1", request_id="REQ-7", event_id="e7", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok","itsm":"ok"}, **base), "completed"),
+        ("hold_blocks_erase", DSAREvent("t1", "REQ-2", "e2", "erase", "v3", {"crm": "ok"}), "blocked_legal_hold_conflict"),
+        ("partial_source_failure", DSAREvent("t1", "REQ-3", "e3", "access_export", "v3", {"crm": "ok", "itsm": "failed"}), "partial_completed"),
+        ("partial_followup_to_complete", DSAREvent("t1", "REQ-3", "e4", "access_export", "v3", {"itsm": "ok"}), "completed_access_export"),
+        ("same_event_replay", DSAREvent("t1", "REQ-3", "e4", "access_export", "v3", {"itsm": "ok"}), "duplicate_event_replay_ignored"),
+        ("same_event_cross_tenant_ok", DSAREvent("t2", "REQ-9", "e4", "access_export", "v3", {"crm": "ok"}), "completed_access_export"),
+        ("expired_request", DSAREvent("t1", "REQ-5", "e5", "access_export", "v3", {"crm": "ok"}), "expired_request"),
+        ("revoked_request", DSAREvent("t1", "REQ-6", "e6", "erase", "v3", {"crm": "ok"}), "revoked_request"),
+        ("operation_conflict", DSAREvent("t1", "REQ-7", "e7", "erase", "v3", {"crm": "ok"}), "operation_conflict"),
+        ("unknown_or_missing_source_keeps_partial", DSAREvent("t1", "REQ-10", "e10", "access_export", "v3", {"crm": "ok"}), "partial_completed"),
+        ("policy_version_conflict", DSAREvent("t1", "REQ-10", "e11", "access_export", "v2", {"itsm": "ok"}), "policy_version_conflict"),
+        ("invalid_operation_delete", DSAREvent("t1", "REQ-11", "e12", "delete", "v3", {"crm": "ok"}), "invalid_operation"),
+        ("invalid_receipt_status", DSAREvent("t1", "REQ-11", "e13", "access_export", "v3", {"crm": "done"}), "invalid_receipt_status"),
+        ("invalid_receipt_source_scope", DSAREvent("t1", "REQ-11", "e14", "access_export", "v3", {"erp": "ok"}), "invalid_receipt_source_scope"),
     ]
 
     for label, event, expected in cases:
@@ -357,21 +466,53 @@ if __name__ == "__main__":
         print(label, got)
         assert got == expected, f"{label}: expected {expected}, got {got}"
 
-    assert engine.execution_count == 3, f"expected 3 executions, got {engine.execution_count}"
+    # 严格 bool 校验（计划注册阶段）
+    try:
+        engine.register_plan(RequestPlan("tX", "REQ-X", "access_export", "v3", ("crm",), "false", True, True, False, False, now + timedelta(hours=8)))  # type: ignore[arg-type]
+        raise AssertionError("invalid identity_verified type not rejected")
+    except ValueError as ex:
+        assert str(ex) == "invalid_identity_verified_type"
+
+    # 5 个量化 Q&A 公式断言（synthetic）
+    req = Decimal("18000")
+    savings_per_request = Decimal("7.5") / Decimal("60") * Decimal("58")
+    monthly_savings = req * savings_per_request
+    break_even = int((Decimal("82000") / savings_per_request).to_integral_value(rounding=ROUND_CEILING))
+    seats_ratio = (req * Decimal("0.28") * Decimal("6.2")) / (Decimal("22") * Decimal("390") * Decimal("0.78"))
+    required_seats = int(seats_ratio.to_integral_value(rounding=ROUND_CEILING))
+    hold_review_hours = req * Decimal("0.11") * Decimal("14") / Decimal("60")
+    followup_hours = req * Decimal("0.09") * Decimal("11") / Decimal("60")
+    blocked_duplicate_actions = req * Decimal("0.017") * Decimal("0.996")
+
+    assert savings_per_request == Decimal("7.25")
+    assert monthly_savings == Decimal("130500.00")
+    assert break_even == 11311
+    assert str(seats_ratio).startswith("4.669176976869")
+    assert required_seats == 5
+    assert hold_review_hours == Decimal("462")
+    assert followup_hours == Decimal("297")
+    assert blocked_duplicate_actions == Decimal("304.776")
+
+    # partial 后补齐完成时不重发已成功源动作；policy 版本冲突不新增动作
+    assert engine.execution_count == 5, f"expected 5 executions, got {engine.execution_count}"
+    assert len({cmd for (_, _, _, cmd) in engine.outbox}) == engine.execution_count
     print("execution_count", engine.execution_count)
     print("audit_rows", len(engine.audit))
+    print("formula_assertions_ok", seats_ratio)
 ```
 - 边界：
   - 纯内存离线演示；
   - 不调用云服务；
   - 不处理真实个人数据；
-  - 不执行真实不可逆删除动作。
+  - 不执行真实不可逆删除动作；
+  - 撤销仅阻断后续动作，不能自动逆转已生效删除。
 
-## 24）SDK 适配示例（可注入 mock，不发真实云消息）
+## 24）SDK 适配示例（lazy 绑定 + 多源 fan-out 稳定命令 ID）
 ```python
 from dataclasses import dataclass
 import json
 from typing import Any, Protocol
+from typing import Literal
 
 @dataclass(frozen=True)
 class SourceActionRecord:
@@ -379,23 +520,31 @@ class SourceActionRecord:
     request_id: str
     source_id: str
     event_id: str
+    operation: Literal["access_export", "erase"]
     payload_json: str
 
 class MessageFactory(Protocol):
     def __call__(self, *, body: str, message_id: str, session_id: str, application_properties: dict[str, str]) -> Any: ...
 
-def build_source_action_message(rec: SourceActionRecord, message_factory: MessageFactory) -> Any:
-    message_id = json.dumps([rec.tenant_id, rec.event_id], ensure_ascii=True, separators=(",", ":"))
-    session_id = json.dumps([rec.tenant_id, rec.request_id, rec.source_id], ensure_ascii=True, separators=(",", ":"))
-    if len(message_id) > 128:
-        raise ValueError("message_id_too_long")
-    if len(session_id) > 128:
-        raise ValueError("session_id_too_long")
+def bind_servicebus_message() -> MessageFactory:
+    from azure.servicebus import ServiceBusMessage
+    return ServiceBusMessage  # type: ignore[return-value]
+
+def _stable_id(parts: list[str], label: str) -> str:
+    value = json.dumps(parts, ensure_ascii=True, separators=(",", ":"))
+    if len(value) > 128:
+        raise ValueError(f"{label}_too_long")
+    return value
+
+def build_source_action_message(rec: SourceActionRecord, message_factory: MessageFactory | None = None) -> Any:
+    message_factory = message_factory or bind_servicebus_message()
+    message_id = _stable_id([rec.tenant_id, rec.request_id, rec.source_id, rec.operation, "cmd-v1"], "message_id")
+    session_id = _stable_id([rec.tenant_id, rec.request_id, rec.operation], "session_id")
     return message_factory(
         body=rec.payload_json,
         message_id=message_id,
         session_id=session_id,
-        application_properties={"business_id": session_id},
+        application_properties={"business_key": json.dumps([rec.tenant_id, rec.request_id, rec.operation], ensure_ascii=True, separators=(",", ":"))},
     )
 
 if __name__ == "__main__":
@@ -406,39 +555,63 @@ if __name__ == "__main__":
         captured.update(kwargs)
         return {"mock": True, **kwargs}
 
-    msg = build_source_action_message(SourceActionRecord("tenant-a", "REQ-22", "crm", "evt-11", "{\"op\":\"access\"}"), fake_factory)
-    assert msg["message_id"] == "[\"tenant-a\",\"evt-11\"]"
-    assert msg["session_id"] == "[\"tenant-a\",\"REQ-22\",\"crm\"]"
-    assert captured["body"] == "{\"op\":\"access\"}"
+    crm = SourceActionRecord("tenant-a", "REQ-22", "crm", "ingress-e", "access_export", "{\"operation\":\"access_export\"}")
+    itsm = SourceActionRecord("tenant-a", "REQ-22", "itsm", "ingress-e", "access_export", "{\"operation\":\"access_export\"}")
+    msg1 = build_source_action_message(crm, fake_factory)
+    msg2 = build_source_action_message(itsm, fake_factory)
+    msg1_retry = build_source_action_message(crm, fake_factory)
+
+    assert msg1["message_id"] != msg2["message_id"]  # 多源 fan-out 不能共享 MessageId
+    assert msg1["message_id"] == msg1_retry["message_id"]  # 同命令重试保持稳定
+    assert msg1["session_id"] == msg2["session_id"]
+    assert captured["body"] == "{\"operation\":\"access_export\"}"
+    assert calls["n"] == 3
+
+    before_errors = calls["n"]
+    try:
+        build_source_action_message(SourceActionRecord("t"*60, "r"*60, "s"*20, "evt", "erase", "{\"operation\":\"erase\"}"), fake_factory)
+        raise AssertionError("expected message_id/session_id length rejection")
+    except ValueError as ex:
+        assert str(ex) in {"message_id_too_long", "session_id_too_long"}
+    assert calls["n"] == before_errors  # 抛错时不调用工厂（无副作用）
     print("sdk_adapter_mock_call_ok")
 ```
-- 说明：`session_id` 仅保证该会话内顺序，不代表法律依据判定，也不替代业务幂等账本。
+- 说明：
+  - `message_id` 是每个 source action 的传输命令身份，不等同业务授权幂等键；
+  - `session_id` 仅保证同会话内顺序，不代表跨服务全局去重；
+  - 本段仅验证 mock 契约，不代表已完成真实 SDK 云侧互操作验证。
 
 ## 25）学习入口与来源边界
 - H5 通用入口（可点击）：[Selector workbench](../../workshops/azure-agent-infra/selector.html)
 - 该入口是通用学习工作台，当前不宣称已具备本题专属交互参数面板。
 
-- 于 **2026-12-22（BJT）** 查阅公开资料：
-  1. Foundry Agent Service  
+- 于 **2026-12-22（BJT）** 查阅公开资料（逐项状态）：
+  1. Foundry Agent Service（可读）  
      `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`
-  2. Durable Functions  
+  2. Durable Functions（可读）  
      `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`
-  3. Service Bus 重复检测  
+  3. Service Bus 重复检测（可读）  
      `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`
-  4. Purview Catalog 概览  
-     `https://learn.microsoft.com/en-us/purview/catalog-overview`
-  5. Entra ID Governance  
+  4. Microsoft Purview 总览（可读）  
+     `https://learn.microsoft.com/en-us/purview/purview`
+  5. Purview Data Map（可读；含退役/迁移声明）  
+     `https://learn.microsoft.com/en-us/purview/data-map`
+  6. Entra ID Governance（可读）  
      `https://learn.microsoft.com/en-us/entra/id-governance/`
-  6. OneTrust 产品定位页  
+  7. OneTrust 产品页（访问失败，重定向 404，标记 unverified）  
      `https://www.onetrust.com/products/privacy-automation/`
-  7. BigID 平台定位页  
-     `https://bigid.com/platform/`
-  8. Temporal workflow execution  
-     `https://docs.temporal.io/workflow-execution`
+  8. OneTrust 官网定位页（可读，非产品深度证据）  
+     `https://www.onetrust.com/`
+  9. BigID 文档入口（可读）  
+     `https://docs.bigid.com/`
+  10. BigID 官网平台页（访问失败 403，标记 unverified）  
+      `https://bigid.com/platform/`
+  11. Temporal workflow execution（可读）  
+      `https://docs.temporal.io/workflow-execution`
 
 - 范围边界：
   - 本轮未做云部署验收；
   - 未执行真实 SDK 绑定云调用；
-  - 商业平台能力深度与报价仍保持 `unknown` / RFI；
+  - OneTrust/BigID 能力深度与报价仍保持 `unknown` / RFI（不可把访问失败条目视为已核实）；
   - 本文性能与成本数值均为 synthetic 规划输入，不是生产实测。
 

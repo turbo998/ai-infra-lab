@@ -97,60 +97,70 @@
   - Hold conflicts handled ad hoc.
   - Partial source failures accidentally marked completed.
 
-## 10) Mermaid architecture (boundaries and responsibilities)
+## 10) Mermaid architecture (server-side request plan before any source action)
 ```mermaid
 flowchart LR
   subgraph CP[Control plane]
-    P[Policy registry: legal hold, retention, authority]
-    I[Identity policy and requester binding rules]
-    V[Workflow/connector version governance]
+    P[Policy registry: hold, retention, approval matrix]
+    RP[Server request-plan store: identity, purpose, operation, policy version, expected sources]
+    V[Workflow and connector version governance]
   end
 
   subgraph DP[Runtime data plane]
     G[Ingress gateway and request normalization]
+    H[Server gate: identity, purpose, approval, version, hold]
     O[Durable/Logic orchestration runtime]
-    S[Request state + evidence ledger]
+    S[Per-source state ledger + evidence ledger]
     D[Purview discovery/classification metadata]
-    X[Source executors: CRM, support, HRIS, SaaS]
-    R[Per-source receipt collector]
-    A["Foundry assistant (read-only classification summary)"]
+    X[Source action executors: CRM, support, HRIS, SaaS]
+    R[Per-source receipt aggregator]
+    E[Controlled staging for access-export package]
+    A["Foundry assistant (read-only summary)"]
   end
 
   subgraph HP[Human/legal plane]
-    L[Legal review queue]
-    PR[Privacy operations desk]
+    L[Legal approval queue]
+    PR[Privacy operations approval queue]
   end
 
-  P --> O
-  I --> G
+  P --> H
+  RP --> H
   V --> O
-  G --> O
+  G --> H
+  H -->|Pass| O
+  H -->|Reject| S
   O --> D
   O --> X
   X --> R
   R --> S
   O --> S
+  O --> E
   O --> L
   O --> PR
   A --> O
 ```
 
-## 11) Mermaid workflow (terminal/wait states explicit)
+## 11) Mermaid workflow (terminal/wait states aligned with final state model)
 ```mermaid
 flowchart TD
-  A[Request received] --> B[Verify requester identity and purpose binding]
-  B -->|Unverified| T1([Terminal: blocked_unverified_identity])
-  B -->|Verified| C[Evaluate legal hold and retention policy]
-  C -->|Delete conflicts with hold/retention| T2([Terminal: blocked_legal_hold_conflict])
-  C -->|Pass| D[Discover affected sources]
-  D --> E[Execute per-source action plan]
-  E --> F{Per-source outcomes}
-  F -->|All success| T3([Terminal: completed])
-  F -->|Any timeout/unknown/failure| G[Mark partial and queue follow-up]
-  G --> T4([Terminal: partial_completed])
-  E -->|Request revoked or policy version changed| H[Re-validate identity and policy]
-  H -->|Fails| T5([Terminal: revoked_or_policy_mismatch])
-  H -->|Passes| E
+  A[Request received] --> B[Load server request plan and validate identity, purpose, approvals]
+  B -->|Missing plan or approval| T1([Terminal: blocked_unapproved_plan])
+  B -->|Pass| C[Validate revocation, expiry, policy version]
+  C -->|Fail| T2([Terminal: revoked_or_policy_mismatch_or_expired])
+  C -->|Pass| D{Operation type}
+  D -->|erase| E[Pre-dispatch hold and retention gate]
+  E -->|Conflict| T3([Terminal: blocked_legal_hold_conflict])
+  E -->|Pass| F[Dispatch source-action commands from expected_sources]
+  D -->|access_export| F
+  F --> G[Receive per-source receipts and update state ledger]
+  G --> H{All expected_sources are ok?}
+  H -->|No| W[[Wait for trusted follow-up receipts]]
+  W --> G
+  H -->|Yes + access_export| J[Stage export package and re-validate identity and purpose at delivery]
+  J --> T4([Terminal: completed_access_export])
+  H -->|Yes + erase| T5([Terminal: completed_erase])
+  W -->|Request revoked| T6([Terminal: revoked_after_partial])
+  T6 -.note.-> N[Already-effective actions are not auto-reversible]
 ```
 
 ## 12) Quantitative Q&A #1: what request volume supports dedicated orchestration lanes?
@@ -179,7 +189,7 @@ flowchart TD
   - `WorkingDays=22`
   - `MinutesPerSeatPerDay=390`
   - `UtilizationCap=0.78`
-  - `RequiredSeats = ceil(18000*0.28*6.2/(22*390*0.78)) = ceil(4.675) = 5`
+  - `RequiredSeats = ceil(18000*0.28*6.2/(22*390*0.78)) = ceil(4.669176976869...) = 5`
 
 ## 14) Quantitative Q&A #3: what is legal-hold conflict handling workload?
 - Formula:
@@ -274,84 +284,183 @@ flowchart TD
 9. Review timeout thresholds and retry budgets.
 10. Update authority matrix after policy/legal updates.
 
-## 23) Offline dry-run demo (identity gate, hold conflict, per-source partial states)
+## 23) Offline dry-run demo (minimal trusted request plan + per-source state machine + formula assertions)
 ```python
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from decimal import Decimal, ROUND_CEILING, getcontext
 from typing import Literal
+
+getcontext().prec = 50
+ALLOWED_OPERATIONS = {"access_export", "erase"}
+ALLOWED_RECEIPT_STATUS = {"ok", "timeout", "failed", "unknown"}
+
+@dataclass(frozen=True)
+class RequestPlan:
+    tenant_id: str
+    request_id: str
+    operation: str
+    approved_policy_version: str
+    expected_sources: tuple[str, ...]
+    identity_verified: bool
+    purpose_bound: bool
+    legal_privacy_approved: bool
+    legal_hold_conflict: bool
+    revoked: bool
+    expires_at: datetime
 
 @dataclass(frozen=True)
 class DSAREvent:
     tenant_id: str
     request_id: str
-    policy_version: str
     event_id: str
-    operation: Literal["access_export", "erase"]
-    identity_verified: bool
-    legal_hold_conflict: bool
-    revoked: bool
-    expired_at: datetime
-    source_outcomes: dict[str, Literal["ok", "timeout", "failed", "unknown"]]
+    operation: str
+    policy_version: str
+    source_receipts: dict[str, str]
 
 class DSAREngine:
     def __init__(self) -> None:
+        self.plans: dict[tuple[str, str, str], RequestPlan] = {}
+        self.source_state: dict[tuple[str, str, str], dict[str, str]] = {}
         self.seen_events: set[tuple[str, str]] = set()
-        self.executed_business: set[tuple[str, str, str]] = set()
+        self.dispatched_commands: set[str] = set()
         self.audit: list[tuple[str, str]] = []
+        self.outbox: list[tuple[str, str, str, str]] = []
         self.execution_count = 0
 
     @staticmethod
-    def _business_key(e: DSAREvent) -> tuple[str, str, str]:
-        return (e.tenant_id, e.request_id, e.policy_version)
+    def _request_key(tenant_id: str, request_id: str, operation: str) -> tuple[str, str, str]:
+        return (tenant_id, request_id, operation)
+
+    @staticmethod
+    def _is_strict_bool(value: object) -> bool:
+        return type(value) is bool
+
+    def register_plan(self, plan: RequestPlan) -> None:
+        if plan.operation not in ALLOWED_OPERATIONS:
+            raise ValueError("invalid_plan_operation")
+        for field_name in ("identity_verified", "purpose_bound", "legal_privacy_approved", "legal_hold_conflict", "revoked"):
+            if not self._is_strict_bool(getattr(plan, field_name)):
+                raise ValueError(f"invalid_{field_name}_type")
+        if not plan.expected_sources or any((not isinstance(s, str) or not s.strip()) for s in plan.expected_sources):
+            raise ValueError("invalid_expected_sources")
+
+        key = self._request_key(plan.tenant_id, plan.request_id, plan.operation)
+        self.plans[key] = plan
+        self.source_state[key] = {source: "pending" for source in plan.expected_sources}
+
+    def _validate_event_shape(self, e: DSAREvent) -> str | None:
+        if e.operation not in ALLOWED_OPERATIONS:
+            return "invalid_operation"
+        if not isinstance(e.source_receipts, dict):
+            return "invalid_source_receipts_shape"
+        for source, status in e.source_receipts.items():
+            if not isinstance(source, str) or not source.strip():
+                return "invalid_source_key"
+            if status not in ALLOWED_RECEIPT_STATUS:
+                return "invalid_receipt_status"
+        return None
+
+    @staticmethod
+    def _command_id(tenant_id: str, request_id: str, operation: str, source: str) -> str:
+        value = f"{tenant_id}|{request_id}|{operation}|{source}|cmd-v1"
+        if len(value) > 128:
+            raise ValueError("command_id_too_long")
+        return value
+
+    def _dispatch_once(self, plan: RequestPlan) -> None:
+        for source in plan.expected_sources:
+            command_id = self._command_id(plan.tenant_id, plan.request_id, plan.operation, source)
+            if command_id in self.dispatched_commands:
+                continue
+            self.dispatched_commands.add(command_id)
+            self.outbox.append((plan.tenant_id, plan.request_id, source, command_id))
+            self.execution_count += 1
 
     def process(self, e: DSAREvent, now: datetime) -> str:
+        shape_error = self._validate_event_shape(e)
+        if shape_error:
+            self.audit.append((e.request_id, shape_error))
+            return shape_error
+
         tenant_event = (e.tenant_id, e.event_id)
         if tenant_event in self.seen_events:
             self.audit.append((e.request_id, "duplicate_event_replay_ignored"))
             return "duplicate_event_replay_ignored"
         self.seen_events.add(tenant_event)
 
-        if not e.identity_verified:
-            self.audit.append((e.request_id, "blocked_unverified_identity"))
-            return "blocked_unverified_identity"
-        if e.legal_hold_conflict and e.operation == "erase":
-            self.audit.append((e.request_id, "blocked_legal_hold_conflict"))
-            return "blocked_legal_hold_conflict"
-        if e.revoked:
-            self.audit.append((e.request_id, "revoked_request"))
-            return "revoked_request"
-        if now >= e.expired_at:
+        key = self._request_key(e.tenant_id, e.request_id, e.operation)
+        plan = self.plans.get(key)
+        if plan is None:
+            other_ops = [k for k in self.plans.keys() if k[0] == e.tenant_id and k[1] == e.request_id and k[2] != e.operation]
+            reason = "operation_conflict" if other_ops else "blocked_unapproved_plan"
+            self.audit.append((e.request_id, reason))
+            return reason
+
+        if e.policy_version != plan.approved_policy_version:
+            self.audit.append((e.request_id, "policy_version_conflict"))
+            return "policy_version_conflict"
+        if now >= plan.expires_at:
             self.audit.append((e.request_id, "expired_request"))
             return "expired_request"
+        if plan.revoked:
+            self.audit.append((e.request_id, "revoked_request"))
+            return "revoked_request"
+        if not plan.identity_verified or not plan.purpose_bound or not plan.legal_privacy_approved:
+            self.audit.append((e.request_id, "blocked_unapproved_plan"))
+            return "blocked_unapproved_plan"
+        if plan.operation == "erase" and plan.legal_hold_conflict:
+            self.audit.append((e.request_id, "blocked_legal_hold_conflict"))
+            return "blocked_legal_hold_conflict"
 
-        key = self._business_key(e)
-        if key in self.executed_business:
-            self.audit.append((e.request_id, "duplicate_business_execution_blocked"))
-            return "duplicate_business_execution_blocked"
-        self.executed_business.add(key)
-        self.execution_count += 1
+        state = self.source_state[key]
+        for source in e.source_receipts.keys():
+            if source not in state:
+                self.audit.append((e.request_id, "invalid_receipt_source_scope"))
+                return "invalid_receipt_source_scope"
 
-        values = set(e.source_outcomes.values())
-        if values == {"ok"}:
-            self.audit.append((e.request_id, "completed"))
-            return "completed"
+        self._dispatch_once(plan)
+
+        for source, status in e.source_receipts.items():
+            if state[source] == "ok":
+                continue
+            state[source] = status
+
+        all_ok = all(status == "ok" for status in state.values())
+        if all_ok:
+            result = "completed_access_export" if plan.operation == "access_export" else "completed_erase"
+            self.audit.append((e.request_id, result))
+            return result
         self.audit.append((e.request_id, "partial_completed"))
         return "partial_completed"
 
 if __name__ == "__main__":
     now = datetime(2026, 12, 22, 2, 0, 0)
     engine = DSAREngine()
-    base = dict(policy_version="v3")
+    engine.register_plan(RequestPlan("t1", "REQ-1", "access_export", "v3", ("crm",), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-2", "erase", "v3", ("crm",), True, True, True, True, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-3", "access_export", "v3", ("crm", "itsm"), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t2", "REQ-9", "access_export", "v3", ("crm",), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-5", "access_export", "v3", ("crm",), True, True, True, False, False, now))
+    engine.register_plan(RequestPlan("t1", "REQ-6", "erase", "v3", ("crm",), True, True, True, False, True, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-7", "access_export", "v3", ("crm", "itsm"), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-10", "access_export", "v3", ("crm", "itsm"), True, True, True, False, False, now + timedelta(hours=8)))
+    engine.register_plan(RequestPlan("t1", "REQ-11", "access_export", "v3", ("crm",), True, True, True, False, False, now + timedelta(hours=8)))
 
     cases = [
-        ("identity_unverified", DSAREvent(tenant_id="t1", request_id="REQ-1", event_id="e1", operation="access_export", identity_verified=False, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "blocked_unverified_identity"),
-        ("hold_blocks_erase", DSAREvent(tenant_id="t1", request_id="REQ-2", event_id="e2", operation="erase", identity_verified=True, legal_hold_conflict=True, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "blocked_legal_hold_conflict"),
-        ("partial_source_failure", DSAREvent(tenant_id="t1", request_id="REQ-3", event_id="e3", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok","itsm":"failed"}, **base), "partial_completed"),
-        ("same_business_new_event", DSAREvent(tenant_id="t1", request_id="REQ-3", event_id="e4", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok","itsm":"ok"}, **base), "duplicate_business_execution_blocked"),
-        ("same_event_cross_tenant_ok", DSAREvent(tenant_id="t2", request_id="REQ-9", event_id="e4", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "completed"),
-        ("expired_request", DSAREvent(tenant_id="t1", request_id="REQ-5", event_id="e5", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now, source_outcomes={"crm":"ok"}, **base), "expired_request"),
-        ("revoked_request", DSAREvent(tenant_id="t1", request_id="REQ-6", event_id="e6", operation="erase", identity_verified=True, legal_hold_conflict=False, revoked=True, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok"}, **base), "revoked_request"),
-        ("legal_completion", DSAREvent(tenant_id="t1", request_id="REQ-7", event_id="e7", operation="access_export", identity_verified=True, legal_hold_conflict=False, revoked=False, expired_at=now + timedelta(hours=8), source_outcomes={"crm":"ok","itsm":"ok"}, **base), "completed"),
+        ("hold_blocks_erase", DSAREvent("t1", "REQ-2", "e2", "erase", "v3", {"crm": "ok"}), "blocked_legal_hold_conflict"),
+        ("partial_source_failure", DSAREvent("t1", "REQ-3", "e3", "access_export", "v3", {"crm": "ok", "itsm": "failed"}), "partial_completed"),
+        ("partial_followup_to_complete", DSAREvent("t1", "REQ-3", "e4", "access_export", "v3", {"itsm": "ok"}), "completed_access_export"),
+        ("same_event_replay", DSAREvent("t1", "REQ-3", "e4", "access_export", "v3", {"itsm": "ok"}), "duplicate_event_replay_ignored"),
+        ("same_event_cross_tenant_ok", DSAREvent("t2", "REQ-9", "e4", "access_export", "v3", {"crm": "ok"}), "completed_access_export"),
+        ("expired_request", DSAREvent("t1", "REQ-5", "e5", "access_export", "v3", {"crm": "ok"}), "expired_request"),
+        ("revoked_request", DSAREvent("t1", "REQ-6", "e6", "erase", "v3", {"crm": "ok"}), "revoked_request"),
+        ("operation_conflict", DSAREvent("t1", "REQ-7", "e7", "erase", "v3", {"crm": "ok"}), "operation_conflict"),
+        ("unknown_or_missing_source_keeps_partial", DSAREvent("t1", "REQ-10", "e10", "access_export", "v3", {"crm": "ok"}), "partial_completed"),
+        ("policy_version_conflict", DSAREvent("t1", "REQ-10", "e11", "access_export", "v2", {"itsm": "ok"}), "policy_version_conflict"),
+        ("invalid_operation_delete", DSAREvent("t1", "REQ-11", "e12", "delete", "v3", {"crm": "ok"}), "invalid_operation"),
+        ("invalid_receipt_status", DSAREvent("t1", "REQ-11", "e13", "access_export", "v3", {"crm": "done"}), "invalid_receipt_status"),
+        ("invalid_receipt_source_scope", DSAREvent("t1", "REQ-11", "e14", "access_export", "v3", {"erp": "ok"}), "invalid_receipt_source_scope"),
     ]
 
     for label, event, expected in cases:
@@ -359,21 +468,53 @@ if __name__ == "__main__":
         print(label, got)
         assert got == expected, f"{label}: expected {expected}, got {got}"
 
-    assert engine.execution_count == 3, f"expected 3 executions, got {engine.execution_count}"
+    # strict bool guard at trusted plan registration
+    try:
+        engine.register_plan(RequestPlan("tX", "REQ-X", "access_export", "v3", ("crm",), "false", True, True, False, False, now + timedelta(hours=8)))  # type: ignore[arg-type]
+        raise AssertionError("invalid identity_verified type not rejected")
+    except ValueError as ex:
+        assert str(ex) == "invalid_identity_verified_type"
+
+    # executable assertions for the 5 quantitative Q&As (synthetic)
+    req = Decimal("18000")
+    savings_per_request = Decimal("7.5") / Decimal("60") * Decimal("58")
+    monthly_savings = req * savings_per_request
+    break_even = int((Decimal("82000") / savings_per_request).to_integral_value(rounding=ROUND_CEILING))
+    seats_ratio = (req * Decimal("0.28") * Decimal("6.2")) / (Decimal("22") * Decimal("390") * Decimal("0.78"))
+    required_seats = int(seats_ratio.to_integral_value(rounding=ROUND_CEILING))
+    hold_review_hours = req * Decimal("0.11") * Decimal("14") / Decimal("60")
+    followup_hours = req * Decimal("0.09") * Decimal("11") / Decimal("60")
+    blocked_duplicate_actions = req * Decimal("0.017") * Decimal("0.996")
+
+    assert savings_per_request == Decimal("7.25")
+    assert monthly_savings == Decimal("130500.00")
+    assert break_even == 11311
+    assert str(seats_ratio).startswith("4.669176976869")
+    assert required_seats == 5
+    assert hold_review_hours == Decimal("462")
+    assert followup_hours == Decimal("297")
+    assert blocked_duplicate_actions == Decimal("304.776")
+
+    # no re-dispatch for already successful source actions; no dispatch on policy conflict
+    assert engine.execution_count == 5, f"expected 5 executions, got {engine.execution_count}"
+    assert len({cmd for (_, _, _, cmd) in engine.outbox}) == engine.execution_count
     print("execution_count", engine.execution_count)
     print("audit_rows", len(engine.audit))
+    print("formula_assertions_ok", seats_ratio)
 ```
 - Boundary:
   - Pure in-memory demo only.
   - No cloud calls.
   - No real personal data actions.
   - No irreversible delete execution.
+  - Revocation blocks future actions only and does not auto-reverse already effective deletion.
 
-## 24) SDK adapter example (mock-injectable, no cloud send)
+## 24) SDK adapter example (lazy binding + stable command IDs for multi-source fan-out)
 ```python
 from dataclasses import dataclass
 import json
 from typing import Any, Protocol
+from typing import Literal
 
 @dataclass(frozen=True)
 class SourceActionRecord:
@@ -381,23 +522,31 @@ class SourceActionRecord:
     request_id: str
     source_id: str
     event_id: str
+    operation: Literal["access_export", "erase"]
     payload_json: str
 
 class MessageFactory(Protocol):
     def __call__(self, *, body: str, message_id: str, session_id: str, application_properties: dict[str, str]) -> Any: ...
 
-def build_source_action_message(rec: SourceActionRecord, message_factory: MessageFactory) -> Any:
-    message_id = json.dumps([rec.tenant_id, rec.event_id], ensure_ascii=True, separators=(",", ":"))
-    session_id = json.dumps([rec.tenant_id, rec.request_id, rec.source_id], ensure_ascii=True, separators=(",", ":"))
-    if len(message_id) > 128:
-        raise ValueError("message_id_too_long")
-    if len(session_id) > 128:
-        raise ValueError("session_id_too_long")
+def bind_servicebus_message() -> MessageFactory:
+    from azure.servicebus import ServiceBusMessage
+    return ServiceBusMessage  # type: ignore[return-value]
+
+def _stable_id(parts: list[str], label: str) -> str:
+    value = json.dumps(parts, ensure_ascii=True, separators=(",", ":"))
+    if len(value) > 128:
+        raise ValueError(f"{label}_too_long")
+    return value
+
+def build_source_action_message(rec: SourceActionRecord, message_factory: MessageFactory | None = None) -> Any:
+    message_factory = message_factory or bind_servicebus_message()
+    message_id = _stable_id([rec.tenant_id, rec.request_id, rec.source_id, rec.operation, "cmd-v1"], "message_id")
+    session_id = _stable_id([rec.tenant_id, rec.request_id, rec.operation], "session_id")
     return message_factory(
         body=rec.payload_json,
         message_id=message_id,
         session_id=session_id,
-        application_properties={"business_id": session_id},
+        application_properties={"business_key": json.dumps([rec.tenant_id, rec.request_id, rec.operation], ensure_ascii=True, separators=(",", ":"))},
     )
 
 if __name__ == "__main__":
@@ -408,39 +557,63 @@ if __name__ == "__main__":
         captured.update(kwargs)
         return {"mock": True, **kwargs}
 
-    msg = build_source_action_message(SourceActionRecord("tenant-a", "REQ-22", "crm", "evt-11", "{\"op\":\"access\"}"), fake_factory)
-    assert msg["message_id"] == "[\"tenant-a\",\"evt-11\"]"
-    assert msg["session_id"] == "[\"tenant-a\",\"REQ-22\",\"crm\"]"
-    assert captured["body"] == "{\"op\":\"access\"}"
+    crm = SourceActionRecord("tenant-a", "REQ-22", "crm", "ingress-e", "access_export", "{\"operation\":\"access_export\"}")
+    itsm = SourceActionRecord("tenant-a", "REQ-22", "itsm", "ingress-e", "access_export", "{\"operation\":\"access_export\"}")
+    msg1 = build_source_action_message(crm, fake_factory)
+    msg2 = build_source_action_message(itsm, fake_factory)
+    msg1_retry = build_source_action_message(crm, fake_factory)
+
+    assert msg1["message_id"] != msg2["message_id"]  # no collision between source actions
+    assert msg1["message_id"] == msg1_retry["message_id"]  # stable on retry
+    assert msg1["session_id"] == msg2["session_id"]
+    assert captured["body"] == "{\"operation\":\"access_export\"}"
+    assert calls["n"] == 3
+
+    before_errors = calls["n"]
+    try:
+        build_source_action_message(SourceActionRecord("t"*60, "r"*60, "s"*20, "evt", "erase", "{\"operation\":\"erase\"}"), fake_factory)
+        raise AssertionError("expected message_id/session_id length rejection")
+    except ValueError as ex:
+        assert str(ex) in {"message_id_too_long", "session_id_too_long"}
+    assert calls["n"] == before_errors  # no factory side effect on reject
     print("sdk_adapter_mock_call_ok")
 ```
-- Session ordering applies within one `session_id` only; it is not legal decision logic and not business-key idempotency by itself.
+- Notes:
+  - `message_id` is transport command identity per source action, not business authorization identity.
+  - `session_id` only guarantees in-session ordering, not global cross-service dedup.
+  - This validates the mock contract only; it does not claim real cloud SDK integration execution.
 
 ## 25) Learning entry and references
 - H5 workbench link (clickable): [Selector workbench](../../workshops/azure-agent-infra/selector.html)
 - This is a general architecture-learning entry and does not yet provide DSAR-specific interactive controls.
 
-- Checked on **2026-12-22 (BJT)** via public documentation:
-  1. Foundry Agent Service overview  
+- Checked on **2026-12-22 (BJT)** with per-link status:
+  1. Foundry Agent Service overview (readable)  
      `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`
-  2. Durable Functions overview  
+  2. Durable Functions overview (readable)  
      `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`
-  3. Service Bus duplicate detection scope  
+  3. Service Bus duplicate detection scope (readable)  
      `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`
-  4. Purview data catalog positioning  
-     `https://learn.microsoft.com/en-us/purview/catalog-overview`
-  5. Entra identity governance references  
+  4. Microsoft Purview overview (readable)  
+     `https://learn.microsoft.com/en-us/purview/purview`
+  5. Purview Data Map overview (readable, includes retirement/transition notice)  
+     `https://learn.microsoft.com/en-us/purview/data-map`
+  6. Entra identity governance references (readable)  
      `https://learn.microsoft.com/en-us/entra/id-governance/`
-  6. OneTrust platform overview (public positioning)  
+  7. OneTrust product URL (failed: redirected 404, marked unverified)  
      `https://www.onetrust.com/products/privacy-automation/`
-  7. BigID platform overview (public positioning)  
-     `https://bigid.com/platform/`
-  8. Temporal workflow execution docs  
-     `https://docs.temporal.io/workflow-execution`
+  8. OneTrust homepage positioning (readable, not deep product proof)  
+     `https://www.onetrust.com/`
+  9. BigID docs entry (readable)  
+     `https://docs.bigid.com/`
+  10. BigID platform URL (failed 403, marked unverified)  
+      `https://bigid.com/platform/`
+  11. Temporal workflow execution docs (readable)  
+      `https://docs.temporal.io/workflow-execution`
 
 - Scope boundary:
   - No cloud deployment validation in this cycle.
   - No real SDK-bound cloud operation executed.
-  - Commercial capability depth and pricing remain `unknown`/RFI until contract-grade validation.
+  - OneTrust/BigID capability depth and pricing remain `unknown`/RFI (failed-access links are not treated as verified).
   - Performance metrics in this guide are synthetic planning assumptions, not measured production telemetry.
 
