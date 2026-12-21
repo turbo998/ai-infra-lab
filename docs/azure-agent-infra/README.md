@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **645 个架构选型、平台对比与安全治理决策专题**（共 `1290` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **646 个架构选型、平台对比与安全治理决策专题**（共 `1292` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 645 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 646 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（81 篇）
 
@@ -400,7 +400,7 @@
 | 644 | [企业级工业历史库与班组交接日志时序诊断选型 FAQ：Route A（`Azure IoT Operations` + `Microsoft Fabric Eventhouse` + `AI Search` + `Microsoft Foundry`，推荐）vs Route B（`Cognite` / `Seeq` 外部工业 SaaS）vs Route C（自建时序栈）vs Route D（原始 `CSV` 窗口直灌大模型反模式），覆盖 `450,000` `AVEVA PI` 标签、`320,000` `OPC UA` 流与 `P95 < 25s` 根因定位目标](./industrial-historian-aveva-pi-opcua-shift-log-timeseries-rag-iot-operations-fabric-eventhouse-ai-search-vs-cognite-seeq-vs-csv-window-dump-selection-faq.md) | [🇨🇳 中文](./industrial-historian-aveva-pi-opcua-shift-log-timeseries-rag-iot-operations-fabric-eventhouse-ai-search-vs-cognite-seeq-vs-csv-window-dump-selection-faq.md) · [🇬🇧 EN](./industrial-historian-aveva-pi-opcua-shift-log-timeseries-rag-iot-operations-fabric-eventhouse-ai-search-vs-cognite-seeq-vs-csv-window-dump-selection-faq.en.md) |
 | 645 | [企业区域神经重症跨院转运指挥 Agent 选型 FAQ：Route A（`Azure Foundry Agent Service` + `API Management` + `Azure AI Search` + `Eventhouse`，在 synthetic 包络内推荐）vs Route B（`AWS Bedrock` + `API Gateway` + `OpenSearch`）vs Route C（`Vertex AI` + `Apigee` + `BigQuery`）vs Route D（开源自建栈），覆盖跨机构转诊路由、床位/运力协调、人工审批边界、非临床范围约束与可复算三年 TCO 假设](./enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.md) | [🇨🇳 中文](./enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.md) · [🇬🇧 EN](./enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.en.md) |
 
-### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（80 篇）
+### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（81 篇）
 
 > 涵盖 Microsoft Agent Framework (MAF) 演进、长周期审批编排（Durable Functions / Logic Apps / Temporal）、实时语音 WebRTC 与企业渠道接入。
 
@@ -486,6 +486,7 @@
 | 621 | [企业 SDLC 现代化多智能体选型 FAQ：Route A（`Foundry` + `GitHub Actions` + `Container Apps` + `CodeQL` `SARIF`，推荐）vs Route B（外部 SaaS Coding Agent）vs Route C（`LangGraph`/`AutoGen` 自建）vs Route D（共享 PAT 直推反模式），覆盖 `2,500+` 私有仓与 `18,000+` 月自动化 PR](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.md) | [🇨🇳 中文](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.md) · [🇬🇧 EN](enterprise-sdlc-pr-modernization-multi-agent-foundry-github-actions-aca-sandbox-codeql-sarif-vs-saas-coding-agent-vs-unguarded-push-bot-selection-faq.en.md) |
 | 629 | [企业级 HR JML 选型 FAQ：Route A（`Workday` + `SuccessFactors` + Foundry 多智能体 + `Logic Apps` + `Entra ID Governance` + `Teams` 人审 + `SCIM` 补偿编排，推荐）vs Route B（`Workday Illuminate` 单套件孤岛）vs Route C（K8s 自建 BPMN/SCIM）vs Route D（邮件工单机器人反模式），覆盖 `>= 110,000` 身份与 `>= 280K` 年度 JML 事件](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) | [🇨🇳 中文](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) · [🇬🇧 EN](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.en.md) |
 | 637 | [企业级财务关账与对账选型 FAQ：Route A（`Microsoft Foundry` + `Durable Functions` + `Teams` maker-checker + `WORM` 七年审计保全，推荐）vs Route B（`BlackLine` SaaS AI 加购）vs Route C（`Temporal` 自建）vs Route D（cron `Excel`/VBA 反模式），覆盖 `>= 48` 实体与 `>= 65,000` 关账差异任务](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.md) | [🇨🇳 中文](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.md) · [🇬🇧 EN](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.en.md) |
+| 646 | [企业汽车保修索赔裁定智能体选型 FAQ：Route A（`Microsoft Foundry Agent Service` + `Durable Functions` + `Service Bus` + `Azure SQL/Cosmos DB` 权威账本 + `APIM` + `Entra ID` + `Teams` 人审，推荐）vs Route B（`Tavant Warranty` / `Pega` 商业流程平台，报价与部分能力需 RFI 核验）vs Route C（`Temporal + LangGraph` 自管）vs Route D（邮件/表格/RPA 串接反模式），覆盖 VIN/合同/维修证据核对、规则版本化、补件与疑点转人工、幂等授权账本、结算对账与冲正闭环](./enterprise-automotive-warranty-claim-adjudication-foundry-durable-functions-vs-tavant-pega-vs-temporal-selection-faq.md) | [🇨🇳 中文](./enterprise-automotive-warranty-claim-adjudication-foundry-durable-functions-vs-tavant-pega-vs-temporal-selection-faq.md) · [🇬🇧 EN](./enterprise-automotive-warranty-claim-adjudication-foundry-durable-functions-vs-tavant-pega-vs-temporal-selection-faq.en.md) |
 
 ### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（80 篇）
 
