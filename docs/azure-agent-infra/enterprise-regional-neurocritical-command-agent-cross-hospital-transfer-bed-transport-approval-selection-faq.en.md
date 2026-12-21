@@ -411,21 +411,27 @@ Breakeven reminder:
 
 ---
 
-## 22) Official references (lookup index, pending per-link verification)
+## 22) Official references (public-doc verification and URL normalization on 2026-12-21)
 
-- Azure AI Foundry Agent Service overview (pending verification):  
-  `https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview`
-- Durable Functions orchestration and external events (pending verification):  
-  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview`  
-  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-external-events`
-- Azure Service Bus queue/topic concepts (pending verification):  
-  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions`
-- Azure AI Search data-plane RBAC (pending verification):  
+- This section is verified against public documentation pages only. It is not deployment validation and not production performance evidence.
+- Foundry Agent Service (canonical URL, verified):  
+  `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`
+- Durable Functions (canonical URLs, verified):  
+  `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`  
+  `https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-external-events`
+- Azure Service Bus queue/topic and duplicate handling references (index verified):  
+  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions`  
+  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`
+- Azure AI Search data-plane RBAC (verified):  
   `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`
-- API Management AI Gateway and network controls (pending verification):  
-  `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview`  
+- **AI Gateway vs APIM service boundary (verified):**  
+  - AI Gateway product overview: `https://learn.microsoft.com/en-us/azure/ai-gateway/overview`  
+  - Product relationship with API Management service: `https://learn.microsoft.com/en-us/azure/ai-gateway/compare-api-management-service`  
+  - Legacy URL `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview` now redirects to the AI Gateway product page and should not be treated as APIM service’s canonical feature entry.
+- APIM networking boundary (verified):  
   `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`  
-  `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`
+  `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`  
+  Note: private endpoint primarily governs private inbound access and should not be treated as a full outbound-control substitute.
 
 ---
 

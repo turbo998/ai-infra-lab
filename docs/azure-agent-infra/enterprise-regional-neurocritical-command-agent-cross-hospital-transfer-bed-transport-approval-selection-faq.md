@@ -411,21 +411,27 @@ def build_nonclinical_recommendation(request_ctx: dict, approval_record: dict) -
 
 ---
 
-## 22）官方参考（查阅索引，待逐条核验）
+## 22）官方参考（2026-12-21 公网文档查阅与 URL 归一化）
 
-- Azure AI Foundry Agent Service（概览，待核验）：  
-  `https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview`
-- Durable Functions（编排与外部事件，待核验）：  
-  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview`  
-  `https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-external-events`
-- Azure Service Bus（Queue/Topic 概念，待核验）：  
-  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions`
-- Azure AI Search 数据平面 RBAC（待核验）：  
+- 已按公开文档完成本轮索引核对（仅文档核对，不等于云部署验证或生产测量）。
+- Foundry Agent Service（canonical URL，已核对）：  
+  `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`
+- Durable Functions（canonical URL，已核对）：  
+  `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`  
+  `https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-external-events`
+- Azure Service Bus（Queue/Topic 与重复处理相关概念，已核对索引）：  
+  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions`  
+  `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`
+- Azure AI Search 数据平面 RBAC（已核对）：  
   `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`
-- API Management AI Gateway 与网络限制（待核验）：  
-  `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview`  
+- **AI Gateway 与 APIM service 边界（已核对）**：  
+  - AI Gateway 为独立产品：`https://learn.microsoft.com/en-us/azure/ai-gateway/overview`  
+  - 与 APIM service 的关系说明：`https://learn.microsoft.com/en-us/azure/ai-gateway/compare-api-management-service`  
+  - 旧链接 `https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview` 在当前文档体系下重定向到 AI Gateway 产品页，不应再混写为 APIM service 功能主页。
+- APIM 网络能力边界（已核对）：  
   `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`  
-  `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`
+  `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`  
+  说明：private endpoint 主要覆盖入站私有访问，不应当作出站控制能力等价替代。
 
 ---
 
