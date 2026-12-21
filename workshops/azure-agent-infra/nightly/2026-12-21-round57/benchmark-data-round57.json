@@ -4,7 +4,7 @@
     "round": 57,
     "workload_profile": "regional-neurocritical-command-multiregion",
     "provenance": "synthetic_scenario_model",
-    "notes": "Synthetic architecture-comparison envelope for regional neurocritical command; latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
+    "notes": "Synthetic architecture-comparison envelope for regional neurocritical transfer command (non-clinical operations only); latency/throughput/intercept coordinates are null unless reproducible sample evidence is provided.",
     "measurement_status": "not_measured"
   },
   "scenarios": [

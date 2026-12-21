@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **644 个架构选型、平台对比与安全治理决策专题**（共 `1288` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **645 个架构选型、平台对比与安全治理决策专题**（共 `1290` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 644 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 645 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（81 篇）
 
@@ -398,6 +398,7 @@
 | 628 | [企业级 GraphRAG 知识图谱选型 FAQ：Route A（`OneLake` + `AI Search` 混合检索 + `Cosmos DB` `Gremlin` 多跳遍历 + Entra SID ACL 裁剪，推荐）vs Route B（`Neo4j` Aura 分裂平面）vs Route C（K8s 自建图集群）vs Route D（平面 chunk 向量反模式），覆盖 `>= 45M` 实体、`>= 280M` 关系边与 `>= 650K` 每日多跳查询](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.md) | [🇨🇳 中文](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.md) · [🇬🇧 EN](enterprise-graphrag-knowledge-graph-ai-search-cosmos-gremlin-fabric-onelake-vs-neo4j-aura-saas-vs-naive-chunk-rag-selection-faq.en.md) |
 | 636 | [企业级事务状态与向量记忆一体化选型 FAQ：Route A（`PostgreSQL` + `pgvector` + `DiskANN` + 原生 `RLS` + `Cosmos DB` 临时检查点混合，推荐）vs Route B（`Supabase` + `Pinecone` 双写 SaaS）vs Route C（`Patroni` 自建）vs Route D（无索引 `JSONB` 顺序扫描反模式），覆盖 `>= 85M` 状态行、`>= 320M` 记忆向量与 `18,000 TPS`](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.md) | [🇨🇳 中文](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.md) · [🇬🇧 EN](./enterprise-postgres-pgvector-diskann-transactional-agent-state-cosmos-hybrid-vs-supabase-pinecone-saas-vs-unindexed-jsonb-scan-selection-faq.en.md) |
 | 644 | [企业级工业历史库与班组交接日志时序诊断选型 FAQ：Route A（`Azure IoT Operations` + `Microsoft Fabric Eventhouse` + `AI Search` + `Microsoft Foundry`，推荐）vs Route B（`Cognite` / `Seeq` 外部工业 SaaS）vs Route C（自建时序栈）vs Route D（原始 `CSV` 窗口直灌大模型反模式），覆盖 `450,000` `AVEVA PI` 标签、`320,000` `OPC UA` 流与 `P95 < 25s` 根因定位目标](./industrial-historian-aveva-pi-opcua-shift-log-timeseries-rag-iot-operations-fabric-eventhouse-ai-search-vs-cognite-seeq-vs-csv-window-dump-selection-faq.md) | [🇨🇳 中文](./industrial-historian-aveva-pi-opcua-shift-log-timeseries-rag-iot-operations-fabric-eventhouse-ai-search-vs-cognite-seeq-vs-csv-window-dump-selection-faq.md) · [🇬🇧 EN](./industrial-historian-aveva-pi-opcua-shift-log-timeseries-rag-iot-operations-fabric-eventhouse-ai-search-vs-cognite-seeq-vs-csv-window-dump-selection-faq.en.md) |
+| 645 | [企业区域神经重症跨院转运指挥 Agent 选型 FAQ：Route A（`Azure Foundry Agent Service` + `API Management` + `Azure AI Search` + `Eventhouse`，在 synthetic 包络内推荐）vs Route B（`AWS Bedrock` + `API Gateway` + `OpenSearch`）vs Route C（`Vertex AI` + `Apigee` + `BigQuery`）vs Route D（开源自建栈），覆盖跨机构转诊路由、床位/运力协调、人工审批边界、非临床范围约束与可复算三年 TCO 假设](./enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.md) | [🇨🇳 中文](./enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.md) · [🇬🇧 EN](./enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.en.md) |
 
 ### 3.5 多智能体编排、长周期工作流、实时音视频与业务渠道（Orchestration, Channels, Voice & Enterprise SaaS）（80 篇）
 

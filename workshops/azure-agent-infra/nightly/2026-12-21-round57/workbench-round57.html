@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Round 57 Workbench - Regional Neurocritical Command Agent</title>
+  <title>Round 57 Workbench - Regional Neurocritical Transfer Command Agent</title>
   <style>
     body { font-family: Segoe UI, system-ui, sans-serif; margin: 0; background: #0b1220; color: #e6ecff; }
     .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
@@ -21,15 +21,16 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Enterprise Regional Neurocritical Command Workbench (Round 57)</h1>
-    <p class="muted">Synthetic scenario-model comparison for Azure, AWS, GCP, and open-source routes under shortage command orchestration.</p>
+    <h1>Enterprise Regional Neurocritical Transfer Command Workbench (Round 57)</h1>
+    <p class="muted">Synthetic scenario-model comparison for Azure, AWS, GCP, and open-source routes under cross-hospital transfer, bed-capacity, transport, and human-approval orchestration (non-clinical scope only).</p>
+    <p class="muted">Canonical FAQ: <a href="../../../../docs/azure-agent-infra/enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.en.md">EN</a> · <a href="../../../../docs/azure-agent-infra/enterprise-regional-neurocritical-command-agent-cross-hospital-transfer-bed-transport-approval-selection-faq.md">中文</a></p>
     <div class="grid">
       <section class="card">
         <h2>Scenario input</h2>
-        <label>Concurrent disruption cases: <span id="conVal">3180</span></label>
-        <input id="concurrency" type="range" min="1000" max="9000" value="3180" step="100" />
-        <label>Ops events per minute: <span id="opmVal">3520</span></label>
-        <input id="opm" type="range" min="1000" max="9000" value="3520" step="100" />
+        <label>Concurrent transfer cases: <span id="conVal">1700</span></label>
+        <input id="concurrency" type="range" min="1000" max="9000" value="1700" step="100" />
+        <label>Ops events per minute: <span id="opmVal">2140</span></label>
+        <input id="opm" type="range" min="1000" max="9000" value="2140" step="100" />
       </section>
       <section class="card">
         <h2>Projected cost per event (USD)</h2>
@@ -47,8 +48,8 @@
         <h2>Policy guidance</h2>
         <ul>
           <li>Treat this result as design-stage synthetic guidance, not production proof.</li>
-          <li>Use Route B/C as transitional options for narrower compliance scope.</li>
-          <li>Avoid Route D when continuous 24x7 compliance operations are not mature.</li>
+          <li>Use Route B/C as transitional options when existing cloud governance baselines dominate near-term delivery risk.</li>
+          <li>Avoid Route D when 24x7 compliance operations, private egress governance, and auditable approval workflows are not mature.</li>
         </ul>
       </section>
     </div>
