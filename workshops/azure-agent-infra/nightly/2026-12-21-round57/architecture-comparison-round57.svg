@@ -18,7 +18,7 @@
   <text class="sub" x="40" y="114">Sealed synthetic planning inputs · Not vendor quotes · Not measured performance telemetry</text>
 
   <rect class="panel" x="40" y="130" width="370" height="790"/>
-  <text class="h" x="60" y="170">Route A · Azure (Conditional recommendation)</text>
+  <text class="h" x="60" y="170">Route A · Azure (Conditional)</text>
   <text class="t" x="60" y="210">APIM + Foundry Agent + AI Search + Eventhouse</text>
   <text class="t" x="60" y="240">Unified identity and policy ring governance</text>
   <text class="t" x="60" y="270">Balanced control-plane consistency and audit closure</text>
@@ -34,7 +34,7 @@
 
   <rect class="panel" x="820" y="130" width="370" height="790"/>
   <text class="h" x="840" y="170">Route C · GCP</text>
-  <text class="t" x="840" y="210">Analytics collaboration with higher policy-loop complexity</text>
+  <text class="t" x="840" y="210">Analytics-first with more governance stitching</text>
   <text class="t" x="840" y="240">Good data collaboration, more governance stitching</text>
   <rect class="mid" x="840" y="320" width="290" height="34" rx="8"/>
   <text class="t" x="852" y="343">TCO 3-year: $14.00M (1.21x)</text>
