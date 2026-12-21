@@ -101,83 +101,117 @@
 - 建议：
   - 仅作过渡方案并设置明确退场里程碑。
 
-## 10）Mermaid：端到端架构边界图（控制平面/数据平面/人工平面）
+## 10）Mermaid：控制平面治理与运行数据平面执行
 ```mermaid
 flowchart LR
-  subgraph CP[控制平面]
-    APIM[APIM 策略网关]
-    ENTRA[Entra ID / RBAC]
-    POL[策略与发布门禁]
+  subgraph CP[平台控制平面]
+    CFG[策略/配置仓]
+    AUTHZ[Entra 身份与审批策略]
+    REL[发布与版本门禁]
   end
 
   subgraph DP[运行数据平面]
-    ORCH[Durable Functions 编排器]
+    APIMRT[APIM 运行时网关]
+    ORCH[Durable 编排器]
+    RULES[确定性规则引擎]
     BUS[Service Bus Sessions]
-    LEDGER[SQL 或 Cosmos 授权账本]
-    AGENT[Foundry Agent Service]
-    SEARCH[AI Search 证据索引（可选）]
+    LEDGER[SQL/Cosmos 授权账本]
+    OUTBOX[Outbox 结算事件]
+    SETTLE[结算适配器]
+    RECON[对账处理器]
+    AGENT[Foundry 助手（仅证据解释）]
   end
 
-  subgraph HP[人工审批平面]
-    TEAM[Teams 审批卡]
-    DESK[索赔运营台]
+  subgraph HP[人工平面]
+    OPS[索赔运营台]
+    APPROVER[审批任务队列]
+    FRAUD[欺诈复核台]
   end
 
-  APIM --> ORCH
-  ENTRA --> APIM
+  CFG --> APIMRT
+  AUTHZ --> APIMRT
+  REL --> APIMRT
+  APIMRT --> ORCH
+  ORCH --> RULES
   ORCH --> BUS
   BUS --> ORCH
+  ORCH --> APPROVER
+  ORCH --> FRAUD
   ORCH --> LEDGER
-  ORCH --> AGENT
-  AGENT --> SEARCH
-  ORCH --> TEAM
-  TEAM --> ORCH
-  DESK --> ORCH
+  LEDGER --> OUTBOX
+  OUTBOX --> SETTLE
+  SETTLE --> RECON
+  AGENT --> ORCH
+  OPS --> ORCH
 ```
+- 边界说明：
+  - APIM 请求处理属于运行数据平面；
+  - APIM 的策略/版本/授权治理属于控制平面；
+  - `Service Bus` 的消息去重窗口与 `MessageId` 仅是传输层保护，业务付款幂等必须由授权账本业务键保证。
 
-## 11）Mermaid：审批/拒绝/过期/补偿工作流
+## 11）Mermaid：补件循环、欺诈分支、审批门禁与结算回执流程
 ```mermaid
 sequenceDiagram
   participant C as 受理入口
   participant O as 编排器
   participant R as 规则引擎
-  participant H as 人工审批
+  participant F as 欺诈复核台
+  participant H as 审批队列
   participant L as 授权账本
+  participant X as Outbox
   participant S as 结算系统
+  participant Q as 对账队列
 
-  C->>O: 提交索赔（VIN+证据）
-  O->>R: 执行确定性规则
+  C->>O: 提交索赔（tenant/claim/version/event）
+  O->>R: 执行资格与金额规则
   alt 缺件
     O-->>C: 发起补件请求
-    O->>O: 进入等待态并挂计时器
+    O->>O: 等待补件截止
+    alt 截止前收到补件
+      O->>R: 按新证据重跑规则
+    else 超时
+      O->>Q: 标记过期并转人工跟进
+    end
   end
-  alt 疑点信号命中
-    O->>H: 升级人工复核
+  alt 疑点命中
+    O->>F: 下发欺诈复核任务
+    F-->>O: clear 或 deny
+    alt deny
+      O->>Q: 标记拒绝并终止赔付
+    end
   end
-  H-->>O: 批准或拒绝
-  alt 批准且预留有效
-    O->>L: 写入幂等授权记录
-    O->>S: 提交结算指令
-  else 拒绝/超时/过期
-    O->>O: 释放预留并记录补偿
-    O->>H: 转人工接管队列
+  O->>H: 下发审批任务（对象/版本/金额/有效期）
+  H-->>O: approve 或 reject
+  alt 批准且 now < approval_expiry
+    O->>L: 提交幂等授权键
+    L->>X: 生成结算 outbox 事件
+    X->>S: 发送结算请求
+    S-->>Q: ack=ok 或 ack=uncertain/none
+    O->>Q: settled 或 pending_reconciliation
+  else 拒绝或过期
+    O->>Q: 释放预留并人工接管
   end
 ```
 
-## 12）量化 Q&A #1：月度规模达到多少才值得上耐久编排？
-- 公式：
-  - `MonthlyAvoidedReworkHours = Cases * DuplicateRateReduction * ReworkMinutes / 60`
-  - `MonthlyLaborSavings = MonthlyAvoidedReworkHours * LoadedRatePerHour`
-- synthetic 示例：
-  - `Cases = 42,000`
-  - `DuplicateRateReduction = 0.18`
-  - `ReworkMinutes = 11`
-  - `LoadedRatePerHour = 52`
-  - `MonthlyLaborSavings = 72,072 USD`
-- 边界：
-  - 若重复率降幅长期低于 `6%`，ROI 回收期会明显拉长。
+## 12）量化 Q&A #1：达到多少案件规模才跨过投入盈亏平衡？
+- 参数表（`synthetic`，默认 USD）：
 
-## 13）量化 Q&A #2：审批席位如何估算？
+| 参数 | 数值 | 单位 | 用途 |
+|---|---:|---|---|
+| Cases | 42,000 | 案件/月 | 规划吞吐 |
+| DuplicateRateReduction | 0.18 | 比例 | 重复返工下降假设 |
+| ReworkMinutes | 11 | 分钟/件 | 可避免返工时长 |
+| LoadedRatePerHour | 52 | USD/小时 | 综合人力单价 |
+| MonthlyIncrementalInvestment | 70,000 | USD/月 | 相对基线的月化增量投入 |
+
+- 公式：
+  - `SavingsPerCase = DuplicateRateReduction * ReworkMinutes / 60 * LoadedRatePerHour = 1.716 USD/件`
+  - `MonthlyLaborSavings = Cases * SavingsPerCase = 72,072 USD/月`
+  - `BreakEvenCases = ceil(MonthlyIncrementalInvestment / SavingsPerCase) = 40,793 件/月`
+- 解释：
+  - 在该组假设下，`42,000 > 40,793`，月度节省可覆盖月度增量投入。
+
+## 13）量化 Q&A #2：审批席位怎么估算？
 - 公式：
   - `RequiredSeats = ceil((Cases * ApprovalTouchRate * AvgReviewMinutes) / (WorkingDays * MinutesPerSeatPerDay * TargetUtilization))`
 - synthetic 示例：
@@ -187,9 +221,9 @@ sequenceDiagram
   - `WorkingDays=22`
   - `MinutesPerSeatPerDay=390`
   - `TargetUtilization=0.78`
-  - `RequiredSeats = 14`
-- 边界：
-  - 利用率超过 `0.85` 后，超时升级通常明显上升。
+  - `RequiredSeats = ceil(42000*0.22*4.8/(22*390*0.78)) = ceil(6.6272189) = 7`
+- 规划提示：
+  - `0.85` 这类利用率阈值应视为规划假设，需通过排队仿真与生产观测确认。
 
 ## 14）量化 Q&A #3：欺诈升级阈值如何平衡？
 - 公式：
@@ -201,11 +235,11 @@ sequenceDiagram
   - `FPShare=0.37`
   - `ExtraReviewMinutes=7`
   - `LoadedRate=52`
-  - `FalsePositiveCost ≈ 8,471 USD/月`
+  - `FalsePositiveCost = 42000*0.09*0.37*7/60*52 = 8,484.84 USD/月`
 - 边界：
-  - 阈值目标应是“可控误报工作量”，不是“尽量多拦截”。
+  - 优化目标应是“可控误报工作量”，而非“最大化拦截数量”。
 
-## 15）量化 Q&A #4：幂等账本能拦下多少重复赔付风险？
+## 15）量化 Q&A #4：业务幂等键可拦截多少重复赔付风险？
 - 公式：
   - `ExpectedDuplicateAttempts = Cases * RetryCollisionRate`
   - `BlockedDuplicatePayoutValue = ExpectedDuplicateAttempts * AvgPayout * BlockRate`
@@ -214,11 +248,11 @@ sequenceDiagram
   - `RetryCollisionRate=0.012`
   - `AvgPayout=480`
   - `BlockRate=0.995`
-  - `BlockedDuplicatePayoutValue ≈ 240,883 USD/月`
+  - `BlockedDuplicatePayoutValue = 42000*0.012*480*0.995 = 240,710.40 USD/月`
 - 边界：
-  - 幂等键设计不严谨时，重试仍可能并发穿透。
+  - 仅靠传输层去重不足以保障付款安全，必须做业务键幂等校验。
 
-## 16）量化 Q&A #5：对账不确定性积压怎么估算？
+## 16）量化 Q&A #5：对账不确定性积压如何估算？
 - 公式：
   - `UncertainSettlementBacklog = Cases * ReconciliationUncertaintyRate`
   - `ManualReconHours = UncertainSettlementBacklog * MinutesPerCase / 60`
@@ -226,31 +260,35 @@ sequenceDiagram
   - `Cases=42,000`
   - `ReconciliationUncertaintyRate=0.015`
   - `MinutesPerCase=12`
-  - `ManualReconHours=126`
+  - `ManualReconHours = 126 小时/月`
 - 边界：
-  - 当不确定率超过 `2.5%`，应触发运维与规则联动复盘。
+  - 当不确定率超过 `2.5%`，应触发集成与流程联动复盘。
 
-## 17）三年 TCO（synthetic 规划示例，不是供应商账单）
-| 成本项 | Route A | Route B | Route C | Route D |
+## 17）三年 TCO：单位、参数与推导（synthetic）
+- 下表是**sealed synthetic planning inputs**，不是供应商报价，也不是实测性能结论。
+
+| 分项公式 | Route A | Route B | Route C | Route D |
 |---|---:|---:|---:|---:|
-| 平台/运行时订阅 | 420,000 | `unknown` | 280,000 | 95,000 |
-| 集成与工程实施 | 360,000 | 210,000 | 520,000 | 340,000 |
-| 运维与支持人力 | 390,000 | 270,000 | 510,000 | 620,000 |
-| 事故与返工负担 | 180,000 | 230,000 | 240,000 | 760,000 |
+| 平台/运行时 = `monthly_budget_usd * 36` | 420,000 | `unknown` | 280,000 | 95,000 |
+| 集成人工 = `eng_hours * loaded_rate` | 360,000 | 210,000 | 520,000 | 340,000 |
+| 运维人工 = `ops_hours * loaded_rate` | 390,000 | 270,000 | 510,000 | 620,000 |
+| 事故返工 = `events * avg_loss_per_event` | 180,000 | 230,000 | 240,000 | 760,000 |
 | **三年合计** | **1,350,000** | **`unknown`** | **1,550,000** | **1,815,000** |
-- 说明：
-  - Route B 未拿到公开可比报价前，保持 `unknown`；
-  - Route D 虽许可成本低，但事故与人工负担高。
 
-## 18）盈亏平衡与“何时不选 A”
-- Route A 并非永远最优。
-- Route A 更常见适配条件：
-  - 对回放与审批门禁要求高；
-  - 案件规模足够覆盖工程投入；
-  - 组织已有 Azure 身份与策略治理底座。
-- 应考虑 Route B/C 的条件：
-  - 组织采购策略偏向商业套件（Route B）；
-  - 组织已形成 Temporal 平台标准与人才供给（Route C）。
+- Route B 披露：
+  - `known_subtotal = 210,000 + 270,000 + 230,000 = 710,000`
+  - 最终总额在供应商报价与范围分解确认前保持 `unknown`。
+- 对商业平台“中/受限”等比较在本文中属于设计假设，必须由 RFI/POC 证据补全。
+
+## 18）同口径盈亏平衡示例（复用第 12 节参数）
+- 复用参数：
+  - `SavingsPerCase = 1.716 USD/件`
+  - `MonthlyIncrementalInvestment = 70,000 USD/月`
+  - `BreakEvenCases = 40,793 件/月`
+- 规划解释：
+  - 低于该规模时，更适合分阶段上线或缩小覆盖范围；
+  - 高于该规模时，Route A 的治理收益更容易覆盖投入成本。
+- 本节为规划估算，不宣称排队时延或 SLA 的生产实测。
 
 ## 19）企业场景 A：全球 OEM 经销商保修网络
 - 场景特征：
@@ -274,7 +312,7 @@ sequenceDiagram
 
 ## 21）Day-0 启动清单
 1. 定义标准索赔状态机与不可变迁移 ID。
-2. 定义授权账本幂等键规范。
+2. 定义业务幂等键（`tenant_id` + `claim_id` + `authorization_version`）与传输重放键（`event_id`）。
 3. 配置审批提醒、升级与超时策略。
 4. 定义补件重试与过期处理机制。
 5. 定义疑点分支进入/退出规则。
@@ -296,100 +334,167 @@ sequenceDiagram
 9. 定期演练补偿/冲正故障场景。
 10. 权限矩阵变化后同步更新策略门禁。
 
-## 23）离线 dry-run Demo（仅 Python 标准库，不调用云）
+## 23）离线 dry-run Demo（业务幂等 + 行为断言，纯标准库）
 ```python
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from decimal import Decimal
 
 @dataclass(frozen=True)
 class ClaimEvent:
-    event_id: str
+    tenant_id: str
     claim_id: str
+    authorization_version: str
+    contract_id: str
+    rule_version: str
+    event_id: str
     action: str
-    amount: float
+    amount_cents: int
     approval_expiry: datetime
     approved: bool | None
     settlement_ack: str | None
 
 class ClaimEngine:
     def __init__(self) -> None:
-        self.authorization_ledger = set()
-        self.audit = []
+        self.seen_events: set[str] = set()
+        self.business_auth: dict[tuple[str, str, str], tuple[str, int, str]] = {}
+        self.audit: list[tuple[str, str]] = []
 
-    def handle(self, event: ClaimEvent, now: datetime) -> str:
-        key = f"{event.claim_id}:{event.event_id}"
-        if key in self.authorization_ledger:
-            self.audit.append((event.claim_id, "duplicate_event_blocked"))
-            return "duplicate_event_blocked"
-        if event.approved is False:
-            self.audit.append((event.claim_id, "rejected_manual_followup"))
-            return "rejected_manual_followup"
-        if now > event.approval_expiry:
-            self.audit.append((event.claim_id, "approval_expired_release_reservation"))
+    @staticmethod
+    def _business_key(e: ClaimEvent) -> tuple[str, str, str]:
+        return (e.tenant_id, e.claim_id, e.authorization_version)
+
+    @staticmethod
+    def _fingerprint(e: ClaimEvent) -> tuple[str, int, str]:
+        return (e.contract_id, e.amount_cents, e.rule_version)
+
+    def handle(self, e: ClaimEvent, now: datetime) -> str:
+        if e.action != "authorize":
+            self.audit.append((e.claim_id, "invalid_action"))
+            return "invalid_action"
+        if e.amount_cents <= 0:
+            self.audit.append((e.claim_id, "invalid_amount"))
+            return "invalid_amount"
+        if e.event_id in self.seen_events:
+            self.audit.append((e.claim_id, "duplicate_event_replay_ignored"))
+            return "duplicate_event_replay_ignored"
+        self.seen_events.add(e.event_id)
+        if now >= e.approval_expiry:
+            self.audit.append((e.claim_id, "approval_expired_release_reservation"))
             return "approval_expired_release_reservation"
-        if event.approved is True:
-            self.authorization_ledger.add(key)
-            if event.settlement_ack == "uncertain":
-                self.audit.append((event.claim_id, "authorized_but_reconcile_manually"))
-                return "authorized_but_reconcile_manually"
-            self.audit.append((event.claim_id, "authorized_and_settled"))
+        if e.approved is False:
+            self.audit.append((e.claim_id, "rejected_manual_followup"))
+            return "rejected_manual_followup"
+        if e.approved is None:
+            self.audit.append((e.claim_id, "pending_human_approval"))
+            return "pending_human_approval"
+        if e.settlement_ack not in {None, "ok", "uncertain"}:
+            self.audit.append((e.claim_id, "invalid_settlement_ack"))
+            return "invalid_settlement_ack"
+
+        key = self._business_key(e)
+        fp = self._fingerprint(e)
+        existing = self.business_auth.get(key)
+        if existing is not None:
+            if existing != fp:
+                self.audit.append((e.claim_id, "business_conflict_manual_review"))
+                return "business_conflict_manual_review"
+            self.audit.append((e.claim_id, "duplicate_business_authorization_blocked"))
+            return "duplicate_business_authorization_blocked"
+
+        self.business_auth[key] = fp
+        if e.settlement_ack == "ok":
+            self.audit.append((e.claim_id, "authorized_and_settled"))
             return "authorized_and_settled"
-        self.audit.append((event.claim_id, "pending_human_approval"))
-        return "pending_human_approval"
+        self.audit.append((e.claim_id, "authorized_pending_reconciliation"))
+        return "authorized_pending_reconciliation"
 
 if __name__ == "__main__":
+    now = datetime(2026, 12, 22, 1, 0, 0)
     engine = ClaimEngine()
-    now = datetime(2026, 12, 21, 22, 30, 0)
-    sample = [
-        ClaimEvent("evt-1", "CLM-1001", "authorize", 540.0, now + timedelta(hours=4), True, "ok"),
-        ClaimEvent("evt-2", "CLM-1002", "authorize", 780.0, now + timedelta(hours=1), False, None),
-        ClaimEvent("evt-3", "CLM-1003", "authorize", 620.0, now - timedelta(minutes=5), True, None),
-        ClaimEvent("evt-1", "CLM-1001", "authorize", 540.0, now + timedelta(hours=4), True, "ok"),
-        ClaimEvent("evt-4", "CLM-1004", "authorize", 910.0, now + timedelta(hours=2), True, "uncertain"),
+    t = "tenant-a"
+    base = dict(tenant_id=t, contract_id="CTR-1", rule_version="r5")
+
+    cases = [
+        ("approved_ok", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "authorized_and_settled"),
+        ("rejected", ClaimEvent(**base, claim_id="CLM-REJ", authorization_version="v1", event_id="evt-b", action="authorize", amount_cents=78000, approval_expiry=now + timedelta(minutes=10), approved=False, settlement_ack=None), "rejected_manual_followup"),
+        ("expired_at_now", ClaimEvent(**base, claim_id="CLM-EXP", authorization_version="v1", event_id="evt-c", action="authorize", amount_cents=62000, approval_expiry=now, approved=True, settlement_ack="ok"), "approval_expired_release_reservation"),
+        ("same_event_replay", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_event_replay_ignored"),
+        ("same_business_new_event", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-d", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_business_authorization_blocked"),
+        ("business_conflict_amount", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-e", action="authorize", amount_cents=54100, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "business_conflict_manual_review"),
+        ("no_ack", ClaimEvent(**base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-f", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack=None), "authorized_pending_reconciliation"),
+        ("uncertain_ack", ClaimEvent(**base, claim_id="CLM-UNS", authorization_version="v3", event_id="evt-g", action="authorize", amount_cents=93000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "authorized_pending_reconciliation"),
+        ("invalid_action", ClaimEvent(**base, claim_id="CLM-BAD", authorization_version="v4", event_id="evt-h", action="noop", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_action"),
     ]
-    for e in sample:
-        print(e.claim_id, engine.handle(e, now))
-    print("ledger_size", len(engine.authorization_ledger))
+
+    for label, event, expected in cases:
+        result = engine.handle(event, now)
+        print(label, result)
+        assert result == expected, f"{label}: expected {expected}, got {result}"
+
+    assert len(engine.business_auth) == 3, f"expected 3 business authorizations, got {len(engine.business_auth)}"
+    print("business_authorizations", len(engine.business_auth))
     print("audit_rows", len(engine.audit))
 ```
-- 该示例覆盖：
-  - 批准放行；
-  - 拒绝分支；
-  - 审批过期；
-  - 重复事件拦截；
-  - 对账不确定性转人工核对。
+- 工程边界说明：
+  - 内存 set/dict 仅用于离线演示，不具备崩溃持久性和并发原子性。
+  - 生产环境需依赖持久唯一约束、事务 outbox、下游业务幂等与对账闭环。
+  - 示例不执行真实付款，不做云调用。
 
-## 24）学习入口（复用既有 H5 工作台）
-- 复用已有交互式选型入口，不新建 nightly 重复资产：
-  - `../../workshops/azure-agent-infra/selector.html`
-- 这样可保留既有导航、学习路径和资产闭包。
+## 24）Service Bus SDK 适配边界示例（离线可测，不发送真实消息）
+```python
+from dataclasses import dataclass
 
-## 25）来源与核验边界（公开文档）
-- 于 **2026-12-21（BJT）** 通过 `web_fetch` 读取公开资料：
+@dataclass(frozen=True)
+class OutboxRecord:
+    tenant_id: str
+    claim_id: str
+    authorization_version: str
+    event_id: str
+    payload_json: str
+
+def build_service_bus_envelope(rec: OutboxRecord) -> dict:
+    business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
+    return {
+        "message_id": rec.event_id,                # 传输层重放标识
+        "session_id": business_id,                 # 会话内顺序键
+        "application_properties": {"business_id": business_id},
+        "body": rec.payload_json,
+    }
+
+# 处理器仍需在业务层用 business_id + version 做幂等校验。
+```
+
+## 25）学习入口与来源核验边界
+- H5 学习入口（可点击）：[Selector workbench](../../workshops/azure-agent-infra/selector.html)
+- 该入口是通用架构学习台，尚未实现保修业务专用参数交互。
+
+- 于 **2026-12-22（BJT）** 查阅公开文档：
   1. Foundry Agent Service 概览  
-     `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`  
-     （观测到 legacy `ai-foundry` 路径重定向；页面元数据更新 2026-12-18）
+     `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`
   2. Durable Functions 概览  
-     `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`  
-     （页面元数据更新 2026-11-29）
+     `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`
   3. Service Bus 重复检测  
-     `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`  
-     （页面元数据更新 2026-10-13）
+     `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`
   4. Azure AI Search RBAC  
-     `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`  
-     （页面元数据更新 2026-12-05）
-  5. AI Gateway 与 APIM 边界  
+     `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`
+  5. AI Gateway 与 APIM service 边界  
      `https://learn.microsoft.com/en-us/azure/ai-gateway/overview`  
      `https://learn.microsoft.com/en-us/azure/ai-gateway/compare-api-management-service`
-  6. APIM 私网能力（含 private endpoint 范围）  
-     `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`
-  7. Temporal 产品页  
-     `https://temporal.io/platform`（本轮抓取返回 404，标记为 unresolved）
-  8. Tavant 与 Pega 页面  
-     `https://www.tavant.com/industries/manufacturing/warranty/`  
-     `https://www.pega.com/industries/manufacturing`
-- 边界声明：
-  - 本文是规划与选型文档，不是部署验收报告；
+  6. APIM 网络与 private endpoint 范围  
+     `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`  
+     `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`
+  7. Temporal workflow execution 官方文档（历史重放、Activities、Signals）  
+     `https://docs.temporal.io/workflow-execution`
+  8. Tavant 保修 URL 重定向目标  
+     `https://tavant.com/wp-content/uploads/2023/12/Tavant_Aftermarket_TU_Automotive_Warranty_4.0-1.pdf`  
+     （本轮仅可读取 PDF 原始字节，未完成文本级能力核验，详细能力映射保持未核实）
+  9. Pega 汽车页面  
+     `https://www.pega.com/industries/manufacturing/automotive`  
+     （可支撑制造/汽车/售后流程定位，不足以单独证明赔付幂等与回放语义）
+
+- 范围边界：
+  - 本文是规划选型文档，不是部署验收报告；
   - 本轮未创建任何云资源；
   - 未执行真实赔付交易；
-  - 本文性能与成本数值均非生产实测。
+  - 本文数字不应解释为生产实测遥测。

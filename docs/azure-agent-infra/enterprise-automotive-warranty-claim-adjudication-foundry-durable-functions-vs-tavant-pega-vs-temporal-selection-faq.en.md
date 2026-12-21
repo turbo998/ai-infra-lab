@@ -100,81 +100,115 @@
 - Recommendation:
   - Use only as temporary bridge, with explicit retirement date and control remediation plan.
 
-## 10) Mermaid architecture (control/data/human boundary)
+## 10) Mermaid architecture (control-plane governance vs runtime data-plane execution)
 ```mermaid
 flowchart LR
-  subgraph CP[Control Plane]
-    APIM[APIM policy gateway]
-    ENTRA[Entra ID / RBAC]
-    POL[Policy and release gates]
+  subgraph CP[Platform control plane]
+    CFG[Policy/config repo]
+    AUTHZ[Entra role and approval policy]
+    REL[Release/version gates]
   end
 
-  subgraph DP[Runtime Data Plane]
-    ORCH[Durable Functions orchestrator]
+  subgraph DP[Runtime data plane]
+    APIMRT[APIM runtime gateway]
+    ORCH[Durable orchestrator]
+    RULES[Deterministic rules evaluator]
     BUS[Service Bus sessions]
-    LEDGER[SQL or Cosmos authorization ledger]
-    AGENT[Foundry Agent Service]
-    SEARCH[AI Search evidence index (optional)]
+    LEDGER[SQL/Cosmos authorization ledger]
+    OUTBOX[Outbox for settlement dispatch]
+    SETTLE[Settlement adapter]
+    RECON[Reconciliation handler]
+    AGENT[Foundry assistant (evidence interpretation only)]
   end
 
-  subgraph HP[Human Approval Plane]
-    TEAM[Teams approval cards]
-    DESK[Claim operations desk]
+  subgraph HP[Human plane]
+    OPS[Claim operations desk]
+    APPROVER[Approver task queue]
+    FRAUD[Fraud review desk]
   end
 
-  APIM --> ORCH
-  ENTRA --> APIM
+  CFG --> APIMRT
+  AUTHZ --> APIMRT
+  REL --> APIMRT
+  APIMRT --> ORCH
+  ORCH --> RULES
   ORCH --> BUS
   BUS --> ORCH
+  ORCH --> APPROVER
+  ORCH --> FRAUD
   ORCH --> LEDGER
-  ORCH --> AGENT
-  AGENT --> SEARCH
-  ORCH --> TEAM
-  TEAM --> ORCH
-  DESK --> ORCH
+  LEDGER --> OUTBOX
+  OUTBOX --> SETTLE
+  SETTLE --> RECON
+  AGENT --> ORCH
+  OPS --> ORCH
 ```
+- Boundary clarification:
+  - APIM request processing is runtime data plane.
+  - Policy/version/authorization governance for APIM is control plane.
+  - `Service Bus` duplicate detection window and `MessageId` are transport-level protections only; business payout idempotency must be enforced by the authorization ledger key.
 
-## 11) Mermaid workflow (approve/reject/timeout/compensation)
+## 11) Mermaid workflow (document loop, fraud branch, approval gate, settlement ack)
 ```mermaid
 sequenceDiagram
-  participant C as Claim Intake
+  participant C as Intake channel
   participant O as Orchestrator
-  participant R as Rules Engine
-  participant H as Human Approver
-  participant L as Authorization Ledger
+  participant R as Rules engine
+  participant F as Fraud desk
+  participant H as Approver queue
+  participant L as Authorization ledger
+  participant X as Outbox
   participant S as Settlement
+  participant Q as Reconciliation queue
 
-  C->>O: Submit claim with VIN and documents
-  O->>R: Run deterministic eligibility rules
+  C->>O: Submit claim (tenant/claim/version/event)
+  O->>R: Run eligibility and amount rules
   alt missing evidence
-    O-->>C: Request additional documents
-    O->>O: Wait with timer
+    O-->>C: Request missing documents
+    O->>O: Wait until evidence deadline
+    alt docs arrived before deadline
+      O->>R: Re-run rules with updated evidence
+    else timeout
+      O->>Q: Close as expired and require manual follow-up
+    end
   end
-  alt suspicious signals
-    O->>H: Route to fraud/manual desk
+  alt suspicious signal
+    O->>F: Send fraud review task
+    F-->>O: clear or deny
+    alt deny
+      O->>Q: Mark denied and stop payout
+    end
   end
+  O->>H: Send approval task (claim/version/amount/expiry)
   H-->>O: approve or reject
-  alt approved and reservation valid
-    O->>L: write idempotent authorization
-    O->>S: submit settlement instruction
-  else rejected or timeout or expired
-    O->>O: release reservation and mark compensated
-    O->>H: manual takeover queue
+  alt approved and now < approval_expiry
+    O->>L: Commit idempotent authorization key
+    L->>X: Emit settlement outbox event
+    X->>S: Dispatch settlement request
+    S-->>Q: ack=ok or ack=uncertain/none
+    O->>Q: settle or pending_reconciliation
+  else rejected or expired
+    O->>Q: release reservation and manual takeover
   end
 ```
 
-## 12) Quantitative Q&A #1: What monthly case volume justifies orchestration investment?
-- Formula:
-  - `MonthlyAvoidedReworkHours = Cases * DuplicateRateReduction * ReworkMinutes / 60`
-  - `MonthlyLaborSavings = MonthlyAvoidedReworkHours * LoadedRatePerHour`
-- Synthetic example:
-  - `Cases = 42,000`
-  - `DuplicateRateReduction = 0.18`
-  - `ReworkMinutes = 11`
-  - `LoadedRatePerHour = 52`
-  - `MonthlyLaborSavings = 42,000 * 0.18 * 11 / 60 * 52 = 72,072 USD`
-- Boundary:
-  - If duplicate reduction stays below 6%, the automation ROI window extends materially.
+## 12) Quantitative Q&A #1: What case volume reaches break-even?
+- Parameter table (`synthetic`, USD unless noted):
+
+| Parameter | Value | Unit | Purpose |
+|---|---:|---|---|
+| Cases | 42,000 | cases/month | planning throughput |
+| DuplicateRateReduction | 0.18 | ratio | rework reduction assumption |
+| ReworkMinutes | 11 | minutes/case | avoidable manual rework |
+| LoadedRatePerHour | 52 | USD/hour | blended labor rate |
+| MonthlyIncrementalInvestment | 70,000 | USD/month | platform+ops delta vs baseline |
+
+- Equations:
+  - `SavingsPerCase = DuplicateRateReduction * ReworkMinutes / 60 * LoadedRatePerHour = 1.716 USD/case`
+  - `MonthlyLaborSavings = Cases * SavingsPerCase = 72,072 USD/month`
+  - `BreakEvenCases = ceil(MonthlyIncrementalInvestment / SavingsPerCase) = 40,793 cases/month`
+- Interpretation:
+  - With the current synthetic assumptions, `42,000 > 40,793`, so monthly savings exceed monthly incremental investment.
 
 ## 13) Quantitative Q&A #2: How many approval seats are needed for SLA?
 - Formula:
@@ -186,9 +220,9 @@ sequenceDiagram
   - `WorkingDays=22`
   - `MinutesPerSeatPerDay=390`
   - `TargetUtilization=0.78`
-  - `RequiredSeats = 14`
-- Boundary:
-  - Above 0.85 utilization, timeout escalations tend to rise sharply.
+  - `RequiredSeats = ceil(42000*0.22*4.8/(22*390*0.78)) = ceil(6.6272189) = 7`
+- Planning note:
+  - A utilization ceiling such as `0.85` is a planning hypothesis; queueing simulation and production telemetry are required before treating it as an SLO boundary.
 
 ## 14) Quantitative Q&A #3: How should fraud escalation thresholds be tuned?
 - Formula:
@@ -200,11 +234,11 @@ sequenceDiagram
   - `FPShare=0.37`
   - `ExtraReviewMinutes=7`
   - `LoadedRate=52`
-  - `FalsePositiveCost ≈ 8,471 USD/month`
+  - `FalsePositiveCost = 42000*0.09*0.37*7/60*52 = 8,484.84 USD/month`
 - Boundary:
-  - Tune for bounded false positive workload, not maximum alert volume.
+  - Optimize for bounded false-positive workload, not maximum escalation volume.
 
-## 15) Quantitative Q&A #4: How much duplicate payout risk is reduced by idempotent ledger keys?
+## 15) Quantitative Q&A #4: How much duplicate payout risk is reduced by business idempotency keys?
 - Formula:
   - `ExpectedDuplicateAttempts = Cases * RetryCollisionRate`
   - `BlockedDuplicatePayoutValue = ExpectedDuplicateAttempts * AvgPayout * BlockRate`
@@ -213,9 +247,9 @@ sequenceDiagram
   - `RetryCollisionRate=0.012`
   - `AvgPayout=480`
   - `BlockRate=0.995`
-  - `BlockedDuplicatePayoutValue ≈ 240,883 USD/month`
+  - `BlockedDuplicatePayoutValue = 42000*0.012*480*0.995 = 240,710.40 USD/month`
 - Boundary:
-  - Without strict key design, retries can still produce parallel accepted writes.
+  - Transport-level duplicate filtering is not sufficient for payout safety; business idempotency key validation is mandatory.
 
 ## 16) Quantitative Q&A #5: How to model reconciliation uncertainty backlog?
 - Formula:
@@ -225,31 +259,35 @@ sequenceDiagram
   - `Cases=42,000`
   - `ReconciliationUncertaintyRate=0.015`
   - `MinutesPerCase=12`
-  - `ManualReconHours=126`
+  - `ManualReconHours = 126 hours/month`
 - Boundary:
-  - Any increase above 2.5% uncertainty rate should trigger immediate runbook review.
+  - Above `2.5%` uncertainty rate, trigger runbook and integration fault analysis.
 
-## 17) Three-year TCO model (synthetic planning envelope)
-| Cost line item | Route A | Route B | Route C | Route D |
+## 17) Three-year TCO assumptions with explicit units and derivation
+- TCO values below are **sealed synthetic planning inputs**, not vendor quotes and not measured performance.
+
+| Line item formula | Route A | Route B | Route C | Route D |
 |---|---:|---:|---:|---:|
-| Platform/runtime subscription | 420,000 | `unknown` | 280,000 | 95,000 |
-| Integration and engineering labor | 360,000 | 210,000 | 520,000 | 340,000 |
-| Ops and support labor | 390,000 | 270,000 | 510,000 | 620,000 |
-| Incident and rework burden | 180,000 | 230,000 | 240,000 | 760,000 |
+| Platform/runtime = `monthly_budget_usd * 36` | 420,000 | `unknown` | 280,000 | 95,000 |
+| Integration labor = `eng_hours * loaded_rate` | 360,000 | 210,000 | 520,000 | 340,000 |
+| Ops labor = `ops_hours * loaded_rate` | 390,000 | 270,000 | 510,000 | 620,000 |
+| Incident/rework = `events * avg_loss_per_event` | 180,000 | 230,000 | 240,000 | 760,000 |
 | **3-year total** | **1,350,000** | **`unknown`** | **1,550,000** | **1,815,000** |
-- Notes:
-  - Route B remains `unknown` without quote and implementation scope decomposition.
-  - Route D appears cheaper in license terms but expensive in labor and incident burden.
 
-## 18) Break-even framing (non-dogmatic)
-- Route A is **not always best**.
-- Route A commonly wins when:
-  - strict replay and approval controls are mandatory,
-  - case volume is high enough to amortize integration effort,
-  - platform governance already uses Azure-native control planes.
-- Route B/C may be preferable when:
-  - enterprise policy favors packaged suite procurement (Route B),
-  - engineering standard is already Temporal-centric at scale (Route C).
+- Route B disclosure:
+  - `known_subtotal = 210,000 + 270,000 + 230,000 = 710,000`
+  - final total remains `unknown` until vendor quote and scope decomposition are confirmed.
+- Comparison labels for commercial platforms in this document are design-time assumptions and must be validated by RFI/POC evidence.
+
+## 18) Break-even framing with the same assumptions
+- Reusing Section 12 assumptions:
+  - `SavingsPerCase = 1.716 USD/case`
+  - `MonthlyIncrementalInvestment = 70,000 USD/month`
+  - `BreakEvenCases = 40,793 cases/month`
+- Planning interpretation:
+  - Below this case volume, rollout should usually be phased or narrower in scope.
+  - Above this case volume, Route A economics can justify stronger governance controls.
+- This section is a planning estimate only and does not claim measured queueing or live SLA behavior.
 
 ## 19) Enterprise scenario A: global OEM dealer warranty network
 - Characteristics:
@@ -259,7 +297,7 @@ sequenceDiagram
 - Recommended emphasis:
   - Durable wait states for document loops.
   - Region-aware approval routing.
-  - Ledger-first idempotent authorization.
+  - Ledger-first business idempotency authorization.
 
 ## 20) Enterprise scenario B: captive finance and extended-warranty claims
 - Characteristics:
@@ -273,7 +311,7 @@ sequenceDiagram
 
 ## 21) Day-0 checklist (implementation launch)
 1. Define canonical claim-state machine and immutable transition IDs.
-2. Define idempotency key schema for authorization writes.
+2. Define business idempotency key schema (`tenant_id`, `claim_id`, `authorization_version`) and transport replay key (`event_id`).
 3. Configure approval SLA timers (reminder and escalation).
 4. Define document-request retry and expiry policy.
 5. Define fraud escalation entry/exit conditions.
@@ -295,100 +333,167 @@ sequenceDiagram
 9. Re-run compensation and reversal chaos drills.
 10. Update policy gates when business authority matrix changes.
 
-## 23) Offline dry-run demo (standard library only, no cloud call)
+## 23) Offline dry-run demo with business-idempotency and behavior assertions (standard library only)
 ```python
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from decimal import Decimal
 
 @dataclass(frozen=True)
 class ClaimEvent:
-    event_id: str
+    tenant_id: str
     claim_id: str
+    authorization_version: str
+    contract_id: str
+    rule_version: str
+    event_id: str
     action: str
-    amount: float
+    amount_cents: int
     approval_expiry: datetime
     approved: bool | None
     settlement_ack: str | None
 
 class ClaimEngine:
     def __init__(self) -> None:
-        self.authorization_ledger = set()
-        self.audit = []
+        self.seen_events: set[str] = set()
+        self.business_auth: dict[tuple[str, str, str], tuple[str, int, str]] = {}
+        self.audit: list[tuple[str, str]] = []
 
-    def handle(self, event: ClaimEvent, now: datetime) -> str:
-        key = f"{event.claim_id}:{event.event_id}"
-        if key in self.authorization_ledger:
-            self.audit.append((event.claim_id, "duplicate_event_blocked"))
-            return "duplicate_event_blocked"
-        if event.approved is False:
-            self.audit.append((event.claim_id, "rejected_manual_followup"))
-            return "rejected_manual_followup"
-        if now > event.approval_expiry:
-            self.audit.append((event.claim_id, "approval_expired_release_reservation"))
+    @staticmethod
+    def _business_key(e: ClaimEvent) -> tuple[str, str, str]:
+        return (e.tenant_id, e.claim_id, e.authorization_version)
+
+    @staticmethod
+    def _fingerprint(e: ClaimEvent) -> tuple[str, int, str]:
+        return (e.contract_id, e.amount_cents, e.rule_version)
+
+    def handle(self, e: ClaimEvent, now: datetime) -> str:
+        if e.action != "authorize":
+            self.audit.append((e.claim_id, "invalid_action"))
+            return "invalid_action"
+        if e.amount_cents <= 0:
+            self.audit.append((e.claim_id, "invalid_amount"))
+            return "invalid_amount"
+        if e.event_id in self.seen_events:
+            self.audit.append((e.claim_id, "duplicate_event_replay_ignored"))
+            return "duplicate_event_replay_ignored"
+        self.seen_events.add(e.event_id)
+        if now >= e.approval_expiry:
+            self.audit.append((e.claim_id, "approval_expired_release_reservation"))
             return "approval_expired_release_reservation"
-        if event.approved is True:
-            self.authorization_ledger.add(key)
-            if event.settlement_ack == "uncertain":
-                self.audit.append((event.claim_id, "authorized_but_reconcile_manually"))
-                return "authorized_but_reconcile_manually"
-            self.audit.append((event.claim_id, "authorized_and_settled"))
+        if e.approved is False:
+            self.audit.append((e.claim_id, "rejected_manual_followup"))
+            return "rejected_manual_followup"
+        if e.approved is None:
+            self.audit.append((e.claim_id, "pending_human_approval"))
+            return "pending_human_approval"
+        if e.settlement_ack not in {None, "ok", "uncertain"}:
+            self.audit.append((e.claim_id, "invalid_settlement_ack"))
+            return "invalid_settlement_ack"
+
+        key = self._business_key(e)
+        fp = self._fingerprint(e)
+        existing = self.business_auth.get(key)
+        if existing is not None:
+            if existing != fp:
+                self.audit.append((e.claim_id, "business_conflict_manual_review"))
+                return "business_conflict_manual_review"
+            self.audit.append((e.claim_id, "duplicate_business_authorization_blocked"))
+            return "duplicate_business_authorization_blocked"
+
+        self.business_auth[key] = fp
+        if e.settlement_ack == "ok":
+            self.audit.append((e.claim_id, "authorized_and_settled"))
             return "authorized_and_settled"
-        self.audit.append((event.claim_id, "pending_human_approval"))
-        return "pending_human_approval"
+        self.audit.append((e.claim_id, "authorized_pending_reconciliation"))
+        return "authorized_pending_reconciliation"
 
 if __name__ == "__main__":
+    now = datetime(2026, 12, 22, 1, 0, 0)
     engine = ClaimEngine()
-    now = datetime(2026, 12, 21, 22, 30, 0)
-    sample = [
-        ClaimEvent("evt-1", "CLM-1001", "authorize", 540.0, now + timedelta(hours=4), True, "ok"),
-        ClaimEvent("evt-2", "CLM-1002", "authorize", 780.0, now + timedelta(hours=1), False, None),
-        ClaimEvent("evt-3", "CLM-1003", "authorize", 620.0, now - timedelta(minutes=5), True, None),
-        ClaimEvent("evt-1", "CLM-1001", "authorize", 540.0, now + timedelta(hours=4), True, "ok"),
-        ClaimEvent("evt-4", "CLM-1004", "authorize", 910.0, now + timedelta(hours=2), True, "uncertain"),
+    t = "tenant-a"
+    base = dict(tenant_id=t, contract_id="CTR-1", rule_version="r5")
+
+    cases = [
+        ("approved_ok", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "authorized_and_settled"),
+        ("rejected", ClaimEvent(**base, claim_id="CLM-REJ", authorization_version="v1", event_id="evt-b", action="authorize", amount_cents=78000, approval_expiry=now + timedelta(minutes=10), approved=False, settlement_ack=None), "rejected_manual_followup"),
+        ("expired_at_now", ClaimEvent(**base, claim_id="CLM-EXP", authorization_version="v1", event_id="evt-c", action="authorize", amount_cents=62000, approval_expiry=now, approved=True, settlement_ack="ok"), "approval_expired_release_reservation"),
+        ("same_event_replay", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-a", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_event_replay_ignored"),
+        ("same_business_new_event", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-d", action="authorize", amount_cents=54000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "duplicate_business_authorization_blocked"),
+        ("business_conflict_amount", ClaimEvent(**base, claim_id="CLM-TEST", authorization_version="v1", event_id="evt-e", action="authorize", amount_cents=54100, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "business_conflict_manual_review"),
+        ("no_ack", ClaimEvent(**base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-f", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack=None), "authorized_pending_reconciliation"),
+        ("uncertain_ack", ClaimEvent(**base, claim_id="CLM-UNS", authorization_version="v3", event_id="evt-g", action="authorize", amount_cents=93000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "authorized_pending_reconciliation"),
+        ("invalid_action", ClaimEvent(**base, claim_id="CLM-BAD", authorization_version="v4", event_id="evt-h", action="noop", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_action"),
     ]
-    for e in sample:
-        print(e.claim_id, engine.handle(e, now))
-    print("ledger_size", len(engine.authorization_ledger))
+
+    for label, event, expected in cases:
+        result = engine.handle(event, now)
+        print(label, result)
+        assert result == expected, f"{label}: expected {expected}, got {result}"
+
+    assert len(engine.business_auth) == 3, f"expected 3 business authorizations, got {len(engine.business_auth)}"
+    print("business_authorizations", len(engine.business_auth))
     print("audit_rows", len(engine.audit))
 ```
-- Expected dry-run coverage:
-  - approved claim,
-  - rejected claim,
-  - expired approval,
-  - duplicate event block,
-  - reconciliation-uncertain branch requiring manual follow-up.
+- Engineering boundary notes:
+  - In-memory sets/dicts are only for offline demonstration and are not crash durable or concurrency atomic.
+  - Production-grade payout safety requires persistent unique constraints, transactional outbox, downstream business-idempotency, and reconciliation controls.
+  - This demo executes no real payment and no cloud call.
 
-## 24) Learning entry (existing H5 workbench reuse)
-- Reuse existing workbench entry for interactive learning and parameter walkthrough:
-  - `../../workshops/azure-agent-infra/selector.html`
-- This avoids creating new nightly duplicate artifacts while preserving the existing navigation and study flow.
+## 24) Service Bus SDK-adapter boundary example (offline mockable, no real send)
+```python
+from dataclasses import dataclass
 
-## 25) Source references and verification boundaries
-- Checked on **2026-12-21 (BJT)** via `web_fetch` and public documentation pages:
+@dataclass(frozen=True)
+class OutboxRecord:
+    tenant_id: str
+    claim_id: str
+    authorization_version: str
+    event_id: str
+    payload_json: str
+
+def build_service_bus_envelope(rec: OutboxRecord) -> dict:
+    business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
+    return {
+        "message_id": rec.event_id,                # transport replay identity
+        "session_id": business_id,                 # ordered handling key
+        "application_properties": {"business_id": business_id},
+        "body": rec.payload_json,
+    }
+
+# The handler must still enforce business idempotency on business_id + version.
+```
+
+## 25) Learning entry and references
+- H5 workbench link (clickable): [Selector workbench](../../workshops/azure-agent-infra/selector.html)
+- This is a general architecture-learning entry and does not yet provide warranty-specific interactive parameters.
+
+- Checked on **2026-12-22 (BJT)** via public documentation:
   1. Microsoft Foundry Agent Service overview  
-     `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`  
-     (redirect observed from legacy `ai-foundry` path; page metadata updated 2026-12-18)
+     `https://learn.microsoft.com/en-us/azure/foundry/agents/overview`
   2. Durable Functions overview  
-     `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`  
-     (metadata updated 2026-11-29)
+     `https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview`
   3. Service Bus duplicate detection  
-     `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`  
-     (metadata updated 2026-10-13)
+     `https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection`
   4. Azure AI Search RBAC model  
-     `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`  
-     (metadata updated 2026-12-05)
-  5. AI Gateway product overview and APIM relationship boundary  
+     `https://learn.microsoft.com/en-us/azure/search/search-security-rbac`
+  5. AI Gateway product overview and APIM service relationship boundary  
      `https://learn.microsoft.com/en-us/azure/ai-gateway/overview`  
      `https://learn.microsoft.com/en-us/azure/ai-gateway/compare-api-management-service`
-  6. APIM private networking concepts and private endpoint scope  
-     `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`
-  7. Temporal platform page (public product page, non-Microsoft)  
-     `https://temporal.io/platform` (404 observed during fetch; treat as unresolved for this run)
-  8. Tavant and Pega public pages  
-     `https://www.tavant.com/industries/manufacturing/warranty/`  
-     `https://www.pega.com/industries/manufacturing`
-- Boundary statements:
-  - This document is **planning guidance**, not deployment validation.
+  6. APIM networking and private endpoint scope  
+     `https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts`  
+     `https://learn.microsoft.com/en-us/azure/api-management/private-endpoint`
+  7. Temporal workflow execution docs (durability/replay/activities/signals)  
+     `https://docs.temporal.io/workflow-execution`
+  8. Tavant warranty URL redirect target  
+     `https://tavant.com/wp-content/uploads/2023/12/Tavant_Aftermarket_TU_Automotive_Warranty_4.0-1.pdf`  
+     (raw PDF bytes were retrievable in this run, but text-level capability extraction was not completed; keep as unverified for detailed feature mapping)
+  9. Pega automotive page  
+     `https://www.pega.com/industries/manufacturing/automotive`  
+     (supports positioning for manufacturing/automotive/aftermarket workflows only; does not by itself prove payout-idempotency or replay semantics)
+
+- Scope boundary:
+  - This document is planning guidance, not deployment validation.
   - No cloud resources were provisioned in this cycle.
   - No real claim or payout transactions were executed.
-  - No performance benchmark in this document should be interpreted as measured production telemetry.
+  - No benchmark number here should be interpreted as measured production telemetry.
