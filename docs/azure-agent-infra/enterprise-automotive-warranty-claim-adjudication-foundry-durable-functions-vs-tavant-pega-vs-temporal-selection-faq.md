@@ -368,7 +368,7 @@ class ClaimEngine:
         if e.amount_cents <= 0:
             self.audit.append((e.claim_id, "invalid_amount_value"))
             return "invalid_amount_value"
-        if e.approved not in {True, False, None}:
+        if e.approved is not None and type(e.approved) is not bool:
             self.audit.append((e.claim_id, "invalid_approved_type"))
             return "invalid_approved_type"
         tenant_event_key = (e.tenant_id, e.event_id)
@@ -442,6 +442,10 @@ if __name__ == "__main__":
         ("post_settled_followup", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-NACK", authorization_version="v2", event_id="evt-m", action="authorize", amount_cents=91000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="uncertain"), "duplicate_business_authorization_blocked"),
         ("invalid_action", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-BAD", authorization_version="v4", event_id="evt-h", action="noop", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_action"),
         ("invalid_approved_type", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TYPE", authorization_version="v5", event_id="evt-k", action="authorize", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved="false", settlement_ack="ok"), "invalid_approved_type"),
+        ("invalid_approved_int_zero", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TYPE2", authorization_version="v5", event_id="evt-k2", action="authorize", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=0, settlement_ack="ok"), "invalid_approved_type"),
+        ("invalid_approved_int_one", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TYPE3", authorization_version="v5", event_id="evt-k3", action="authorize", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=1, settlement_ack="ok"), "invalid_approved_type"),
+        ("invalid_approved_float_zero", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TYPE4", authorization_version="v5", event_id="evt-k4", action="authorize", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=0.0, settlement_ack="ok"), "invalid_approved_type"),
+        ("invalid_approved_float_one", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-TYPE5", authorization_version="v5", event_id="evt-k5", action="authorize", amount_cents=1000, approval_expiry=now + timedelta(minutes=10), approved=1.0, settlement_ack="ok"), "invalid_approved_type"),
         ("invalid_amount_type", ClaimEvent(tenant_id="tenant-a", **base, claim_id="CLM-AMT", authorization_version="v6", event_id="evt-l", action="authorize", amount_cents=0.1, approval_expiry=now + timedelta(minutes=10), approved=True, settlement_ack="ok"), "invalid_amount_type"),
     ]
 
@@ -476,19 +480,19 @@ class OutboxRecord:
     event_id: str
     payload_json: str
 
-try:
-    from azure.servicebus import ServiceBusMessage as AzureServiceBusMessage
-except Exception:
-    AzureServiceBusMessage = None
-
 class MessageFactory(Protocol):
     def __call__(self, *, body: str, message_id: str, session_id: str, application_properties: dict[str, str]) -> Any: ...
 
+def bind_azure_service_bus_message_factory() -> MessageFactory:
+    from azure.servicebus import ServiceBusMessage
+    return ServiceBusMessage
+
 def build_service_bus_message(rec: OutboxRecord, message_factory: MessageFactory) -> Any:
     business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
+    transport_message_id = f"{rec.tenant_id}:{rec.event_id}"
     return message_factory(
         body=rec.payload_json,
-        message_id=rec.event_id,                   # 传输层重放标识
+        message_id=transport_message_id,           # 传输层重放标识（tenant 级限定）
         session_id=business_id,                    # 仅在该 session_id 内保证顺序
         application_properties={"business_id": business_id},
     )
@@ -501,13 +505,19 @@ if __name__ == "__main__":
 
     record = OutboxRecord("tenant-a", "CLM-100", "v3", "evt-900", "{\"amount\":54000}")
     _msg = build_service_bus_message(record, fake_factory)
-    assert captured["message_id"] == "evt-900"
+    assert captured["message_id"] == "tenant-a:evt-900"
     assert captured["session_id"] == "tenant-a:CLM-100:v3"
     assert captured["application_properties"]["business_id"] == "tenant-a:CLM-100:v3"
+    assert captured["body"] == "{\"amount\":54000}"
+    same_tenant_same_event = build_service_bus_message(OutboxRecord("tenant-a", "CLM-200", "v1", "evt-900", "{\"amount\":1}"), fake_factory)["message_id"]
+    other_tenant_same_event = build_service_bus_message(OutboxRecord("tenant-b", "CLM-200", "v1", "evt-900", "{\"amount\":1}"), fake_factory)["message_id"]
+    assert same_tenant_same_event == "tenant-a:evt-900"
+    assert other_tenant_same_event == "tenant-b:evt-900"
+    assert same_tenant_same_event != other_tenant_same_event
     print("sdk_adapter_mock_call_ok")
 
 # Session 顺序仅限单一 session_id，不代表跨服务/跨版本业务防重。
-# 即使 Azure SDK 可导入（AzureServiceBusMessage），本示例也不执行真实云发送。
+# 本示例离线不调用 bind_azure_service_bus_message_factory，也不执行真实云发送。
 ```
 
 ## 25）学习入口与来源核验边界
