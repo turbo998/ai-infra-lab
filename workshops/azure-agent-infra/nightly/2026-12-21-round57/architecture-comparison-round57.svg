@@ -15,9 +15,10 @@
   <rect class="bg" x="0" y="0" width="1600" height="1000"/>
   <text class="title" x="40" y="60">Round 57 · Regional Neurocritical Transfer Command Agent Platform Comparison</text>
   <text class="sub" x="40" y="90">Control Plane/Data Plane split, delegated identity, private egress, and auditable human approval boundaries</text>
+  <text class="sub" x="40" y="114">Sealed synthetic planning inputs · Not vendor quotes · Not measured performance telemetry</text>
 
   <rect class="panel" x="40" y="130" width="370" height="790"/>
-  <text class="h" x="60" y="170">Route A · Azure (Recommended)</text>
+  <text class="h" x="60" y="170">Route A · Azure (Conditional recommendation)</text>
   <text class="t" x="60" y="210">APIM + Foundry Agent + AI Search + Eventhouse</text>
   <text class="t" x="60" y="240">Unified identity and policy ring governance</text>
   <text class="t" x="60" y="270">Balanced control-plane consistency and audit closure</text>
@@ -44,4 +45,6 @@
   <text class="t" x="1230" y="240">Highest Day-2 operations and compliance effort</text>
   <rect class="risk" x="1230" y="320" width="290" height="34" rx="8"/>
   <text class="t" x="1242" y="343">TCO 3-year: $17.30M (1.49x)</text>
+  <text class="sub" x="40" y="952">Recommendation condition: prioritize this route only when identity-governance integration and auditable approval closure are the dominant requirements.</text>
+  <text class="sub" x="40" y="976">All TCO figures are synthetic planning scenarios and must be replaced by provider quotes and measured workload telemetry before procurement decisions.</text>
 </svg>
