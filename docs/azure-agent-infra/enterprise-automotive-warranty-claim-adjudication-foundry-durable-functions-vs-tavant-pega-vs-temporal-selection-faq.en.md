@@ -469,6 +469,7 @@ if __name__ == "__main__":
 ## 24) Service Bus SDK-adapter boundary example (offline mockable, no real send)
 ```python
 from dataclasses import dataclass
+import json
 from typing import Any, Protocol
 
 @dataclass(frozen=True)
@@ -486,33 +487,62 @@ def bind_azure_service_bus_message_factory() -> MessageFactory:
     from azure.servicebus import ServiceBusMessage
     return ServiceBusMessage
 
+def _compact_id(parts: list[str]) -> str:
+    return json.dumps(parts, ensure_ascii=True, separators=(",", ":"))
+
 def build_service_bus_message(rec: OutboxRecord, message_factory: MessageFactory) -> Any:
-    business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
-    transport_message_id = f"{rec.tenant_id}:{rec.event_id}"
+    transport_message_id = _compact_id([rec.tenant_id, rec.event_id])
+    session_id = _compact_id([rec.tenant_id, rec.claim_id, rec.authorization_version])
+    if len(transport_message_id) > 128:
+        raise ValueError("message_id_too_long")
+    if len(session_id) > 128:
+        raise ValueError("session_id_too_long")
     return message_factory(
         body=rec.payload_json,
-        message_id=transport_message_id,           # transport replay identity (tenant-qualified)
-        session_id=business_id,                    # ordering key only within this session id
-        application_properties={"business_id": business_id},
+        message_id=transport_message_id,           # transport replay identity (tenant-qualified, collision-safe)
+        session_id=session_id,                     # ordering key only within this session id
+        application_properties={"business_id": session_id},
     )
 
 if __name__ == "__main__":
     captured: dict[str, Any] = {}
+    call_count = {"n": 0}
     def fake_factory(**kwargs: Any) -> dict[str, Any]:
+        call_count["n"] += 1
         captured.update(kwargs)
         return {"mock": True, **kwargs}
 
     record = OutboxRecord("tenant-a", "CLM-100", "v3", "evt-900", "{\"amount\":54000}")
     _msg = build_service_bus_message(record, fake_factory)
-    assert captured["message_id"] == "tenant-a:evt-900"
-    assert captured["session_id"] == "tenant-a:CLM-100:v3"
-    assert captured["application_properties"]["business_id"] == "tenant-a:CLM-100:v3"
+    assert captured["message_id"] == "[\"tenant-a\",\"evt-900\"]"
+    assert captured["session_id"] == "[\"tenant-a\",\"CLM-100\",\"v3\"]"
+    assert captured["application_properties"]["business_id"] == "[\"tenant-a\",\"CLM-100\",\"v3\"]"
     assert captured["body"] == "{\"amount\":54000}"
     same_tenant_same_event = build_service_bus_message(OutboxRecord("tenant-a", "CLM-200", "v1", "evt-900", "{\"amount\":1}"), fake_factory)["message_id"]
     other_tenant_same_event = build_service_bus_message(OutboxRecord("tenant-b", "CLM-200", "v1", "evt-900", "{\"amount\":1}"), fake_factory)["message_id"]
-    assert same_tenant_same_event == "tenant-a:evt-900"
-    assert other_tenant_same_event == "tenant-b:evt-900"
+    assert same_tenant_same_event == "[\"tenant-a\",\"evt-900\"]"
+    assert other_tenant_same_event == "[\"tenant-b\",\"evt-900\"]"
     assert same_tenant_same_event != other_tenant_same_event
+
+    collision_a = build_service_bus_message(OutboxRecord("a:b", "CLM-X", "v1", "d", "{\"amount\":1}"), fake_factory)["message_id"]
+    collision_b = build_service_bus_message(OutboxRecord("a", "CLM-X", "v1", "b:d", "{\"amount\":1}"), fake_factory)["message_id"]
+    assert collision_a != collision_b
+
+    before_invalid = call_count["n"]
+    try:
+        build_service_bus_message(OutboxRecord("t"*100, "CLM-L", "v1", "e"*100, "{\"amount\":1}"), fake_factory)
+        raise AssertionError("expected message_id_too_long")
+    except ValueError as ex:
+        assert str(ex) == "message_id_too_long"
+    assert call_count["n"] == before_invalid
+
+    before_invalid = call_count["n"]
+    try:
+        build_service_bus_message(OutboxRecord("tenant-a", "C"*120, "V"*20, "evt-z", "{\"amount\":1}"), fake_factory)
+        raise AssertionError("expected session_id_too_long")
+    except ValueError as ex:
+        assert str(ex) == "session_id_too_long"
+    assert call_count["n"] == before_invalid
     print("sdk_adapter_mock_call_ok")
 
 # Session ordering applies within one session_id only; it is not cross-service or cross-version business idempotency.

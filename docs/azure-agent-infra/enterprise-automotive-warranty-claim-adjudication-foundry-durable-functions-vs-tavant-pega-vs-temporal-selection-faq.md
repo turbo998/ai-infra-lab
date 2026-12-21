@@ -470,6 +470,7 @@ if __name__ == "__main__":
 ## 24）Service Bus SDK 适配边界示例（离线可测，不发送真实消息）
 ```python
 from dataclasses import dataclass
+import json
 from typing import Any, Protocol
 
 @dataclass(frozen=True)
@@ -487,33 +488,62 @@ def bind_azure_service_bus_message_factory() -> MessageFactory:
     from azure.servicebus import ServiceBusMessage
     return ServiceBusMessage
 
+def _compact_id(parts: list[str]) -> str:
+    return json.dumps(parts, ensure_ascii=True, separators=(",", ":"))
+
 def build_service_bus_message(rec: OutboxRecord, message_factory: MessageFactory) -> Any:
-    business_id = f"{rec.tenant_id}:{rec.claim_id}:{rec.authorization_version}"
-    transport_message_id = f"{rec.tenant_id}:{rec.event_id}"
+    transport_message_id = _compact_id([rec.tenant_id, rec.event_id])
+    session_id = _compact_id([rec.tenant_id, rec.claim_id, rec.authorization_version])
+    if len(transport_message_id) > 128:
+        raise ValueError("message_id_too_long")
+    if len(session_id) > 128:
+        raise ValueError("session_id_too_long")
     return message_factory(
         body=rec.payload_json,
-        message_id=transport_message_id,           # 传输层重放标识（tenant 级限定）
-        session_id=business_id,                    # 仅在该 session_id 内保证顺序
-        application_properties={"business_id": business_id},
+        message_id=transport_message_id,           # 传输层重放标识（tenant 级限定、无歧义）
+        session_id=session_id,                     # 仅在该 session_id 内保证顺序
+        application_properties={"business_id": session_id},
     )
 
 if __name__ == "__main__":
     captured: dict[str, Any] = {}
+    call_count = {"n": 0}
     def fake_factory(**kwargs: Any) -> dict[str, Any]:
+        call_count["n"] += 1
         captured.update(kwargs)
         return {"mock": True, **kwargs}
 
     record = OutboxRecord("tenant-a", "CLM-100", "v3", "evt-900", "{\"amount\":54000}")
     _msg = build_service_bus_message(record, fake_factory)
-    assert captured["message_id"] == "tenant-a:evt-900"
-    assert captured["session_id"] == "tenant-a:CLM-100:v3"
-    assert captured["application_properties"]["business_id"] == "tenant-a:CLM-100:v3"
+    assert captured["message_id"] == "[\"tenant-a\",\"evt-900\"]"
+    assert captured["session_id"] == "[\"tenant-a\",\"CLM-100\",\"v3\"]"
+    assert captured["application_properties"]["business_id"] == "[\"tenant-a\",\"CLM-100\",\"v3\"]"
     assert captured["body"] == "{\"amount\":54000}"
     same_tenant_same_event = build_service_bus_message(OutboxRecord("tenant-a", "CLM-200", "v1", "evt-900", "{\"amount\":1}"), fake_factory)["message_id"]
     other_tenant_same_event = build_service_bus_message(OutboxRecord("tenant-b", "CLM-200", "v1", "evt-900", "{\"amount\":1}"), fake_factory)["message_id"]
-    assert same_tenant_same_event == "tenant-a:evt-900"
-    assert other_tenant_same_event == "tenant-b:evt-900"
+    assert same_tenant_same_event == "[\"tenant-a\",\"evt-900\"]"
+    assert other_tenant_same_event == "[\"tenant-b\",\"evt-900\"]"
     assert same_tenant_same_event != other_tenant_same_event
+
+    collision_a = build_service_bus_message(OutboxRecord("a:b", "CLM-X", "v1", "d", "{\"amount\":1}"), fake_factory)["message_id"]
+    collision_b = build_service_bus_message(OutboxRecord("a", "CLM-X", "v1", "b:d", "{\"amount\":1}"), fake_factory)["message_id"]
+    assert collision_a != collision_b
+
+    before_invalid = call_count["n"]
+    try:
+        build_service_bus_message(OutboxRecord("t"*100, "CLM-L", "v1", "e"*100, "{\"amount\":1}"), fake_factory)
+        raise AssertionError("expected message_id_too_long")
+    except ValueError as ex:
+        assert str(ex) == "message_id_too_long"
+    assert call_count["n"] == before_invalid
+
+    before_invalid = call_count["n"]
+    try:
+        build_service_bus_message(OutboxRecord("tenant-a", "C"*120, "V"*20, "evt-z", "{\"amount\":1}"), fake_factory)
+        raise AssertionError("expected session_id_too_long")
+    except ValueError as ex:
+        assert str(ex) == "session_id_too_long"
+    assert call_count["n"] == before_invalid
     print("sdk_adapter_mock_call_ok")
 
 # Session 顺序仅限单一 session_id，不代表跨服务/跨版本业务防重。
