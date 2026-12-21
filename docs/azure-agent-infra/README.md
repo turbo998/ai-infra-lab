@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **646 个架构选型、平台对比与安全治理决策专题**（共 `1292` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **647 个架构选型、平台对比与安全治理决策专题**（共 `1294` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 646 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 647 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（81 篇）
 
@@ -487,8 +487,9 @@
 | 629 | [企业级 HR JML 选型 FAQ：Route A（`Workday` + `SuccessFactors` + Foundry 多智能体 + `Logic Apps` + `Entra ID Governance` + `Teams` 人审 + `SCIM` 补偿编排，推荐）vs Route B（`Workday Illuminate` 单套件孤岛）vs Route C（K8s 自建 BPMN/SCIM）vs Route D（邮件工单机器人反模式），覆盖 `>= 110,000` 身份与 `>= 280K` 年度 JML 事件](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) | [🇨🇳 中文](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.md) · [🇬🇧 EN](enterprise-hr-workday-successfactors-jml-multi-agent-foundry-logic-apps-entra-governance-vs-workday-illuminate-vs-email-bot-selection-faq.en.md) |
 | 637 | [企业级财务关账与对账选型 FAQ：Route A（`Microsoft Foundry` + `Durable Functions` + `Teams` maker-checker + `WORM` 七年审计保全，推荐）vs Route B（`BlackLine` SaaS AI 加购）vs Route C（`Temporal` 自建）vs Route D（cron `Excel`/VBA 反模式），覆盖 `>= 48` 实体与 `>= 65,000` 关账差异任务](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.md) | [🇨🇳 中文](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.md) · [🇬🇧 EN](./enterprise-financial-close-reconciliation-hitl-durable-functions-foundry-teams-maker-checker-vs-blackline-saas-vs-cron-spreadsheet-macro-selection-faq.en.md) |
 | 646 | [企业汽车保修索赔裁定智能体选型 FAQ：Route A（`Microsoft Foundry Agent Service` + `Durable Functions` + `Service Bus` + `Azure SQL/Cosmos DB` 权威账本 + `APIM` + `Entra ID` + `Teams` 人审，推荐）vs Route B（`Tavant Warranty` / `Pega` 商业流程平台，报价与部分能力需 RFI 核验）vs Route C（`Temporal + LangGraph` 自管）vs Route D（邮件/表格/RPA 串接反模式），覆盖 VIN/合同/维修证据核对、规则版本化、补件与疑点转人工、幂等授权账本、结算对账与冲正闭环](./enterprise-automotive-warranty-claim-adjudication-foundry-durable-functions-vs-tavant-pega-vs-temporal-selection-faq.md) | [🇨🇳 中文](./enterprise-automotive-warranty-claim-adjudication-foundry-durable-functions-vs-tavant-pega-vs-temporal-selection-faq.md) · [🇬🇧 EN](./enterprise-automotive-warranty-claim-adjudication-foundry-durable-functions-vs-tavant-pega-vs-temporal-selection-faq.en.md) |
+| 647 | [企业跨系统 DSAR（访问导出/删除申请）编排选型 FAQ：Route A（`Foundry` 只读摘要 + `Durable Functions`/`Logic Apps` 编排 + `Entra ID` 身份绑定 + `Purview` 发现 + 各源执行器，推荐）vs Route B（`OneTrust`/`BigID`）vs Route C（`Temporal + OPA` + 自建连接器）vs Route D（邮件/表格转发），覆盖身份核实、legal hold 冲突阻断、逐源执行与 partial/timeout 回执门禁](./enterprise-dsar-cross-system-request-orchestration-foundry-durable-purview-vs-onetrust-bigid-vs-temporal-opa-selection-faq.md) | [🇨🇳 中文](./enterprise-dsar-cross-system-request-orchestration-foundry-durable-purview-vs-onetrust-bigid-vs-temporal-opa-selection-faq.md) · [🇬🇧 EN](./enterprise-dsar-cross-system-request-orchestration-foundry-durable-purview-vs-onetrust-bigid-vs-temporal-opa-selection-faq.en.md) |
 
-### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（80 篇）
+### 3.6 零信任身份、私有网络隔离与强监管数据合规（Zero-Trust Identity, Private Networking & Regulated Security）（81 篇）
 
 > 聚焦 Entra Agent ID / OBO / CIAM 细粒度鉴权、Private Link 标准 VNet 注入、Purview AI Hub 合规留存、DLP 脱敏与 Defender SOAR 响应。
 
