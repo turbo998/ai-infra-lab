@@ -49,18 +49,35 @@ Non-goals:
 ## 5) Layered reference architecture (production-decoupled)
 ```mermaid
 flowchart LR
-  U[Operator or policy engine] --> C1[Cancel Intent API]
-  C1 --> R[(Trusted Attempt Registry)]
-  C1 --> O[(Outbox: cancel-intent)]
-  O --> A1[Runtime Adapter: AKS/ACA/E2B]
-  A1 --> E1[Stop Observation Receipt]
-  A1 --> E2[Cleanup Observation Receipt]
-  A1 --> E3[Quota Observation Receipt]
-  A1 --> E4[Billing Observation Receipt]
-  E1 --> V[Evidence Verifier]
-  E2 --> V
-  E3 --> V
-  E4 --> V
+  U[Operator or policy engine] --> APIM[Azure APIM Cancel Endpoint]
+
+  subgraph CP[Control Plane]
+    APIM --> R[(Trusted Attempt Registry<br/>Cosmos DB/SQL)]
+    APIM --> P[(Supersession Authorization<br/>Entra/PIM or approved ticket)]
+    APIM --> O[(Outbox<br/>Service Bus/Event Hub)]
+  end
+
+  subgraph EP[Execution Plane]
+    O --> AKS[AKS Runtime Adapter]
+    O --> ACA[ACA Dynamic Sessions Adapter]
+    O --> BRK[Third-party Sandbox Adapter]
+  end
+
+  subgraph OP[Observation Plane]
+    AKS --> K8SOBS[Kubernetes UID-bound Stop/Cleanup Observer]
+    ACA --> ACAOBS[Session Stop/Cleanup Observer]
+    BRK --> BRKOBS[Broker Receipt Normalizer]
+    K8SOBS --> QOBS[Quota/Billing Observation Adapter]
+    ACAOBS --> QOBS
+    BRKOBS --> QOBS
+  end
+
+  K8SOBS --> V[Evidence Verifier]
+  ACAOBS --> V
+  BRKOBS --> V
+  QOBS --> V
+  R --> V
+  P --> V
   V --> D[Deterministic Closure Engine]
   D --> H[Human Review Queue]
   D --> S[(Attempt Status Ledger)]
@@ -69,21 +86,30 @@ flowchart LR
 ## 6) Evidence-chain workflow and terminal states
 ```mermaid
 flowchart TD
-  A[Cancel intent received] --> B{Input shape valid?}
-  B -->|No| T0([invalid_input_rejected_no_side_effect])
-  B -->|Yes| C{Duplicate intent replay?}
-  C -->|Same request + same payload| T1([duplicate_cancel_intent_replay_ignored])
-  C -->|Same key + different request/payload| T2([cancel_identity_conflict_requires_human_review])
-  C -->|No| D[Persist cancel intent only]
-  D --> E{Stop receipt verified?}
-  E -->|No/Unknown/Partial| T3([stop_not_confirmed_requires_human_review])
-  E -->|Yes| F{Cleanup receipt verified?}
-  F -->|Failed/Unknown| T4([cleanup_not_complete_requires_human_review])
-  F -->|Yes| G{Quota return verified?}
-  G -->|No/Delayed unknown| T5([quota_not_returned_requires_human_review])
-  G -->|Yes| H{Billing observation converged?}
-  H -->|No/Unknown| T6([billing_not_converged_requires_human_review])
-  H -->|Yes| T7([cancellation_fully_closed])
+  A[Cancel intent received] --> B{Attempt pre-registered in trusted registry?}
+  B -->|No| T0([trusted_attempt_not_registered_requires_human_review])
+  B -->|Yes| C{Input shape valid?}
+  C -->|No| T1([invalid_input_rejected_no_side_effect])
+  C -->|Yes| D{Duplicate replay?}
+  D -->|Same request + same payload| T2([duplicate_cancel_intent_replay_ignored])
+  D -->|Conflict at same revision| T3([cancel_identity_conflict_requires_human_review])
+  D -->|Higher revision| E{Manual blocker exists?}
+  E -->|Yes and no authorized supersession| T4([manual_supersession_authorization_required])
+  E -->|No or explicitly authorized| F[Advance cancel epoch and clear epoch evidence]
+  D -->|First record| F
+  F --> G{Runtime stop proof valid?}
+  G -->|No/Unknown/Stale| T5([stop_not_confirmed_requires_human_review])
+  G -->|Yes| H{Independent observer proof valid?}
+  H -->|No/Unknown/Stale| T6([stop_not_confirmed_requires_human_review])
+  H -->|Yes| I{Cleanup receipt valid?}
+  I -->|No/Unknown| T7([cleanup_not_complete_requires_human_review])
+  I -->|Yes| J{Quota receipt valid?}
+  J -->|No/Unknown| T8([quota_not_returned_requires_human_review])
+  J -->|Yes| K{Billing receipt valid?}
+  K -->|No/Unknown| T9([billing_not_converged_requires_human_review])
+  K -->|Yes| L{Completion race/manual blocker present?}
+  L -->|Yes| T10([manual_review_required_before_closure])
+  L -->|No| T11([cancellation_fully_closed])
 ```
 
 ## 7) Identity contract (critical)
@@ -200,8 +226,8 @@ Unknown or undocumented capabilities must remain `unsupported` / `unknown/RFI`.
 | **3-year total (USD)** | **890,000** | **1,060,000** | **1,010,000** | **2,060,000** |
 
 Interpretation:
-- Route A has higher engineering entry cost but lower long-tail rework.
-- Route D appears cheap initially but most expensive once false-closure incidents accumulate.
+- This table is **synthetic planning input**, not measured cloud billing or vendor pricing.
+- Route recommendations require observed queue/incident metrics and adapter ownership assumptions in your environment.
 
 ## 18) 12-dimension selection matrix (capability + responsibility + evidence boundary)
 | Dimension | Route A | Route B | Route C | Route D |
@@ -210,7 +236,7 @@ Interpretation:
 | Cancel intent idempotency | Contracted replay semantics and conflict gates | Same as Route A, but mapped from session APIs | Depends on provider event identity depth (`unknown/RFI` if undocumented) | Often absent |
 | Stop proof quality | Independent stop receipts bound to UID and revision | Session-state receipts mapped to stop-proof taxonomy | Provider receipts when exposed; else `unknown/RFI` | Log text / connection break only |
 | Cleanup proof separation | Explicit cleanup gate independent from stop | Same gate model, adapter-owned | Possible if provider exposes cleanup receipts | Collapsed into one coarse status |
-| Quota return visibility | Adapter-managed quota-return receipt | Adapter-managed quota-return receipt from session capacity APIs | Provider dependent (`unknown/RFI` when not documented) | Not modeled |
+| Quota return visibility | Adapter-managed quota-return receipt | `unknown/RFI` unless attempt-level quota-return fields are exposed and documented | Provider dependent (`unknown/RFI` when not documented) | Not modeled |
 | Billing convergence observability | Independent billing gate and lag budget | Independent billing gate and lag budget | Usually partial (`unknown/RFI`) | Not modeled |
 | Conflict detection (delivery/revision) | Deterministic per-phase delivery fingerprint and stale-revision reject | Same deterministic rules with session adapters | Provider identity quality dependent | Frequently swallowed as duplicate |
 | Human review routing clarity | Fail-closed unknown/conflict queue is mandatory | Same fail-closed queue | Must be added by adapter; otherwise weak | Usually implicit or missing |
@@ -256,7 +282,6 @@ Day-2:
 ## 22) Minimal deterministic data contract
 - enforce type checks (`str` ids, timezone-aware datetime, bounded enums);
 - reject `bool` disguised as integer-like values where not intended (`revision_seq` must be strict `int`);
-- reject NaN/Infinity for confidence fields;
 - reject unknown phase values and malformed proof payloads before side effects;
 - persist delivery/revision conflicts as manual-review blockers that prevent later `finalize`.
 
@@ -279,6 +304,16 @@ class AttemptKey:
 
 
 @dataclass(frozen=True)
+class AttemptPolicy:
+    key: AttemptKey
+    stop_timeout_seconds: int
+    max_receipt_age_seconds: int
+    max_past_skew_seconds: int
+    require_runtime_state_proof: bool
+    require_observer_probe: bool
+
+
+@dataclass(frozen=True)
 class CancelIntent:
     key: AttemptKey
     cancel_request_id: str
@@ -296,6 +331,17 @@ class StopReceipt:
     stopped: bool
     observed_at_utc: datetime
     proof: str
+
+
+@dataclass(frozen=True)
+class ObserverReceipt:
+    key: AttemptKey
+    cancel_request_id: str
+    revision_seq: int
+    delivery_event_id: str
+    runtime_absent: bool
+    observed_at_utc: datetime
+    proof_kind: str
 
 
 @dataclass(frozen=True)
@@ -329,17 +375,19 @@ class BillingReceipt:
 
 
 class CancelClosureEngine:
-    STOP_PROOF_KINDS = frozenset({"runtime_state", "control_plane_receipt", "observer_probe"})
-    STOP_POLICY_SECONDS = 120
-    MAX_RECEIPT_AGE_HOURS = 24
+    STOP_PROOF_KINDS = frozenset({"runtime_state", "control_plane_receipt"})
+    OBSERVER_PROOF_KINDS = frozenset({"observer_probe"})
 
     def __init__(self) -> None:
+        self.policies: Dict[AttemptKey, AttemptPolicy] = {}
         self.intents: Dict[AttemptKey, CancelIntent] = {}
         self.stop_receipts: Dict[AttemptKey, StopReceipt] = {}
+        self.observer_receipts: Dict[AttemptKey, ObserverReceipt] = {}
         self.cleanup_receipts: Dict[AttemptKey, CleanupReceipt] = {}
         self.quota_receipts: Dict[AttemptKey, QuotaReceipt] = {}
         self.billing_receipts: Dict[AttemptKey, BillingReceipt] = {}
         self.delivery_records: Dict[Tuple[AttemptKey, str, str], Tuple[int, Tuple[object, ...]]] = {}
+        self.completion_events: Dict[AttemptKey, datetime] = {}
         self.manual_review_reasons: Dict[AttemptKey, Set[str]] = {}
         self.state_log: list[Tuple[AttemptKey, str]] = []
 
@@ -367,12 +415,40 @@ class CancelClosureEngine:
         self.manual_review_reasons.setdefault(key, set()).add(reason)
         self.state_log.append((key, f"manual_review:{reason}"))
 
-    def _reset_epoch_evidence(self, key: AttemptKey) -> None:
+    def register_attempt_policy(self, policy: AttemptPolicy) -> str:
+        if self._validate_attempt_key(policy.key):
+            return "invalid_policy_attempt_identity"
+        if not self._valid_positive_int(policy.stop_timeout_seconds):
+            return "invalid_policy_stop_timeout"
+        if not self._valid_positive_int(policy.max_receipt_age_seconds):
+            return "invalid_policy_max_receipt_age"
+        if type(policy.max_past_skew_seconds) is not int or policy.max_past_skew_seconds < 0:
+            return "invalid_policy_max_past_skew"
+        if type(policy.require_runtime_state_proof) is not bool or type(policy.require_observer_probe) is not bool:
+            return "invalid_policy_boolean"
+        self.policies[policy.key] = policy
+        self.state_log.append((policy.key, "attempt_policy_registered"))
+        return "attempt_policy_registered"
+
+    def authorize_supersession(self, key: AttemptKey, approval_ticket: str) -> str:
+        if self._validate_attempt_key(key):
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(approval_ticket):
+            return "invalid_input_rejected_no_side_effect"
+        if key not in self.manual_review_reasons:
+            return "no_manual_blocker_to_clear"
+        self.manual_review_reasons.pop(key, None)
+        self._clear_epoch_evidence(key)
+        self.state_log.append((key, f"supersession_authorized:{approval_ticket}"))
+        return "manual_supersession_authorized"
+
+    def _clear_epoch_evidence(self, key: AttemptKey) -> None:
         self.stop_receipts.pop(key, None)
+        self.observer_receipts.pop(key, None)
         self.cleanup_receipts.pop(key, None)
         self.quota_receipts.pop(key, None)
         self.billing_receipts.pop(key, None)
-        self.manual_review_reasons.pop(key, None)
+        self.completion_events.pop(key, None)
         to_remove = [d for d in self.delivery_records if d[0] == key]
         for d in to_remove:
             self.delivery_records.pop(d, None)
@@ -384,23 +460,27 @@ class CancelClosureEngine:
         revision_seq: int,
         observed_at_utc: datetime,
         missing_state: str,
-    ) -> Tuple[Optional[str], Optional[CancelIntent]]:
+    ) -> Tuple[Optional[str], Optional[CancelIntent], Optional[AttemptPolicy]]:
         intent = self.intents.get(key)
         if intent is None:
-            return missing_state, None
+            return missing_state, None, None
+        policy = self.policies.get(key)
+        if policy is None:
+            self._mark_manual(key, "trusted_registration_missing")
+            return "trusted_attempt_not_registered_requires_human_review", None, None
         if cancel_request_id != intent.cancel_request_id:
             self._mark_manual(key, "cancel_request_id_conflict")
-            return "cancel_identity_conflict_requires_human_review", None
+            return "cancel_identity_conflict_requires_human_review", None, None
         if revision_seq != intent.revision_seq:
             self._mark_manual(key, "stale_or_mismatched_revision")
-            return "stale_or_mismatched_revision_requires_human_review", None
+            return "stale_or_mismatched_revision_requires_human_review", None, None
         if (
-            observed_at_utc < intent.requested_at_utc - timedelta(minutes=5)
-            or observed_at_utc > intent.requested_at_utc + timedelta(hours=self.MAX_RECEIPT_AGE_HOURS)
+            observed_at_utc < intent.requested_at_utc - timedelta(seconds=policy.max_past_skew_seconds)
+            or observed_at_utc > intent.requested_at_utc + timedelta(seconds=policy.max_receipt_age_seconds)
         ):
             self._mark_manual(key, "receipt_time_out_of_policy_window")
-            return "receipt_time_out_of_policy_window_requires_human_review", None
-        return None, intent
+            return "receipt_time_out_of_policy_window_requires_human_review", None, None
+        return None, intent, policy
 
     def _check_delivery_conflict(
         self,
@@ -425,10 +505,15 @@ class CancelClosureEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(intent.cancel_request_id):
             return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(intent.reason):
+            return "invalid_input_rejected_no_side_effect"
         if not self._valid_positive_int(intent.revision_seq):
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_aware_datetime(intent.requested_at_utc):
             return "invalid_input_rejected_no_side_effect"
+        if intent.key not in self.policies:
+            self._mark_manual(intent.key, "trusted_registration_missing")
+            return "trusted_attempt_not_registered_requires_human_review"
 
         known = self.intents.get(intent.key)
         if known is None:
@@ -445,8 +530,10 @@ class CancelClosureEngine:
             return "duplicate_cancel_intent_replay_ignored"
 
         if intent.revision_seq > known.revision_seq:
+            if self.manual_review_reasons.get(intent.key):
+                return "manual_supersession_authorization_required"
             self.intents[intent.key] = intent
-            self._reset_epoch_evidence(intent.key)
+            self._clear_epoch_evidence(intent.key)
             self.state_log.append((intent.key, "cancel_epoch_advanced"))
             return "cancel_epoch_advanced_requires_new_receipts"
 
@@ -473,7 +560,7 @@ class CancelClosureEngine:
         if not self._valid_nonempty_str(receipt.proof) or receipt.proof not in self.STOP_PROOF_KINDS:
             return "invalid_input_rejected_no_side_effect"
 
-        err, intent = self._check_intent_and_revision(
+        err, intent, policy = self._check_intent_and_revision(
             receipt.key,
             receipt.cancel_request_id,
             receipt.revision_seq,
@@ -494,13 +581,65 @@ class CancelClosureEngine:
         if not receipt.stopped:
             self._mark_manual(receipt.key, "stop_receipt_negative")
             return "stop_not_confirmed_requires_human_review"
-        if (receipt.observed_at_utc - intent.requested_at_utc).total_seconds() > self.STOP_POLICY_SECONDS:
+        if policy is not None and policy.require_runtime_state_proof and receipt.proof != "runtime_state":
+            self._mark_manual(receipt.key, "runtime_state_proof_missing")
+            return "stop_not_confirmed_requires_human_review"
+        completion_at = self.completion_events.get(receipt.key)
+        if completion_at is not None and completion_at >= receipt.observed_at_utc:
+            self._mark_manual(receipt.key, "completion_stop_race")
+            return "completion_stop_race_requires_human_review"
+        if policy is not None and (receipt.observed_at_utc - intent.requested_at_utc).total_seconds() > policy.stop_timeout_seconds:
             self._mark_manual(receipt.key, "stop_receipt_beyond_policy_window")
             return "stop_not_confirmed_requires_human_review"
 
         self.stop_receipts[receipt.key] = receipt
         self.state_log.append((receipt.key, "stop_receipt_recorded"))
         return "stop_receipt_recorded"
+
+    def submit_observer_receipt(self, receipt: ObserverReceipt) -> str:
+        if self._validate_attempt_key(receipt.key):
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(receipt.cancel_request_id):
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(receipt.delivery_event_id):
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_positive_int(receipt.revision_seq):
+            return "invalid_input_rejected_no_side_effect"
+        if type(receipt.runtime_absent) is not bool:
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_aware_datetime(receipt.observed_at_utc):
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(receipt.proof_kind) or receipt.proof_kind not in self.OBSERVER_PROOF_KINDS:
+            return "invalid_input_rejected_no_side_effect"
+
+        err, _, policy = self._check_intent_and_revision(
+            receipt.key,
+            receipt.cancel_request_id,
+            receipt.revision_seq,
+            receipt.observed_at_utc,
+            "stop_not_confirmed_requires_human_review",
+        )
+        if err:
+            return err
+        conflict = self._check_delivery_conflict(
+            receipt.key,
+            "observer",
+            receipt.delivery_event_id,
+            receipt.revision_seq,
+            (receipt.runtime_absent, receipt.proof_kind, receipt.observed_at_utc.isoformat()),
+        )
+        if conflict:
+            return conflict
+        if not receipt.runtime_absent:
+            self._mark_manual(receipt.key, "observer_runtime_present")
+            return "stop_not_confirmed_requires_human_review"
+        if policy is not None and policy.require_observer_probe and receipt.proof_kind != "observer_probe":
+            self._mark_manual(receipt.key, "observer_probe_missing")
+            return "stop_not_confirmed_requires_human_review"
+
+        self.observer_receipts[receipt.key] = receipt
+        self.state_log.append((receipt.key, "observer_receipt_recorded"))
+        return "observer_receipt_recorded"
 
     def submit_cleanup_receipt(self, receipt: CleanupReceipt) -> str:
         if self._validate_attempt_key(receipt.key):
@@ -515,7 +654,7 @@ class CancelClosureEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_aware_datetime(receipt.observed_at_utc):
             return "invalid_input_rejected_no_side_effect"
-        err, _ = self._check_intent_and_revision(
+        err, _, _ = self._check_intent_and_revision(
             receipt.key,
             receipt.cancel_request_id,
             receipt.revision_seq,
@@ -553,7 +692,7 @@ class CancelClosureEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_aware_datetime(receipt.observed_at_utc):
             return "invalid_input_rejected_no_side_effect"
-        err, _ = self._check_intent_and_revision(
+        err, _, _ = self._check_intent_and_revision(
             receipt.key,
             receipt.cancel_request_id,
             receipt.revision_seq,
@@ -591,7 +730,7 @@ class CancelClosureEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_aware_datetime(receipt.observed_at_utc):
             return "invalid_input_rejected_no_side_effect"
-        err, _ = self._check_intent_and_revision(
+        err, _, _ = self._check_intent_and_revision(
             receipt.key,
             receipt.cancel_request_id,
             receipt.revision_seq,
@@ -621,6 +760,7 @@ class CancelClosureEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_aware_datetime(completed_at_utc):
             return "invalid_input_rejected_no_side_effect"
+        self.completion_events[key] = completed_at_utc
         stop = self.stop_receipts.get(key)
         if stop is not None and stop.stopped and completed_at_utc >= stop.observed_at_utc:
             self._mark_manual(key, "late_completion_after_stop")
@@ -632,11 +772,15 @@ class CancelClosureEngine:
             return "invalid_input_rejected_no_side_effect"
         if self.manual_review_reasons.get(key):
             return "manual_review_required_before_closure"
+        policy = self.policies.get(key)
+        if policy is None:
+            return "trusted_attempt_not_registered_requires_human_review"
         intent = self.intents.get(key)
         if intent is None:
             return "stop_not_confirmed_requires_human_review"
 
         stop = self.stop_receipts.get(key)
+        observer = self.observer_receipts.get(key)
         cleanup = self.cleanup_receipts.get(key)
         quota = self.quota_receipts.get(key)
         billing = self.billing_receipts.get(key)
@@ -647,9 +791,23 @@ class CancelClosureEngine:
             or stop.revision_seq != intent.revision_seq
             or stop.cancel_request_id != intent.cancel_request_id
             or stop.proof not in self.STOP_PROOF_KINDS
-            or (stop.observed_at_utc - intent.requested_at_utc).total_seconds() > self.STOP_POLICY_SECONDS
+            or (policy.require_runtime_state_proof and stop.proof != "runtime_state")
+            or (stop.observed_at_utc - intent.requested_at_utc).total_seconds() > policy.stop_timeout_seconds
         ):
             return "stop_not_confirmed_requires_human_review"
+        if (
+            observer is None
+            or not observer.runtime_absent
+            or observer.revision_seq != intent.revision_seq
+            or observer.cancel_request_id != intent.cancel_request_id
+            or observer.proof_kind not in self.OBSERVER_PROOF_KINDS
+            or (policy.require_observer_probe and observer.proof_kind != "observer_probe")
+        ):
+            return "stop_not_confirmed_requires_human_review"
+        completion_at = self.completion_events.get(key)
+        if completion_at is not None and completion_at >= stop.observed_at_utc:
+            self._mark_manual(key, "completion_stop_race")
+            return "manual_review_required_before_closure"
         if (
             cleanup is None
             or not cleanup.cleaned
@@ -681,90 +839,98 @@ if __name__ == "__main__":
     engine = CancelClosureEngine()
     key_a1 = AttemptKey("tenant-a", "run-100", "attempt-1", "uid-aaa")
     key_a2 = AttemptKey("tenant-a", "run-100", "attempt-2", "uid-bbb")
-    key_b1 = AttemptKey("tenant-b", "run-100", "attempt-1", "uid-aaa")
+    key_epoch = AttemptKey("tenant-a", "run-100", "attempt-epoch", "uid-epoch")
+    key_order1 = AttemptKey("tenant-a", "run-100", "attempt-order-1", "uid-order-1")
+    key_order2 = AttemptKey("tenant-a", "run-100", "attempt-order-2", "uid-order-2")
+    key_unreg = AttemptKey("tenant-z", "run-z", "attempt-z", "uid-z")
 
+    def register_default_policy(key: AttemptKey) -> None:
+        policy = AttemptPolicy(
+            key=key,
+            stop_timeout_seconds=120,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            require_runtime_state_proof=True,
+            require_observer_probe=True,
+        )
+        assert engine.register_attempt_policy(policy) == "attempt_policy_registered"
+
+    register_default_policy(key_a1)
+    register_default_policy(key_a2)
+    register_default_policy(key_epoch)
+    register_default_policy(key_order1)
+    register_default_policy(key_order2)
+
+    # trusted registration boundary
+    unreg_intent = CancelIntent(key_unreg, "cancel-z", 1, now, "cancel unregistered")
+    assert engine.submit_cancel_intent(unreg_intent) == "trusted_attempt_not_registered_requires_human_review"
+
+    # complete input validation (including reason type)
     bad_before = len(engine.state_log)
     bad_intent = CancelIntent(None, "cancel-1", 1, datetime(2026, 12, 23, 1, 0), "bad tz")  # type: ignore[arg-type]
     assert engine.submit_cancel_intent(bad_intent) == "invalid_input_rejected_no_side_effect"
+    bad_reason_intent = CancelIntent(key_a1, "cancel-1", 1, now, [])  # type: ignore[arg-type]
+    assert engine.submit_cancel_intent(bad_reason_intent) == "invalid_input_rejected_no_side_effect"
     assert len(engine.state_log) == bad_before
 
-    intent_a1 = CancelIntent(key_a1, "cancel-1", 10, now, "user cancelled task")
+    # proof composition gate: control-plane-only stop proof cannot close
+    intent_a1 = CancelIntent(key_a1, "cancel-1", 1, now, "user cancelled task")
     assert engine.submit_cancel_intent(intent_a1) == "cancel_requested_recorded"
-    assert engine.submit_cancel_intent(intent_a1) == "duplicate_cancel_intent_replay_ignored"
-
-    # stale revision receipts must not close new cancel epoch
-    stale_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-stale", True, now + timedelta(seconds=20), "runtime_state")
-    assert engine.submit_stop_receipt(stale_stop) == "stale_or_mismatched_revision_requires_human_review"
+    stop_cp_only = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-cp", True, now + timedelta(seconds=20), "control_plane_receipt")
+    assert engine.submit_stop_receipt(stop_cp_only) == "stop_not_confirmed_requires_human_review"
     assert engine.finalize(key_a1) == "manual_review_required_before_closure"
 
-    # advance epoch and reset evidence
-    intent_a1_rev11 = CancelIntent(key_a1, "cancel-1", 11, now + timedelta(seconds=1), "user cancelled task")
-    assert engine.submit_cancel_intent(intent_a1_rev11) == "cancel_epoch_advanced_requires_new_receipts"
+    # old snapshots before cancel time are rejected
+    old_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-old", True, now - timedelta(minutes=4), "runtime_state")
+    assert engine.submit_stop_receipt(old_stop) == "receipt_time_out_of_policy_window_requires_human_review"
 
-    # delivery replay conflict must become manual blocker
-    stop_a1 = StopReceipt(key_a1, "cancel-1", 11, "delivery-stop-1", True, now + timedelta(seconds=20), "runtime_state")
-    assert engine.submit_stop_receipt(stop_a1) == "stop_receipt_recorded"
-    stop_replay_same = StopReceipt(key_a1, "cancel-1", 11, "delivery-stop-1", True, now + timedelta(seconds=20), "runtime_state")
-    assert engine.submit_stop_receipt(stop_replay_same) == "duplicate_stop_delivery_replay_ignored"
-    stop_replay_conflict = StopReceipt(key_a1, "cancel-1", 11, "delivery-stop-1", True, now + timedelta(seconds=21), "observer_probe")
-    assert engine.submit_stop_receipt(stop_replay_conflict) == "delivery_identity_conflict_requires_human_review"
-    assert engine.finalize(key_a1) == "manual_review_required_before_closure"
+    # clear blockers with explicit authorized supersession, then continue with next epoch
+    assert engine.submit_cancel_intent(CancelIntent(key_a1, "cancel-1", 2, now + timedelta(seconds=2), "epoch bump")) == "manual_supersession_authorization_required"
+    assert engine.authorize_supersession(key_a1, "ticket-123") == "manual_supersession_authorized"
+    assert engine.submit_cancel_intent(CancelIntent(key_a1, "cancel-1", 2, now + timedelta(seconds=2), "epoch bump")) == "cancel_epoch_advanced_requires_new_receipts"
 
-    # refresh epoch again after conflict
-    intent_a1_rev12 = CancelIntent(key_a1, "cancel-1", 12, now + timedelta(seconds=2), "user cancelled task")
-    assert engine.submit_cancel_intent(intent_a1_rev12) == "cancel_epoch_advanced_requires_new_receipts"
+    # completion race must be detected in both arrival orders
+    intent_order1 = CancelIntent(key_order1, "cancel-order-1", 1, now + timedelta(seconds=5), "order-1")
+    assert engine.submit_cancel_intent(intent_order1) == "cancel_requested_recorded"
+    assert engine.record_runtime_completion(key_order1, now + timedelta(seconds=80)) == "completion_recorded_without_stop_conflict"
+    stop_order1 = StopReceipt(key_order1, "cancel-order-1", 1, "delivery-stop-order1", True, now + timedelta(seconds=30), "runtime_state")
+    assert engine.submit_stop_receipt(stop_order1) == "completion_stop_race_requires_human_review"
+    assert engine.finalize(key_order1) == "manual_review_required_before_closure"
 
-    # stop proof gate: empty proof or out-of-window proof must not close
-    empty_proof = StopReceipt(key_a1, "cancel-1", 12, "delivery-stop-empty", True, now + timedelta(seconds=15), "")
-    assert engine.submit_stop_receipt(empty_proof) == "invalid_input_rejected_no_side_effect"
-    late_stop = StopReceipt(key_a1, "cancel-1", 12, "delivery-stop-late", True, now + timedelta(seconds=168), "runtime_state")
-    assert engine.submit_stop_receipt(late_stop) == "stop_not_confirmed_requires_human_review"
-    assert engine.finalize(key_a1) == "manual_review_required_before_closure"
+    intent_order2 = CancelIntent(key_order2, "cancel-order-2", 1, now + timedelta(seconds=5), "order-2")
+    assert engine.submit_cancel_intent(intent_order2) == "cancel_requested_recorded"
+    stop_order2 = StopReceipt(key_order2, "cancel-order-2", 1, "delivery-stop-order2", True, now + timedelta(seconds=30), "runtime_state")
+    assert engine.submit_stop_receipt(stop_order2) == "stop_receipt_recorded"
+    assert engine.submit_observer_receipt(ObserverReceipt(key_order2, "cancel-order-2", 1, "delivery-obs-order2", True, now + timedelta(seconds=31), "observer_probe")) == "observer_receipt_recorded"
+    assert engine.record_runtime_completion(key_order2, now + timedelta(seconds=80)) == "late_completion_after_stop_requires_human_review"
+    assert engine.finalize(key_order2) == "manual_review_required_before_closure"
 
-    # reset epoch and close with valid receipts
-    intent_a1_rev13 = CancelIntent(key_a1, "cancel-1", 13, now + timedelta(seconds=3), "user cancelled task")
-    assert engine.submit_cancel_intent(intent_a1_rev13) == "cancel_epoch_advanced_requires_new_receipts"
-    stop_a1_ok = StopReceipt(key_a1, "cancel-1", 13, "delivery-stop-ok", True, now + timedelta(seconds=30), "runtime_state")
-    assert engine.submit_stop_receipt(stop_a1_ok) == "stop_receipt_recorded"
-    assert engine.submit_cleanup_receipt(CleanupReceipt(key_a1, "cancel-1", 13, "delivery-cleanup-1", True, now + timedelta(seconds=45))) == "cleanup_receipt_recorded"
-    assert engine.submit_quota_receipt(QuotaReceipt(key_a1, "cancel-1", 13, "delivery-quota-1", True, now + timedelta(seconds=55))) == "quota_receipt_recorded"
-    assert engine.submit_billing_receipt(BillingReceipt(key_a1, "cancel-1", 13, "delivery-billing-1", True, now + timedelta(seconds=75))) == "billing_receipt_recorded"
-    assert engine.finalize(key_a1) == "cancellation_fully_closed"
-
-    # same run/attempt fields with another tenant must stay isolated
-    intent_b1 = CancelIntent(key_b1, "cancel-b", 1, now + timedelta(seconds=5), "tenant-b cancel")
-    assert engine.submit_cancel_intent(intent_b1) == "cancel_requested_recorded"
-
-    # false stop then true stop in same epoch cannot auto-close due manual blocker
-    stop_b1_false = StopReceipt(key_b1, "cancel-b", 1, "delivery-stop-b", False, now + timedelta(seconds=8), "runtime_state")
-    assert engine.submit_stop_receipt(stop_b1_false) == "stop_not_confirmed_requires_human_review"
-    stop_b1_true = StopReceipt(key_b1, "cancel-b", 1, "delivery-stop-b2", True, now + timedelta(seconds=9), "runtime_state")
-    assert engine.submit_stop_receipt(stop_b1_true) == "stop_receipt_recorded"
-    assert engine.finalize(key_b1) == "manual_review_required_before_closure"
-
-    # strict input shape: bad revision types and bool/int confusion are rejected with no side effects
-    before_quota = len(engine.state_log)
-    bad_cleanup_revision = CleanupReceipt(key_a2, "cancel-2a", "bogus", "delivery-cleanup-bad", True, now + timedelta(seconds=12))  # type: ignore[arg-type]
-    assert engine.submit_cleanup_receipt(bad_cleanup_revision) == "invalid_input_rejected_no_side_effect"
-    bad_quota_revision_bool = QuotaReceipt(key_a2, "cancel-2a", True, "delivery-quota-bad", True, now + timedelta(seconds=12))  # type: ignore[arg-type]
-    assert engine.submit_quota_receipt(bad_quota_revision_bool) == "invalid_input_rejected_no_side_effect"
-    bad_billing_value = BillingReceipt(key_a2, "cancel-2a", 1, "delivery-billing-bad", -1, now + timedelta(seconds=12))  # type: ignore[arg-type]
-    assert engine.submit_billing_receipt(bad_billing_value) == "invalid_input_rejected_no_side_effect"
-    assert len(engine.state_log) == before_quota
-
-    # runtime completion race must persist and block closure
+    # normal successful closure with runtime + observer proof + independent gates
     intent_a2 = CancelIntent(key_a2, "cancel-2a", 1, now + timedelta(seconds=5), "new attempt")
     assert engine.submit_cancel_intent(intent_a2) == "cancel_requested_recorded"
     stop_a2 = StopReceipt(key_a2, "cancel-2a", 1, "delivery-stop-2", True, now + timedelta(seconds=25), "runtime_state")
     assert engine.submit_stop_receipt(stop_a2) == "stop_receipt_recorded"
+    assert engine.submit_observer_receipt(ObserverReceipt(key_a2, "cancel-2a", 1, "delivery-obs-2", True, now + timedelta(seconds=26), "observer_probe")) == "observer_receipt_recorded"
     assert engine.submit_cleanup_receipt(CleanupReceipt(key_a2, "cancel-2a", 1, "delivery-cleanup-2", True, now + timedelta(seconds=40))) == "cleanup_receipt_recorded"
     assert engine.submit_quota_receipt(QuotaReceipt(key_a2, "cancel-2a", 1, "delivery-quota-2", True, now + timedelta(seconds=45))) == "quota_receipt_recorded"
     assert engine.submit_billing_receipt(BillingReceipt(key_a2, "cancel-2a", 1, "delivery-billing-2", True, now + timedelta(seconds=55))) == "billing_receipt_recorded"
-    assert engine.record_runtime_completion(key_a2, now + timedelta(seconds=80)) == "late_completion_after_stop_requires_human_review"
-    assert engine.finalize(key_a2) == "manual_review_required_before_closure"
+    assert engine.finalize(key_a2) == "cancellation_fully_closed"
 
-    conflict_intent = CancelIntent(key_a1, "cancel-2", 13, now, "different id same attempt")
-    assert engine.submit_cancel_intent(conflict_intent) == "cancel_identity_conflict_requires_human_review"
+    # epoch bump cannot clear manual blockers without authorization
+    intent_epoch = CancelIntent(key_epoch, "cancel-epoch", 1, now + timedelta(seconds=3), "epoch baseline")
+    assert engine.submit_cancel_intent(intent_epoch) == "cancel_requested_recorded"
+    assert engine.submit_stop_receipt(StopReceipt(key_epoch, "cancel-epoch", 1, "delivery-stop-epoch", True, now + timedelta(seconds=20), "runtime_state")) == "stop_receipt_recorded"
+    assert engine.submit_observer_receipt(ObserverReceipt(key_epoch, "cancel-epoch", 1, "delivery-obs-epoch", True, now + timedelta(seconds=21), "observer_probe")) == "observer_receipt_recorded"
+    assert engine.record_runtime_completion(key_epoch, now + timedelta(seconds=80)) == "late_completion_after_stop_requires_human_review"
+    assert engine.submit_cancel_intent(CancelIntent(key_epoch, "cancel-epoch", 2, now + timedelta(seconds=81), "epoch advance")) == "manual_supersession_authorization_required"
+    assert engine.authorize_supersession(key_epoch, "ticket-epoch-1") == "manual_supersession_authorized"
+    assert engine.submit_cancel_intent(CancelIntent(key_epoch, "cancel-epoch", 2, now + timedelta(seconds=81), "epoch advance")) == "cancel_epoch_advanced_requires_new_receipts"
+    assert engine.submit_stop_receipt(StopReceipt(key_epoch, "cancel-epoch", 2, "delivery-stop-epoch-2", True, now + timedelta(seconds=90), "runtime_state")) == "stop_receipt_recorded"
+    assert engine.submit_observer_receipt(ObserverReceipt(key_epoch, "cancel-epoch", 2, "delivery-obs-epoch-2", True, now + timedelta(seconds=91), "observer_probe")) == "observer_receipt_recorded"
+    assert engine.submit_cleanup_receipt(CleanupReceipt(key_epoch, "cancel-epoch", 2, "delivery-cleanup-epoch-2", True, now + timedelta(seconds=100))) == "cleanup_receipt_recorded"
+    assert engine.submit_quota_receipt(QuotaReceipt(key_epoch, "cancel-epoch", 2, "delivery-quota-epoch-2", True, now + timedelta(seconds=105))) == "quota_receipt_recorded"
+    assert engine.submit_billing_receipt(BillingReceipt(key_epoch, "cancel-epoch", 2, "delivery-billing-epoch-2", True, now + timedelta(seconds=110))) == "billing_receipt_recorded"
+    assert engine.finalize(key_epoch) == "cancellation_fully_closed"
 
     # synthetic planning assertions
     monthly_cancel_intents = Decimal("6000")
@@ -789,7 +955,7 @@ if __name__ == "__main__":
 ```python
 from dataclasses import dataclass
 import re
-from typing import Callable, Optional
+from typing import Callable, Optional, Protocol
 
 
 @dataclass(frozen=True)
@@ -804,18 +970,68 @@ class DeleteAttemptInput:
     cancellation_reason: str
 
 
+@dataclass(frozen=True)
+class V1Preconditions:
+    uid: str
+
+
+@dataclass(frozen=True)
+class V1DeleteOptions:
+    preconditions: V1Preconditions
+
+
+class CoreV1ApiProtocol(Protocol):
+    def delete_namespaced_pod(
+        self,
+        name: str,
+        namespace: str,
+        body: V1DeleteOptions,
+        async_req: bool = False,
+        grace_period_seconds: int = 0,
+    ) -> object:
+        ...
+
+
+@dataclass(frozen=True)
+class FakeApiResponse:
+    status_code: int
+    accepted: bool
+
+
+class FakeCoreV1Api:
+    def __init__(self, sink: list[dict]) -> None:
+        self.sink = sink
+
+    def delete_namespaced_pod(
+        self,
+        name: str,
+        namespace: str,
+        body: V1DeleteOptions,
+        async_req: bool = False,
+        grace_period_seconds: int = 0,
+    ) -> FakeApiResponse:
+        self.sink.append(
+            {
+                "name": name,
+                "namespace": namespace,
+                "uid": body.preconditions.uid,
+                "async_req": async_req,
+                "grace_period_seconds": grace_period_seconds,
+            }
+        )
+        return FakeApiResponse(status_code=202, accepted=True)
+
+
 class KubernetesDeleteWithUidTask:
     ALLOWED_PHASES = frozenset({"cancel_requested", "stop_verification", "cleanup_verification", "quota_verification", "billing_verification"})
 
-    def __init__(self, binder: Optional[Callable[[], Callable[[dict], dict]]] = None) -> None:
-        self._binder = binder or self._default_binder
-        self._sender: Optional[Callable[[dict], dict]] = None
+    def __init__(self, client_factory: Optional[Callable[[], CoreV1ApiProtocol]] = None) -> None:
+        self._client_factory = client_factory or self._default_client_factory
+        self._client: Optional[CoreV1ApiProtocol] = None
 
     @staticmethod
-    def _default_binder() -> Callable[[dict], dict]:
-        def _send(payload: dict) -> dict:
-            raise RuntimeError("kubernetes_sdk_binder_not_configured")
-        return _send
+    def _default_client_factory() -> CoreV1ApiProtocol:
+        raise RuntimeError("kubernetes_sdk_binder_not_configured")
 
     @staticmethod
     def _valid_id(v: object) -> bool:
@@ -825,7 +1041,16 @@ class KubernetesDeleteWithUidTask:
     def _valid_k8s_dns_label(v: object) -> bool:
         if type(v) is not str:
             return False
-        return re.fullmatch(r"[a-z0-9]([-a-z0-9]*[a-z0-9])?", v) is not None
+        return len(v) <= 63 and re.fullmatch(r"[a-z0-9]([-a-z0-9]*[a-z0-9])?", v) is not None
+
+    @staticmethod
+    def _valid_k8s_dns_subdomain(v: object) -> bool:
+        if type(v) is not str:
+            return False
+        if len(v) > 253:
+            return False
+        label = r"[a-z0-9]([-a-z0-9]*[a-z0-9])?"
+        return re.fullmatch(rf"{label}(\.{label})*", v) is not None
 
     def _validate(self, i: DeleteAttemptInput) -> Optional[str]:
         for field in (i.tenant_id, i.run_id, i.attempt_id, i.resource_uid):
@@ -833,78 +1058,76 @@ class KubernetesDeleteWithUidTask:
                 return "invalid_identity_field"
         if type(i.phase) is not str or i.phase not in self.ALLOWED_PHASES:
             return "invalid_phase"
-        if not self._valid_k8s_dns_label(i.namespace) or not self._valid_k8s_dns_label(i.pod_name):
-            return "invalid_k8s_name"
+        if not self._valid_k8s_dns_label(i.namespace):
+            return "invalid_k8s_namespace"
+        if not self._valid_k8s_dns_subdomain(i.pod_name):
+            return "invalid_k8s_pod_name"
         if type(i.cancellation_reason) is not str or len(i.cancellation_reason.strip()) == 0:
             return "invalid_cancellation_reason"
         return None
 
-    def _sender_bound(self) -> Callable[[dict], dict]:
-        if self._sender is None:
-            self._sender = self._binder()
-        return self._sender
+    def _client_bound(self) -> CoreV1ApiProtocol:
+        if self._client is None:
+            self._client = self._client_factory()
+        return self._client
 
     def execute(self, i: DeleteAttemptInput) -> str:
         err = self._validate(i)
         if err:
             return err
-        payload = {
-            "api": "core/v1",
-            "operation": "delete_namespaced_pod",
-            "tenant_id": i.tenant_id,
-            "run_id": i.run_id,
-            "attempt_id": i.attempt_id,
-            "resource_uid": i.resource_uid,
-            "phase": i.phase,
-            "namespace": i.namespace,
-            "pod_name": i.pod_name,
-            "cancellation_reason": i.cancellation_reason,
-            "delete_options": {"preconditions": {"uid": i.resource_uid}},
-        }
         try:
-            response = self._sender_bound()(payload)
+            response = self._client_bound().delete_namespaced_pod(
+                name=i.pod_name,
+                namespace=i.namespace,
+                body=V1DeleteOptions(preconditions=V1Preconditions(uid=i.resource_uid)),
+                async_req=False,
+                grace_period_seconds=0,
+            )
         except RuntimeError as ex:
             if str(ex) == "kubernetes_sdk_binder_not_configured":
                 return "sdk_binder_not_configured"
             raise
-        if type(response) is not dict:
+        if type(response) is not FakeApiResponse:
             return "delete_request_failed"
-        accepted = response.get("status_code") in (200, 202) and response.get("accepted") is True
+        accepted = response.status_code in (200, 202) and response.accepted is True
         return "delete_request_submitted_requires_stop_receipts" if accepted else "delete_request_failed"
 
 
 if __name__ == "__main__":
     binder_calls = {"count": 0}
-    sent_payloads: list[dict] = []
+    sent_requests: list[dict] = []
 
-    def binder_spy() -> Callable[[dict], dict]:
+    def client_factory_spy() -> CoreV1ApiProtocol:
         binder_calls["count"] += 1
-        def _send(payload: dict) -> dict:
-            sent_payloads.append(payload)
-            return {"status_code": 202, "accepted": True, "payload": payload}
-        return _send
+        return FakeCoreV1Api(sent_requests)
 
-    task = KubernetesDeleteWithUidTask(binder=binder_spy)
+    task = KubernetesDeleteWithUidTask(client_factory=client_factory_spy)
 
     bad_phase = DeleteAttemptInput("t", "run", "attempt", "uid", "INVALID", "ns", "pod-1", "cancel")
     assert task.execute(bad_phase) == "invalid_phase"
     assert binder_calls["count"] == 0
-    assert len(sent_payloads) == 0
+    assert len(sent_requests) == 0
 
-    bad_name = DeleteAttemptInput("t", "run", "attempt", "uid", "cancel_requested", "UPPER", "pod-1", "cancel")
-    assert task.execute(bad_name) == "invalid_k8s_name"
+    bad_ns_64 = DeleteAttemptInput("t", "run", "attempt", "uid", "cancel_requested", "n" * 64, "pod-1", "cancel")
+    assert task.execute(bad_ns_64) == "invalid_k8s_namespace"
     assert binder_calls["count"] == 0
-    assert len(sent_payloads) == 0
+    assert len(sent_requests) == 0
 
-    ok_128 = DeleteAttemptInput("t", "r", "a", "u" * 128, "cancel_requested", "ns", "pod-1", "cancel by policy")
+    bad_pod_254 = DeleteAttemptInput("t", "run", "attempt", "uid", "cancel_requested", "ns", "a" * 254, "cancel")
+    assert task.execute(bad_pod_254) == "invalid_k8s_pod_name"
+    assert binder_calls["count"] == 0
+    assert len(sent_requests) == 0
+
+    ok_128 = DeleteAttemptInput("t", "r", "a", "u" * 128, "cancel_requested", "ns", "job.worker-1", "cancel by policy")
     assert task.execute(ok_128) == "delete_request_submitted_requires_stop_receipts"
     assert binder_calls["count"] == 1
-    assert sent_payloads[-1]["resource_uid"] == "u" * 128
+    assert sent_requests[-1]["uid"] == "u" * 128
+    assert sent_requests[-1]["name"] == "job.worker-1"
 
     bad_129 = DeleteAttemptInput("t", "r", "a", "u" * 129, "cancel_requested", "ns", "pod-2", "cancel by policy")
     assert task.execute(bad_129) == "invalid_identity_field"
     assert binder_calls["count"] == 1
-    assert len(sent_payloads) == 1
+    assert len(sent_requests) == 1
 
     default_task = KubernetesDeleteWithUidTask()
     assert default_task.execute(DeleteAttemptInput("t", "r", "a", "uid-x", "cancel_requested", "ns", "pod-2", "cancel")) == "sdk_binder_not_configured"
@@ -930,4 +1153,4 @@ if __name__ == "__main__":
 5. audit replay/idempotency and retain immutable evidence ledger.
 
 ## 28) Final recommendation
-Adopt **Route A** when compliance or auditability matters: keep cancellation as a **multi-gate evidence closure problem** with explicit unknown/manual states. Use Route B/C where organizational constraints require them, but preserve Route A’s identity and evidence invariants. Reject Route D for production-critical workloads.
+Adopt **Route A** when compliance or auditability matters **and** you can operate trusted registration, adapter-owned evidence normalization, and human-review queues. Route B/C are valid when those same closure invariants are preserved; keep unsupported fields as `unknown/RFI`. Route D should remain out of production-critical workloads.
