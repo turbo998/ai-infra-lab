@@ -141,6 +141,7 @@ flowchart TD
   C -->|missing plan| T2([Terminal: blocked_no_plan_registered])
   C -->|plan loaded| D[Revision ordering gate per advisory identity]
   D -->|stale revision| T3([Terminal: blocked_notice_revision_regression])
+  D -->|delivery identity reused with different content| T6([delivery_identity_conflict_requires_manual_review])
   D -->|same revision + semantic mismatch| T4([conflicting_same_revision_requires_manual_review])
   D -->|same revision + semantic replay| T5([duplicate_revision_semantic_replay_ignored])
   D -->|pass| E{phase == cancel?}
@@ -152,6 +153,7 @@ flowchart TD
   G -->|sufficient| H[Freeze-window conflict evaluation]
   H -->|conflict| R1([freeze_window_conflict_requires_change_board_review])
   H -->|no conflict| R2([maintenance_notice_draft_pending_human_review])
+  T6 --> HR
   T4 --> HR
   U1 --> HR[Human responsibility queue]
   R0 --> HR
@@ -179,16 +181,16 @@ flowchart TD
 ## 13）量化 Q&A #2：revision 顺序误接收预算
 | 参数 | 数值 | 单位 | 标签 |
 |---|---:|---|---|
-| PositiveCasesPerMonth | 2,400 | 正例/月 | synthetic |
-| TargetRecall | 0.985 | 比例 | synthetic |
-| HardMissCapPerMonth | 35 | 例/月 | synthetic |
+| UpdateEventsPerMonth | 1,800 | 更新事件/月 | synthetic |
+| AllowedStaleAcceptancePerMonth | 45 | 事件/月 | synthetic |
+| OrderingSuccessTarget | 0.97 | 比例 | synthetic |
 - 公式：
-  - `MissesAtTargetRecall = PositiveCasesPerMonth * (1 - TargetRecall)`
-  - `RequiredRecallForHardCap = 1 - HardMissCapPerMonth / PositiveCasesPerMonth`
+  - `MaxStaleAcceptanceRate = AllowedStaleAcceptancePerMonth / UpdateEventsPerMonth`
+  - `RequiredOrderingSuccess = 1 - AllowedStaleAcceptancePerMonth / UpdateEventsPerMonth`
 - 结果与口径：
-  - `MissesAtTargetRecall = 2,400 * (1 - 0.985) = 36`；
-  - `RequiredRecallForHardCap = 1 - 35/2,400 = 0.985416666...`；
-  - 因而 98.5% 目标与每月 35 的硬上限不能同时满足。
+  - `MaxStaleAcceptanceRate = 45 / 1,800 = 0.025`；
+  - `RequiredOrderingSuccess = 0.975`；
+  - 因而若硬约束是 45/1800，97% 成功率不足以满足该上限。
 
 ## 14）量化 Q&A #3：unknown 影响工单容量
 | 参数 | 数值 | 单位 | 标签 |
@@ -329,10 +331,10 @@ class NoticeDecisionEngine:
         self.plan_index: dict[tuple[str, str, str], NoticePlan] = {}
         self.case_status: dict[tuple[str, str, str], str] = {}
         self.latest_revision: dict[tuple[str, str, str], int] = {}
-        self.seen_delivery_events: set[tuple[str, str, str, str]] = set()
-        self.semantic_by_revision: dict[tuple[str, str, str, int], tuple[str, ...]] = {}
-        self.state_transitions: list[tuple[str, int, str, str]] = []
-        self.outbox: list[tuple[str, int, str, str]] = []
+        self.delivery_records: dict[tuple[str, str, str, str], tuple[int, tuple[object, ...]]] = {}
+        self.semantic_by_revision: dict[tuple[str, str, str, int], tuple[object, ...]] = {}
+        self.state_transitions: list[tuple[str, str, str, str, int, str, str]] = []
+        self.outbox: list[tuple[str, str, str, str, int, str, str]] = []
 
     def register_plan(self, plan: NoticePlan) -> None:
         validation_err = self._validate_plan(plan)
@@ -378,6 +380,8 @@ class NoticeDecisionEngine:
         if not all(type(asset) is str and asset.strip() for asset in plan.required_assets):
             return "invalid_required_assets"
 
+        if type(plan.min_mapping_confidence) is not Decimal:
+            return "invalid_min_mapping_confidence_type"
         conf_err = self._decimal_01(plan.min_mapping_confidence, "min_mapping_confidence")
         if conf_err:
             return conf_err
@@ -470,16 +474,16 @@ class NoticeDecisionEngine:
         return set(plan.required_assets).issubset(set(event.affected_assets))
 
     @staticmethod
-    def _semantic_fingerprint(event: MaintenanceNoticeEvent) -> tuple[str, ...]:
+    def _semantic_fingerprint(event: MaintenanceNoticeEvent) -> tuple[object, ...]:
         return (
             event.phase,
             event.notice_status,
-            "|".join(event.affected_assets),
-            str(event.mapping_confidence),
-            event.window_start_utc.isoformat(),
-            event.window_end_utc.isoformat(),
+            event.affected_assets,
+            event.mapping_confidence,
+            event.window_start_utc,
+            event.window_end_utc,
             event.summary,
-            str(event.draft_confidence),
+            event.draft_confidence,
         )
 
     def process(self, event: MaintenanceNoticeEvent, now_utc: datetime) -> str:
@@ -503,15 +507,20 @@ class NoticeDecisionEngine:
 
         semantic_key = (event.tenant_id, event.business_scope_id, event.advisory_id, event.revision_seq)
         fingerprint = self._semantic_fingerprint(event)
+
+        delivery_key = (event.tenant_id, event.business_scope_id, event.advisory_id, event.delivery_event_id)
+        known_delivery = self.delivery_records.get(delivery_key)
+        if known_delivery is not None:
+            known_revision, known_fingerprint = known_delivery
+            if known_revision == event.revision_seq and known_fingerprint == fingerprint:
+                return "duplicate_delivery_event_replay_ignored"
+            return "delivery_identity_conflict_requires_manual_review"
+
         known_fingerprint = self.semantic_by_revision.get(semantic_key)
         if known_fingerprint is not None and known_fingerprint != fingerprint:
             return "conflicting_same_revision_requires_manual_review"
         if known_fingerprint is not None and known_fingerprint == fingerprint:
             return "duplicate_revision_semantic_replay_ignored"
-
-        dedupe_key = (event.tenant_id, event.business_scope_id, event.advisory_id, event.delivery_event_id)
-        if dedupe_key in self.seen_delivery_events:
-            return "duplicate_delivery_event_replay_ignored"
 
         if event.phase == "cancel":
             if event.notice_status != "canceled":
@@ -527,12 +536,21 @@ class NoticeDecisionEngine:
         else:
             decision = "maintenance_notice_draft_pending_human_review"
 
-        self.seen_delivery_events.add(dedupe_key)
+        self.delivery_records[delivery_key] = (event.revision_seq, fingerprint)
         self.latest_revision[key] = max(current_version, event.revision_seq)
         self.semantic_by_revision[semantic_key] = fingerprint
         self.case_status[key] = decision
-        self.state_transitions.append((event.advisory_id, event.revision_seq, event.phase, decision))
-        self.outbox.append((event.advisory_id, event.revision_seq, event.phase, decision))
+        route_record = (
+            event.tenant_id,
+            event.business_scope_id,
+            event.advisory_id,
+            event.delivery_event_id,
+            event.revision_seq,
+            event.phase,
+            decision,
+        )
+        self.state_transitions.append(route_record)
+        self.outbox.append(route_record)
         return decision
 
 if __name__ == "__main__":
@@ -561,6 +579,24 @@ if __name__ == "__main__":
         assert str(ex) == "invalid_freeze_window_timezone"
     assert len(engine.plan_index) == 0
 
+    try:
+        engine.register_plan(
+            NoticePlan(
+                tenant_id="t1",
+                business_scope_id="settlement-core",
+                advisory_id="adv-invalid-threshold",
+                required_assets=("sql-ledger",),
+                freeze_windows_utc=(),
+                min_mapping_confidence=0.80,  # type: ignore[arg-type]
+                timezone_name="Asia/Shanghai",
+                valid_until=now + timedelta(days=14),
+            )
+        )
+        raise AssertionError("expected min-mapping-confidence type validation")
+    except ValueError as ex:
+        assert str(ex) == "invalid_min_mapping_confidence_type"
+    assert len(engine.plan_index) == 0
+
     plan_a = NoticePlan(
         tenant_id="t1",
         business_scope_id="settlement-core",
@@ -581,14 +617,25 @@ if __name__ == "__main__":
         timezone_name="Asia/Shanghai",
         valid_until=now + timedelta(days=14),
     )
+    plan_c = NoticePlan(
+        tenant_id="t1",
+        business_scope_id="settlement-core",
+        advisory_id="adv-c",
+        required_assets=("sql-ledger", "payments-api"),
+        freeze_windows_utc=((freeze_start, freeze_end),),
+        min_mapping_confidence=Decimal("0.80"),
+        timezone_name="Asia/Shanghai",
+        valid_until=now + timedelta(days=14),
+    )
     engine.register_plan(plan_a)
     engine.register_plan(plan_b)
+    engine.register_plan(plan_c)
 
     def state_size() -> tuple[int, int, int, int]:
         return (
             len(engine.state_transitions),
             len(engine.outbox),
-            len(engine.seen_delivery_events),
+            len(engine.delivery_records),
             len(engine.semantic_by_revision),
         )
 
@@ -608,6 +655,15 @@ if __name__ == "__main__":
         Decimal("0.91"),
     )
     assert engine.process(a_rev1, now) == "maintenance_notice_draft_pending_human_review"
+    assert engine.outbox[-1] == (
+        "t1",
+        "settlement-core",
+        "adv-a",
+        "evt-a-1",
+        1,
+        "initial",
+        "maintenance_notice_draft_pending_human_review",
+    )
 
     a_rev2_cancel = MaintenanceNoticeEvent(
         "t1",
@@ -662,6 +718,61 @@ if __name__ == "__main__":
     )
     before = state_size()
     assert engine.process(same_revision_conflict, now) == "conflicting_same_revision_requires_manual_review"
+    assert state_size() == before
+
+    a_pipe_rev1 = MaintenanceNoticeEvent(
+        "t1",
+        "settlement-core",
+        "adv-c",
+        "evt-pipe-1",
+        1,
+        "initial",
+        "active",
+        ("a", "b"),
+        Decimal("0.90"),
+        datetime(2027, 1, 7, 2, 0, tzinfo=utc),
+        datetime(2027, 1, 7, 3, 0, tzinfo=utc),
+        "Pipe-safe semantic fingerprint baseline",
+        Decimal("0.80"),
+    )
+    assert engine.process(a_pipe_rev1, now) == "impact_unknown_requires_human_mapping_review"
+
+    a_pipe_same_revision_conflict = MaintenanceNoticeEvent(
+        "t1",
+        "settlement-core",
+        "adv-c",
+        "evt-pipe-2",
+        1,
+        "initial",
+        "active",
+        ("a|b",),
+        Decimal("0.90"),
+        datetime(2027, 1, 7, 2, 0, tzinfo=utc),
+        datetime(2027, 1, 7, 3, 0, tzinfo=utc),
+        "Would collide with join-based fingerprint",
+        Decimal("0.80"),
+    )
+    before = state_size()
+    assert engine.process(a_pipe_same_revision_conflict, now) == "conflicting_same_revision_requires_manual_review"
+    assert state_size() == before
+
+    delivery_identity_conflict = MaintenanceNoticeEvent(
+        "t1",
+        "settlement-core",
+        "adv-a",
+        "evt-a-2",  # reused delivery identity
+        3,
+        "update",
+        "active",
+        ("sql-ledger", "payments-api"),
+        Decimal("0.95"),
+        datetime(2027, 1, 8, 2, 0, tzinfo=utc),
+        datetime(2027, 1, 8, 3, 0, tzinfo=utc),
+        "Reused delivery id with new revision",
+        Decimal("0.93"),
+    )
+    before = state_size()
+    assert engine.process(delivery_identity_conflict, now) == "delivery_identity_conflict_requires_manual_review"
     assert state_size() == before
 
     b_rev1 = MaintenanceNoticeEvent(
@@ -818,20 +929,18 @@ if __name__ == "__main__":
     # Five synthetic planning assertions
     notices_per_month = Decimal("4200")
     saved_hours = notices_per_month * (Decimal("18") - Decimal("11")) / Decimal("60")
-    positive_cases_per_month = Decimal("2400")
-    target_recall = Decimal("0.985")
-    hard_miss_cap = Decimal("35")
-    misses_at_target_recall = positive_cases_per_month * (Decimal("1") - target_recall)
-    required_recall_for_hard_cap = Decimal("1") - hard_miss_cap / positive_cases_per_month
+    updates_per_month = Decimal("1800")
+    max_stale_accept_rate = Decimal("45") / updates_per_month
+    required_ordering_success = Decimal("1") - max_stale_accept_rate
     unknown_cases = notices_per_month * Decimal("0.24")
     required_analysts = (unknown_cases / Decimal("4.5") / Decimal("132")).to_integral_value(rounding=ROUND_CEILING)
     conflict_review_hours = notices_per_month * Decimal("0.12") * Decimal("14") / Decimal("60")
     cancel_verification_hours = notices_per_month * Decimal("0.08") * Decimal("9") / Decimal("60")
 
     assert saved_hours == Decimal("490")
-    assert misses_at_target_recall == Decimal("36.000")
-    assert required_recall_for_hard_cap == Decimal("0.9854166666666666666666666667")
-    assert target_recall < required_recall_for_hard_cap
+    assert max_stale_accept_rate == Decimal("0.025")
+    assert required_ordering_success == Decimal("0.975")
+    assert required_ordering_success > Decimal("0.97")
     assert unknown_cases == Decimal("1008.00")
     assert int(required_analysts) == 2
     assert conflict_review_hours == Decimal("117.6")
