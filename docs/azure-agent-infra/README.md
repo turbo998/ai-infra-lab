@@ -1,6 +1,6 @@
 > 🌐 **Language / 语言切换**: **中文版（当前）** | **[🇬🇧 English Edition (`README.en.md`)](README.en.md)** | **[📘 28 章全栈架构手册与容量测算台 (`../../workshops/azure-agent-infra/README.md`)](../../workshops/azure-agent-infra/README.md)** | **[🏠 返回仓库首页 (`../../README.md`)](../../README.md)**
 
-本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **648 个架构选型、平台对比与安全治理决策专题**（共 `1296` 份中英双语文档 + `8` 张矢量参考架构图）。
+本目录面向 **Cloud & AI Solution Architect（云与人工智能解决方案架构师）**，系统沉淀企业在推进 AI Agent 从 PoC 走向生产落地过程中最高频的 **649 个架构选型、平台对比与安全治理决策专题**（共 `1298` 份中英双语文档 + `8` 张矢量参考架构图）。
 
 每一篇选型指南均遵循统一的 **架构师交付物标准**：
 - **一页纸高管结论（Executive Summary）**：直接给出推荐架构路线、边界条件与反模式警示；
@@ -39,7 +39,7 @@
 
 ---
 
-## 三、全量 648 篇架构选型决策指南分类索引（8 大架构域）
+## 三、全量 649 篇架构选型决策指南分类索引（8 大架构域）
 
 ### 3.1 计算宿主、代码沙箱与运行时隔离（Agent Runtime Hosting & Code/GUI Sandboxes）（81 篇）
 
@@ -663,12 +663,13 @@
 | 639 | [企业级合成红队与安全发布门禁选型 FAQ：Route A（`PyRIT` + `Microsoft Foundry` + `GitHub Actions` + `APIM` Canary，推荐）vs Route B（`Lakera`/`Giskard` 外部 SaaS）vs Route C（`garak` + 自建评测）vs Route D（人工渗透 PDF 报告），覆盖 `>= 42` 工作流、`>= 360` 周更 PR 与 `>= 18,000` 多轮轨迹](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.md) | [🇨🇳 中文](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.md) · [🇬🇧 EN](./enterprise-synthetic-redteam-safety-release-gate-pyrit-foundry-eval-github-actions-canary-vs-giskard-lakera-red-vs-manual-pentest-pdf-selection-faq.en.md) |
 | 648 | [企业联络中心事后合规质检与证据化复核/申诉编排选型 FAQ：Route A（`Azure Speech` 转录与说话人时间戳 + `Foundry` 候选发现 + 版本化 Rubric + `Durable/Logic Apps` 人工复核，推荐）vs Route B（`Observe.AI`/`Cresta`）vs Route C（自管 `Whisper` + 规则引擎）vs Route D（关键词命中+抽样表格反模式），覆盖 unknown 分流、critical 不可均分抵消、证据 span/version 绑定与申诉更新幂等](./enterprise-contact-center-postcall-compliance-qa-evidence-review-appeal-orchestration-speech-foundry-durable-vs-observeai-cresta-vs-whisper-selfhosted-selection-faq.md) | [🇨🇳 中文](./enterprise-contact-center-postcall-compliance-qa-evidence-review-appeal-orchestration-speech-foundry-durable-vs-observeai-cresta-vs-whisper-selfhosted-selection-faq.md) · [🇬🇧 EN](./enterprise-contact-center-postcall-compliance-qa-evidence-review-appeal-orchestration-speech-foundry-durable-vs-observeai-cresta-vs-whisper-selfhosted-selection-faq.en.md) |
 
-### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（80 篇）
+### 3.8 智能云运维 AIOps、多区域容灾韧性与企业 Landing Zone（Autonomous Cloud Ops, Multi-Region BCDR & Landing Zones）（81 篇）
 
 > 涵盖 Azure SRE Agent 智能分诊自愈、多区域 PTU/DataZone 容灾与混沌工程压测、以及企业 AI CoE Hub-Spoke / Stamp 运营架构。
 
 | # | 选型指南主题（中文） | 双语阅读 |
 |---:|---|---|
+| 649 | [企业 Azure Service Health 计划维护通告影响判定与跨团队通知编排选型 FAQ：Route A（`Service Health` + `Activity Log Alerts` + `Action Groups` + `Resource Graph/CMDB` + `Logic Apps/Durable` + `Foundry` 仅摘要草稿，推荐）vs Route B（`ServiceNow ITOM/CMDB+Change`）vs Route C（`PagerDuty` 事件协同 + 自建影响映射）vs Route D（邮件/门户人工转发反模式），覆盖 revision/cancel 顺序门禁、冻结窗冲突判定、unknown 人工路由与幂等更新](enterprise-service-health-planned-maintenance-impact-mapping-freeze-window-conflict-notification-orchestration-selection-faq.md) | [🇨🇳 中文](enterprise-service-health-planned-maintenance-impact-mapping-freeze-window-conflict-notification-orchestration-selection-faq.md) · [🇬🇧 EN](enterprise-service-health-planned-maintenance-impact-mapping-freeze-window-conflict-notification-orchestration-selection-faq.en.md) |
 | 77 | [Azure SRE Agent vs Custom AKS Ops Agent vs ServiceNow AIOps：企业智能运维与事件响应选型 FAQ](azure-sre-agent-vs-custom-aks-ops-agent-vs-servicenow-aiops-incident-response-selection-faq.md) | [🇨🇳 中文](azure-sre-agent-vs-custom-aks-ops-agent-vs-servicenow-aiops-incident-response-selection-faq.md) · [🇬🇧 EN](azure-sre-agent-vs-custom-aks-ops-agent-vs-servicenow-aiops-incident-response-selection-faq.en.md) |
 | 78 | [Azure SRE Agent vs Monitor+Logic Apps Runbook：企业 AIOps 与安全自愈选型 FAQ](azure-sre-agent-vs-monitor-aio-alerts-vs-logic-apps-runbook-autonomous-cloud-ops-selection-faq.md) | [🇨🇳 中文](azure-sre-agent-vs-monitor-aio-alerts-vs-logic-apps-runbook-autonomous-cloud-ops-selection-faq.md) · [🇬🇧 EN](azure-sre-agent-vs-monitor-aio-alerts-vs-logic-apps-runbook-autonomous-cloud-ops-selection-faq.en.md) |
 | 79 | [Azure SRE Agent + Managed Prometheus / Grafana：生产故障自动分诊、Exemplar 链路关联与受控自愈架构指南](sre-agent-prometheus-grafana-triage-remediation-faq.md) | [🇨🇳 中文](sre-agent-prometheus-grafana-triage-remediation-faq.md) · [🇬🇧 EN](sre-agent-prometheus-grafana-triage-remediation-faq.en.md) |
