@@ -676,6 +676,7 @@ class TimeoutQuarantineEngine:
             self._mark_blocker(receipt.key, "quarantine_scope_mismatch")
             return "quarantine_policy_mismatch_requires_human_review"
         if (receipt.method, receipt.evidence_source) not in set(policy.required_quarantine_evidence_pairs):
+            self._mark_blocker(receipt.key, "quarantine_evidence_source_untrusted")
             return "quarantine_policy_mismatch_requires_human_review"
         if not receipt.enforced:
             self._mark_blocker(receipt.key, "quarantine_negative")
@@ -770,6 +771,7 @@ if __name__ == "__main__":
     key_a3 = AttemptKey("tenant-b", "run-300", "attempt-9", "uid-ccc")
     key_a4 = AttemptKey("tenant-d", "run-500", "attempt-4", "uid-eee")
     key_a5 = AttemptKey("tenant-c", "run-400", "attempt-6", "uid-ddd")
+    key_a6 = AttemptKey("tenant-e", "run-700", "attempt-8", "uid-fff")
 
     assert engine.register_policy(
         AttemptPolicy(
@@ -829,6 +831,20 @@ if __name__ == "__main__":
             required_quarantine_scope="tenant-c/run-400/attempt-6/uid-ddd",
         )
     ) == "policy_registered"
+    assert engine.register_policy(
+        AttemptPolicy(
+            key=key_a6,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            allowed_stop_sources=("runtime_probe",),
+            allowed_quarantine_methods=("network_policy_enforced", "tool_access_revoked"),
+            required_quarantine_evidence_pairs=(
+                ("network_policy_enforced", "network_observer"),
+                ("tool_access_revoked", "tool_observer"),
+            ),
+            required_quarantine_scope="tenant-e/run-700/attempt-8/uid-fff",
+        )
+    ) == "policy_registered"
 
     bad_before = len(engine.state_log)
     bad_intent = CancelIntent(None, "cancel-bad", 1, now, now + timedelta(minutes=5))  # type: ignore[arg-type]
@@ -857,8 +873,6 @@ if __name__ == "__main__":
     assert engine.submit_quarantine(q_a2_network) == "duplicate_quarantine_delivery_replay_ignored"
     clock_now["value"] = now + timedelta(minutes=10)
     assert engine.finalize(key_a2) == "quarantine_enforcement_missing_requires_human_review"
-    q_a2_wrong_combo = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-wrongcombo", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "tool_observer")
-    assert engine.submit_quarantine(q_a2_wrong_combo) == "quarantine_policy_mismatch_requires_human_review"
     q_a2_tool = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-tool", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "tool_access_revoked", "tenant-a/run-200/attempt-2/uid-bbb", "tool_observer")
     assert engine.submit_quarantine(q_a2_tool) == "quarantine_receipt_recorded"
     assert engine.finalize(key_a2) == "handoff_to_r650_closure_required"
@@ -875,6 +889,20 @@ if __name__ == "__main__":
         deadline_update_authorized_by="operator",
     )
     assert engine.submit_intent(intent_a2_rev2) == "deadline_update_after_timeout_requires_human_review"
+
+    # A2b: wrong method/source pair must persist manual hold even if valid pairs arrive later.
+    intent_a6 = CancelIntent(key_a6, "cancel-6", 1, now, now + timedelta(minutes=5))
+    assert engine.submit_intent(intent_a6) == "cancel_requested_recorded"
+    stop_a6 = StopReceipt(key_a6, "cancel-6", 1, "delivery-stop-a6", True, now + timedelta(minutes=6), now + timedelta(minutes=6), "runtime_probe")
+    assert engine.submit_stop(stop_a6) == "stop_receipt_recorded"
+    q_a6_network = QuarantineReceipt(key_a6, "cancel-6", 1, "delivery-q-a6-network", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-e/run-700/attempt-8/uid-fff", "network_observer")
+    assert engine.submit_quarantine(q_a6_network) == "quarantine_evidence_incomplete_requires_human_review"
+    q_a6_wrong_combo = QuarantineReceipt(key_a6, "cancel-6", 1, "delivery-q-a6-wrongcombo", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-e/run-700/attempt-8/uid-fff", "tool_observer")
+    assert engine.submit_quarantine(q_a6_wrong_combo) == "quarantine_policy_mismatch_requires_human_review"
+    q_a6_tool = QuarantineReceipt(key_a6, "cancel-6", 1, "delivery-q-a6-tool", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "tool_access_revoked", "tenant-e/run-700/attempt-8/uid-fff", "tool_observer")
+    assert engine.submit_quarantine(q_a6_tool) == "quarantine_receipt_recorded"
+    assert engine.evaluate_timeout(key_a6) == "manual_review_required_before_closure"
+    assert engine.finalize(key_a6) == "manual_review_required_before_closure"
 
     # A3: evaluate/finalize consistency under persistent blockers.
     intent_a3 = CancelIntent(key_a3, "cancel-3", 1, now, now + timedelta(minutes=5))
