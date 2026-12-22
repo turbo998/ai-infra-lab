@@ -132,15 +132,21 @@ flowchart TD
   F -->|低| U2([unknown_speaker_attribution])
   F -->|正常| G{critical 分数是否低于可信阈值}
   G -->|是| R1([critical_candidate_requires_human_review])
-  G -->|否| H[计算非关键项平均分]
-  H -->|低于阈值| R2([noncritical_candidate_requires_human_review])
-  H -->|高于阈值| R3([compliant_candidate_pending_human_review])
-  R1 --> H[人工复核/申诉入口]
-  R2 --> H
-  R3 --> H
-  H --> I[申诉更新事件]
+  G -->|否| H1[计算非关键项平均分]
+  H1 -->|低于阈值| R2([noncritical_candidate_requires_human_review])
+  H1 -->|高于阈值| R3([compliant_candidate_pending_human_review])
+  U1 --> HR[人工复核责任队列]
+  U2 --> HR
+  R1 --> HR
+  R2 --> HR
+  R3 --> HR
+  HR --> I[申诉更新事件]
   I --> J([appeal_update_pending_human_review])
+  T3 --> OPS[数据契约修复责任队列]
 ```
+- 外层编排责任：
+  - `unknown_*` 与 `*_requires_human_review` 必须进入人工复核队列；
+  - `invalid_input_no_side_effect` 必须形成修复工单，禁止静默丢弃。
 
 ## 12）量化 Q&A #1：每月复核工时节省
 | 参数 | 数值 | 单位 | 标签 |
@@ -165,7 +171,9 @@ flowchart TD
   - `RecallMissBudgetByPositiveCalls = CriticalPositiveCallsPerMonth * (1 - CriticalClauseRecallTarget)`
 - 结果与口径：
   - `MaxCriticalMissRate = 35 / 42,000 = 0.000833...`（全量通话漏检预算上限）；
-  - `RecallMissBudgetByPositiveCalls = 2,400 * (1-0.985) = 36`（关键项正例分母口径）。
+  - `RecallMissBudgetByPositiveCalls = 2,400 * (1-0.985) = 36`（关键项正例分母口径）；
+  - 两组阈值是独立口径：若要同时满足“每月≤35次漏检”和“关键项召回率目标”，需  
+    `Recall >= 1 - 35/2,400 = 0.985416666...`，仅 `98.5%` 不能同时满足 35 次上限。
 
 ## 14）量化 Q&A #3：unknown 工单容量规划
 | 参数 | 数值 | 单位 | 标签 |
@@ -731,6 +739,7 @@ if __name__ == "__main__":
     max_critical_miss_rate = Decimal("35") / calls
     critical_positive_calls = Decimal("2400")
     recall_miss_budget_positive = critical_positive_calls * (Decimal("1") - Decimal("0.985"))
+    required_recall_for_35_cap = Decimal("1") - (Decimal("35") / critical_positive_calls)
     unknown_cases = calls * Decimal("0.08")
     required_analysts = (unknown_cases / Decimal("5.5") / Decimal("132")).to_integral_value(rounding=ROUND_CEILING)
     appeal_hours = unknown_cases * Decimal("0.12") * Decimal("11") / Decimal("60")
@@ -739,6 +748,8 @@ if __name__ == "__main__":
     assert saved_hours == Decimal("1610")
     assert str(max_critical_miss_rate).startswith("0.000833")
     assert recall_miss_budget_positive == Decimal("36.000")
+    assert required_recall_for_35_cap == Decimal("0.9854166666666666666666666667")
+    assert required_recall_for_35_cap > Decimal("0.985")
     assert unknown_cases == Decimal("3360")
     assert int(required_analysts) == 5
     assert appeal_hours == Decimal("73.92")
@@ -773,10 +784,17 @@ def _stable_id(parts: list[str], label: str) -> str:
         raise ValueError(f"{label}_too_long")
     return value
 
-def build_review_message(task: QAReviewTask, message_factory: MessageFactory | None = None) -> Any:
-    factory = message_factory or bind_servicebus_message()
+def build_review_message(
+    task: QAReviewTask,
+    message_factory: MessageFactory | None = None,
+    binder: Callable[[], MessageFactory] | None = None,
+) -> Any:
     message_id = _stable_id([task.tenant_id, task.case_id, task.event_id, task.phase, "qa-v2"], "message_id")
     session_id = _stable_id([task.tenant_id, task.case_id], "session_id")
+    factory = message_factory
+    if factory is None:
+        resolve_binder = binder or bind_servicebus_message
+        factory = resolve_binder()
     return factory(
         body=task.payload_json,
         message_id=message_id,
@@ -786,76 +804,100 @@ def build_review_message(task: QAReviewTask, message_factory: MessageFactory | N
 
 if __name__ == "__main__":
     factory_calls: list[dict[str, Any]] = []
-    bind_calls = {"count": 0}
+    default_bind_calls = {"count": 0}
+    default_factory_calls: list[dict[str, Any]] = []
 
     def fake_factory(**kwargs: Any) -> dict[str, Any]:
         factory_calls.append(kwargs)
         return kwargs
 
     task_a = QAReviewTask("tenant-a", "case-1", "evt-1", "initial", '{"tenant":"a"}')
+    task_a_appeal = QAReviewTask("tenant-a", "case-1", "evt-1", "appeal", '{"tenant":"a"}')
     task_b = QAReviewTask("tenant-b", "case-1", "evt-1", "initial", '{"tenant":"b"}')
     msg_a1 = build_review_message(task_a, fake_factory)
     msg_a2 = build_review_message(task_a, fake_factory)
+    msg_a_appeal = build_review_message(task_a_appeal, fake_factory)
     msg_b = build_review_message(task_b, fake_factory)
 
     assert msg_a1["message_id"] == msg_a2["message_id"]  # 同任务稳定
+    assert msg_a1["message_id"] != msg_a_appeal["message_id"]  # 同事件不同 phase 必须分离
     assert msg_a1["message_id"] != msg_b["message_id"]   # 不同租户隔离
     assert msg_a1["body"] == task_a.payload_json         # body 不变
-    assert len(factory_calls) == 3
+    assert len(factory_calls) == 4
 
-    import builtins
-    real_import = builtins.__import__
+    def default_factory(**kwargs: Any) -> dict[str, Any]:
+        default_factory_calls.append(kwargs)
+        return kwargs
 
-    def import_stub(name: str, globals: dict[str, Any] | None = None, locals: dict[str, Any] | None = None, fromlist: tuple[str, ...] = (), level: int = 0):
-        if name == "azure.servicebus":
-            class DummyServiceBusMessage:
-                def __init__(self, **kwargs: Any) -> None:
-                    self.kwargs = kwargs
-            module = type("M", (), {"ServiceBusMessage": DummyServiceBusMessage})
-            return module
-        return real_import(name, globals, locals, fromlist, level)
+    def binder_spy() -> MessageFactory:
+        default_bind_calls["count"] += 1
+        return default_factory
 
-    def tracked_binder() -> MessageFactory:
-        bind_calls["count"] += 1
-        return bind_servicebus_message()
+    ok_default_task = QAReviewTask("tenant-a", "case-2", "evt-2", "appeal", '{"ok":1}')
+    default_msg = build_review_message(ok_default_task, binder=binder_spy)
+    assert default_bind_calls["count"] == 1
+    assert len(default_factory_calls) == 1
+    assert default_msg["body"] == ok_default_task.payload_json
 
+    def case_for_session_len(target: int) -> str:
+        n = 1
+        while True:
+            candidate = "c" * n
+            size = len(json.dumps(["t", candidate], ensure_ascii=True, separators=(",", ":")))
+            if size == target:
+                return candidate
+            if size > target:
+                raise AssertionError("unreachable session length target")
+            n += 1
+
+    def case_for_message_len(target: int, phase: str = "initial") -> str:
+        n = 1
+        while True:
+            candidate = "m" * n
+            size = len(json.dumps(["t", candidate, "e", phase, "qa-v2"], ensure_ascii=True, separators=(",", ":")))
+            if size == target:
+                return candidate
+            if size > target:
+                raise AssertionError("unreachable message length target")
+            n += 1
+
+    case_session_128 = case_for_session_len(128)
+    case_session_129 = case_for_session_len(129)
+    assert len(_stable_id(["t", case_session_128], "session_id")) == 128
     try:
-        builtins.__import__ = import_stub
-        ok_task = QAReviewTask("tenant-a", "case-2", "evt-2", "appeal", '{"ok":1}')
-        ok_message = build_review_message(ok_task, tracked_binder())
-        assert hasattr(ok_message, "kwargs")
-        assert bind_calls["count"] == 1
+        _stable_id(["t", case_session_129], "session_id")
+        raise AssertionError("expected session_id too long")
+    except ValueError as ex:
+        assert str(ex) == "session_id_too_long"
 
-        def case_for_session_len(target: int) -> str:
-            n = 1
-            while True:
-                candidate = "c" * n
-                size = len(json.dumps(["t", candidate], ensure_ascii=True, separators=(",", ":")))
-                if size == target:
-                    return candidate
-                if size > target:
-                    raise AssertionError("unreachable session length target")
-                n += 1
+    case_message_128 = case_for_message_len(128)
+    case_message_129 = case_for_message_len(129)
+    assert len(_stable_id(["t", case_message_128, "e", "initial", "qa-v2"], "message_id")) == 128
+    try:
+        _stable_id(["t", case_message_129, "e", "initial", "qa-v2"], "message_id")
+        raise AssertionError("expected message_id too long")
+    except ValueError as ex:
+        assert str(ex) == "message_id_too_long"
 
-        case_128 = case_for_session_len(128)
-        case_129 = case_for_session_len(129)
-        assert len(_stable_id(["t", case_128], "session_id")) == 128
-        try:
-            _stable_id(["t", case_129], "session_id")
-            raise AssertionError("expected session_id too long")
-        except ValueError as ex:
-            assert str(ex) == "session_id_too_long"
+    before_bind = default_bind_calls["count"]
+    before_default_factory = len(default_factory_calls)
+    try:
+        too_long_default_task = QAReviewTask("t", case_message_129, "e", "initial", '{"bad":1}')
+        build_review_message(too_long_default_task, binder=binder_spy)
+        raise AssertionError("expected message_id too long")
+    except ValueError as ex:
+        assert str(ex) == "message_id_too_long"
+    assert default_bind_calls["count"] == before_bind  # 长度非法时不绑定默认 binder
+    assert len(default_factory_calls) == before_default_factory  # 也不调用默认 factory
 
-        before_fail_calls = len(factory_calls)
-        try:
-            too_long_task = QAReviewTask("tenant-a", case_129, "evt-3", "appeal", '{"bad":1}')
-            build_review_message(too_long_task, fake_factory)
-            raise AssertionError("expected id too long")
-        except ValueError as ex:
-            assert str(ex) in {"message_id_too_long", "session_id_too_long"}
-        assert len(factory_calls) == before_fail_calls  # 超长不调用工厂
-    finally:
-        builtins.__import__ = real_import
+    before_fail_calls = len(factory_calls)
+    try:
+        too_long_task = QAReviewTask("tenant-a", case_message_129, "evt-3", "appeal", '{"bad":1}')
+        build_review_message(too_long_task, fake_factory)
+        raise AssertionError("expected id too long")
+    except ValueError as ex:
+        assert str(ex) in {"message_id_too_long", "session_id_too_long"}
+    assert len(factory_calls) == before_fail_calls  # 超长不调用显式工厂
 ```
 - 说明：
   - mock 只验证封包契约，不等于真实 SDK 互操作验收；

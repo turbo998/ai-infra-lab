@@ -39,21 +39,21 @@
 - Governance rule:
   - model output is a candidate signal, not authoritative judgment.
 
-## 5) 12-dimension route matrix
+## 5) 12-dimension route matrix (capability responsibility + evidence boundary; no unsupported scoring)
 | Dimension | Route A (Speech+Foundry+Durable) | Route B (Observe.AI/Cresta) | Route C (Self-hosted Whisper+Rules) | Route D (Keyword+Spreadsheet) |
 |---|---|---|---|---|
-| 1. Governable finding quality | High | Medium (`unknown` details) | Medium | Low |
-| 2. Evidence span traceability | High | Medium (`unknown`) | Medium | Low |
-| 3. Rubric version binding | High | Medium (`unknown`) | Medium | Low |
-| 4. Critical override over average score | High | Medium (`unknown`) | Medium | Low |
-| 5. Appeal-update orchestration | High | Medium (`unknown`) | Medium | Low |
-| 6. Audit readability | High | Medium | Medium | Low |
-| 7. Adoption speed | Medium | High | Low-Medium | High |
-| 8. Long-term controllability | High | Medium | High | Low |
-| 9. Ops complexity | Medium | Low-Medium | High | Low |
-| 10. Customization depth | High | Medium | High | Low |
-| 11. Cost transparency | Medium | Low (pricing `unknown`) | Medium | High (but high risk) |
-| 12. Compliance robustness | High | Medium (`unknown`) | Medium | Low |
+| 1. Candidate-finding governance | This doc shows model-as-candidate and human-as-authority separation | `unknown/RFI` (vendor proof required) | Must build own quality gates and reviewer workflow | Rule hit only, weak context governance |
+| 2. Evidence span traceability | Offline demo enforces `quote == transcript_snapshot[span]` | `unknown/RFI` | Must build snapshot/span/slice consistency checks | Commonly unavailable |
+| 3. Transcript/rubric version binding | Offline demo enforces version conflict blocking | `unknown/RFI` | Must build own version registry and conflict policy | Commonly unavailable |
+| 4. Critical-rule priority | Trusted rubric critical floor; not dependent on model flags | `unknown/RFI` | Must build own critical threshold + tests | Commonly diluted by averaging |
+| 5. Appeal-update orchestration | Offline demo supports appeal updates with phase-order gate | `unknown/RFI` | Must build own appeal event model and ordering controls | Mostly manual spreadsheet handoff |
+| 6. Audit readability | Append-only status transitions can be logged consistently | `unknown/RFI` | Depends on in-house audit design | Audit fields are often incomplete |
+| 7. Delivery speed | Requires platform integration and governance modeling | Usually faster, but detailed capability remains RFI | Depends on internal engineering bandwidth | Fast at first, high rework later |
+| 8. Long-term controllability | Governable via owned orchestration and policy layers | Constrained by vendor platform boundary | High control, high maintenance burden | Weak control |
+| 9. Ops complexity | Medium (governance + operations in parallel) | `unknown/RFI` | High (rules/model/platform all self-managed) | Low (with higher QA/compliance risk) |
+| 10. Customization flexibility | Extensible via process and policy layers | `unknown/RFI` | High (deep customization possible) | Low |
+| 11. Cost transparency | Layered accounting possible (platform/orchestration/rework) | Pricing decomposition `unknown/RFI` | Accountable but engineering-heavy | Looks low; rework cost opaque |
+| 12. Compliance resilience | Depends on version binding, evidence checks, and human gates | `unknown/RFI` | Depends on strength of internal controls | Fragile |
 
 ## 6) Conditional fit guidance
 - Pick Route A when:
@@ -112,28 +112,36 @@ flowchart LR
   H --> O
 ```
 
-## 11) Mermaid: workflow with explicit unknown and appeal states
+## 11) Mermaid: QA workflow with explicit unknown/blocking and phase-order gate
 ```mermaid
 flowchart TD
   A[Event received] --> B[Validate transcript/rubric version]
   B -->|Conflict or expired| T1([Terminal: blocked_version_conflict])
-  B -->|Pass| C[Check required rubric items]
-  C -->|Missing| U1([unknown_requires_human_review])
-  C -->|Complete| D[Check speaker-attribution confidence]
-  D -->|Low| U2([unknown_speaker_attribution])
-  D -->|Normal| E[Check quote/span against transcript version]
-  E -->|Mismatch| U3([unknown_evidence_span_mismatch])
-  E -->|Match| F{Any critical item flagged?}
-  F -->|Yes| R1([critical_candidate_requires_human_review])
-  F -->|No| G[Compute non-critical average score]
-  G -->|Below threshold| R2([noncritical_candidate_requires_human_review])
-  G -->|Above threshold| R3([compliant_candidate_pending_human_review])
-  R1 --> H[Human review / appeal]
-  R2 --> H
-  R3 --> H
-  H --> I[Appeal update event]
+  B -->|Pass| C[Check phase-order gate]
+  C -->|initial overrides appeal| T2([Terminal: blocked_phase_regression_no_override])
+  C -->|Pass| D[Validate shape: phase/scores/span/confidence]
+  D -->|Fail| T3([Terminal: invalid_input_no_side_effect])
+  D -->|Pass| E[Validate authoritative transcript snapshot slice]
+  E -->|Mismatch| U1([unknown_evidence_span_mismatch])
+  E -->|Match| F[Check speaker-attribution confidence]
+  F -->|Low| U2([unknown_speaker_attribution])
+  F -->|Normal| G{Any critical score below trusted floor?}
+  G -->|Yes| R1([critical_candidate_requires_human_review])
+  G -->|No| H1[Compute non-critical average score]
+  H1 -->|Below threshold| R2([noncritical_candidate_requires_human_review])
+  H1 -->|Above threshold| R3([compliant_candidate_pending_human_review])
+  U1 --> HR[Human review responsibility queue]
+  U2 --> HR
+  R1 --> HR
+  R2 --> HR
+  R3 --> HR
+  HR --> I[Appeal update event]
   I --> J([appeal_update_pending_human_review])
+  T3 --> OPS[Schema-remediation responsibility queue]
 ```
+- Orchestration responsibility:
+  - `unknown_*` and `*_requires_human_review` must be routed to a human queue;
+  - `invalid_input_no_side_effect` should create a remediation ticket, not silent drop.
 
 ## 12) Quantitative Q&A #1: monthly review-hour reduction
 | Parameter | Value | Unit | Label |
@@ -143,15 +151,24 @@ flowchart TD
 | ManualReviewMinutesWithRouteA | 4.2 | min/call | synthetic |
 - Formula:
   - `SavedHours = CallsPerMonth * (Baseline - RouteA) / 60`
+- Result:
+  - `SavedHours = 1,610 hours/month`
 
-## 13) Quantitative Q&A #2: critical-miss budget
+## 13) Quantitative Q&A #2: critical-item coverage constraints
 | Parameter | Value | Unit | Label |
 |---|---:|---|---|
 | CriticalClauseRecallTarget | 0.985 | ratio | synthetic |
 | AllowedCriticalMissPerMonth | 35 | misses/month | synthetic |
 | CallsPerMonth | 42,000 | calls/month | synthetic |
+| CriticalPositiveCallsPerMonth | 2,400 | calls/month (critical-positive denominator) | synthetic |
 - Formula:
   - `MaxCriticalMissRate = AllowedCriticalMissPerMonth / CallsPerMonth`
+  - `RecallMissBudgetByPositiveCalls = CriticalPositiveCallsPerMonth * (1 - CriticalClauseRecallTarget)`
+- Result and interpretation:
+  - `MaxCriticalMissRate = 35 / 42,000 = 0.000833...` (global miss-cap denominator);
+  - `RecallMissBudgetByPositiveCalls = 2,400 * (1 - 0.985) = 36` (critical-positive denominator);
+  - these are independent thresholds; satisfying both at once requires  
+    `Recall >= 1 - 35 / 2,400 = 0.985416666...`, so `98.5%` alone does not satisfy the 35-cap simultaneously.
 
 ## 14) Quantitative Q&A #3: unknown-case staffing
 | Parameter | Value | Unit | Label |
@@ -163,6 +180,9 @@ flowchart TD
 - Formula:
   - `UnknownCases = CallsPerMonth * UnknownRate`
   - `RequiredAnalysts = ceil(UnknownCases / AnalystCasesPerHour / MonthlyWorkHoursPerAnalyst)`
+- Result:
+  - `UnknownCases = 3,360 cases/month`
+  - `RequiredAnalysts = 5 analysts`
 
 ## 15) Quantitative Q&A #4: appeal handling capacity
 | Parameter | Value | Unit | Label |
@@ -172,6 +192,8 @@ flowchart TD
 | AppealHandleMinutes | 11 | min/case | synthetic |
 - Formula:
   - `AppealHours = UnknownCases * AppealRate * AppealHandleMinutes / 60`
+- Result:
+  - `AppealHours = 73.92 hours/month`
 
 ## 16) Quantitative Q&A #5: evidence recheck workload
 | Parameter | Value | Unit | Label |
@@ -181,6 +203,8 @@ flowchart TD
 | RecheckMinutes | 9 | min/case | synthetic |
 - Formula:
   - `EvidenceRecheckHours = CallsPerMonth * EvidenceMismatchRate * RecheckMinutes / 60`
+- Result:
+  - `EvidenceRecheckHours = 94.5 hours/month`
 
 ## 17) Three-year TCO planning placeholders
 | Line item (independent synthetic placeholder) | Route A | Route B | Route C | Route D |
@@ -706,6 +730,7 @@ if __name__ == "__main__":
     max_critical_miss_rate = Decimal("35") / calls
     critical_positive_calls = Decimal("2400")
     recall_miss_budget_positive = critical_positive_calls * (Decimal("1") - Decimal("0.985"))
+    required_recall_for_35_cap = Decimal("1") - (Decimal("35") / critical_positive_calls)
     unknown_cases = calls * Decimal("0.08")
     required_analysts = (unknown_cases / Decimal("5.5") / Decimal("132")).to_integral_value(rounding=ROUND_CEILING)
     appeal_hours = unknown_cases * Decimal("0.12") * Decimal("11") / Decimal("60")
@@ -714,6 +739,8 @@ if __name__ == "__main__":
     assert saved_hours == Decimal("1610")
     assert str(max_critical_miss_rate).startswith("0.000833")
     assert recall_miss_budget_positive == Decimal("36.000")
+    assert required_recall_for_35_cap == Decimal("0.9854166666666666666666666667")
+    assert required_recall_for_35_cap > Decimal("0.985")
     assert unknown_cases == Decimal("3360")
     assert int(required_analysts) == 5
     assert appeal_hours == Decimal("73.92")
@@ -724,7 +751,7 @@ if __name__ == "__main__":
 ```python
 from dataclasses import dataclass
 import json
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 from typing import Literal
 
 @dataclass(frozen=True)
@@ -748,10 +775,17 @@ def _stable_id(parts: list[str], label: str) -> str:
         raise ValueError(f"{label}_too_long")
     return value
 
-def build_review_message(task: QAReviewTask, message_factory: MessageFactory | None = None) -> Any:
-    factory = message_factory or bind_servicebus_message()
+def build_review_message(
+    task: QAReviewTask,
+    message_factory: MessageFactory | None = None,
+    binder: Callable[[], MessageFactory] | None = None,
+) -> Any:
     message_id = _stable_id([task.tenant_id, task.case_id, task.event_id, task.phase, "qa-v2"], "message_id")
     session_id = _stable_id([task.tenant_id, task.case_id], "session_id")
+    factory = message_factory
+    if factory is None:
+        resolve_binder = binder or bind_servicebus_message
+        factory = resolve_binder()
     return factory(
         body=task.payload_json,
         message_id=message_id,
@@ -761,76 +795,100 @@ def build_review_message(task: QAReviewTask, message_factory: MessageFactory | N
 
 if __name__ == "__main__":
     factory_calls: list[dict[str, Any]] = []
-    bind_calls = {"count": 0}
+    default_bind_calls = {"count": 0}
+    default_factory_calls: list[dict[str, Any]] = []
 
     def fake_factory(**kwargs: Any) -> dict[str, Any]:
         factory_calls.append(kwargs)
         return kwargs
 
     task_a = QAReviewTask("tenant-a", "case-1", "evt-1", "initial", '{"tenant":"a"}')
+    task_a_appeal = QAReviewTask("tenant-a", "case-1", "evt-1", "appeal", '{"tenant":"a"}')
     task_b = QAReviewTask("tenant-b", "case-1", "evt-1", "initial", '{"tenant":"b"}')
     msg_a1 = build_review_message(task_a, fake_factory)
     msg_a2 = build_review_message(task_a, fake_factory)
+    msg_a_appeal = build_review_message(task_a_appeal, fake_factory)
     msg_b = build_review_message(task_b, fake_factory)
 
     assert msg_a1["message_id"] == msg_a2["message_id"]  # stable for same task
+    assert msg_a1["message_id"] != msg_a_appeal["message_id"]  # same event, different phase must diverge
     assert msg_a1["message_id"] != msg_b["message_id"]   # tenant isolation
     assert msg_a1["body"] == task_a.payload_json         # body unchanged
-    assert len(factory_calls) == 3
+    assert len(factory_calls) == 4
 
-    import builtins
-    real_import = builtins.__import__
+    def default_factory(**kwargs: Any) -> dict[str, Any]:
+        default_factory_calls.append(kwargs)
+        return kwargs
 
-    def import_stub(name: str, globals: dict[str, Any] | None = None, locals: dict[str, Any] | None = None, fromlist: tuple[str, ...] = (), level: int = 0):
-        if name == "azure.servicebus":
-            class DummyServiceBusMessage:
-                def __init__(self, **kwargs: Any) -> None:
-                    self.kwargs = kwargs
-            module = type("M", (), {"ServiceBusMessage": DummyServiceBusMessage})
-            return module
-        return real_import(name, globals, locals, fromlist, level)
+    def binder_spy() -> MessageFactory:
+        default_bind_calls["count"] += 1
+        return default_factory
 
-    def tracked_binder() -> MessageFactory:
-        bind_calls["count"] += 1
-        return bind_servicebus_message()
+    ok_default_task = QAReviewTask("tenant-a", "case-2", "evt-2", "appeal", '{"ok":1}')
+    default_msg = build_review_message(ok_default_task, binder=binder_spy)
+    assert default_bind_calls["count"] == 1
+    assert len(default_factory_calls) == 1
+    assert default_msg["body"] == ok_default_task.payload_json
 
+    def case_for_session_len(target: int) -> str:
+        n = 1
+        while True:
+            candidate = "c" * n
+            size = len(json.dumps(["t", candidate], ensure_ascii=True, separators=(",", ":")))
+            if size == target:
+                return candidate
+            if size > target:
+                raise AssertionError("unreachable session length target")
+            n += 1
+
+    def case_for_message_len(target: int, phase: str = "initial") -> str:
+        n = 1
+        while True:
+            candidate = "m" * n
+            size = len(json.dumps(["t", candidate, "e", phase, "qa-v2"], ensure_ascii=True, separators=(",", ":")))
+            if size == target:
+                return candidate
+            if size > target:
+                raise AssertionError("unreachable message length target")
+            n += 1
+
+    case_session_128 = case_for_session_len(128)
+    case_session_129 = case_for_session_len(129)
+    assert len(_stable_id(["t", case_session_128], "session_id")) == 128
     try:
-        builtins.__import__ = import_stub
-        ok_task = QAReviewTask("tenant-a", "case-2", "evt-2", "appeal", '{"ok":1}')
-        ok_message = build_review_message(ok_task, tracked_binder())
-        assert hasattr(ok_message, "kwargs")
-        assert bind_calls["count"] == 1
+        _stable_id(["t", case_session_129], "session_id")
+        raise AssertionError("expected session_id too long")
+    except ValueError as ex:
+        assert str(ex) == "session_id_too_long"
 
-        def case_for_session_len(target: int) -> str:
-            n = 1
-            while True:
-                candidate = "c" * n
-                size = len(json.dumps(["t", candidate], ensure_ascii=True, separators=(",", ":")))
-                if size == target:
-                    return candidate
-                if size > target:
-                    raise AssertionError("unreachable session length target")
-                n += 1
+    case_message_128 = case_for_message_len(128)
+    case_message_129 = case_for_message_len(129)
+    assert len(_stable_id(["t", case_message_128, "e", "initial", "qa-v2"], "message_id")) == 128
+    try:
+        _stable_id(["t", case_message_129, "e", "initial", "qa-v2"], "message_id")
+        raise AssertionError("expected message_id too long")
+    except ValueError as ex:
+        assert str(ex) == "message_id_too_long"
 
-        case_128 = case_for_session_len(128)
-        case_129 = case_for_session_len(129)
-        assert len(_stable_id(["t", case_128], "session_id")) == 128
-        try:
-            _stable_id(["t", case_129], "session_id")
-            raise AssertionError("expected session_id too long")
-        except ValueError as ex:
-            assert str(ex) == "session_id_too_long"
+    before_bind = default_bind_calls["count"]
+    before_default_factory = len(default_factory_calls)
+    try:
+        too_long_default_task = QAReviewTask("t", case_message_129, "e", "initial", '{"bad":1}')
+        build_review_message(too_long_default_task, binder=binder_spy)
+        raise AssertionError("expected message_id too long")
+    except ValueError as ex:
+        assert str(ex) == "message_id_too_long"
+    assert default_bind_calls["count"] == before_bind  # no default binder call on invalid ids
+    assert len(default_factory_calls) == before_default_factory  # no default factory dispatch
 
-        before_fail_calls = len(factory_calls)
-        try:
-            too_long_task = QAReviewTask("tenant-a", case_129, "evt-3", "appeal", '{"bad":1}')
-            build_review_message(too_long_task, fake_factory)
-            raise AssertionError("expected id too long")
-        except ValueError as ex:
-            assert str(ex) in {"message_id_too_long", "session_id_too_long"}
-        assert len(factory_calls) == before_fail_calls  # no dispatch on invalid ids
-    finally:
-        builtins.__import__ = real_import
+    before_fail_calls = len(factory_calls)
+    try:
+        too_long_task = QAReviewTask("tenant-a", case_message_129, "evt-3", "appeal", '{"bad":1}')
+        build_review_message(too_long_task, fake_factory)
+        raise AssertionError("expected id too long")
+    except ValueError as ex:
+        assert str(ex) in {"message_id_too_long", "session_id_too_long"}
+    assert len(factory_calls) == before_fail_calls  # no explicit-factory dispatch on invalid ids
 ```
 - Note:
   - mock checks only packaging contracts, not real SDK interoperability;
@@ -852,5 +910,10 @@ if __name__ == "__main__":
   - Observe.AI: `https://www.observe.ai/`
   - Cresta: `https://cresta.com/`
 
-## 26) Final recommendation
-- For enterprise post-call compliance QA with appealable evidence trails, Route A is the safest default because it separates candidate detection from authoritative judgment, enforces version-bound evidence, and keeps unknown/critical decisions in explicit human-review gates.
+## 26) Conclusion
+- This topic is **post-call compliance QA with evidence-backed review and appeal orchestration**, which is distinct from real-time coaching, acoustic-noise benchmarking, or archive retrieval.
+- Route recommendations should remain conditional:
+  1. Route A when you need version-bound evidence, explicit unknown/critical human gates, and appeal state progression;
+  2. Route B only after RFI closes feature and pricing unknowns;
+  3. Route C when you can sustain long-term in-house platform and governance ownership.
+- Do not rank unknown vendor capabilities as established facts. Keep unknowns explicit and route unresolved cases to human governance, not model-only terminal decisions.
