@@ -271,7 +271,7 @@ class StopReceipt:
     delivery_event_id: str
     stopped: bool
     observed_at_utc: datetime
-    received_at_utc: datetime
+    received_at_utc: datetime  # payload field, not trusted ingress truth
     source: str
 
 
@@ -283,7 +283,7 @@ class QuarantineReceipt:
     delivery_event_id: str
     enforced: bool
     observed_at_utc: datetime
-    received_at_utc: datetime
+    received_at_utc: datetime  # payload field, not trusted ingress truth
     method: str
     scope: str
     evidence_source: str
@@ -306,7 +306,9 @@ class TimeoutQuarantineEngine:
         self.policies: Dict[AttemptKey, AttemptPolicy] = {}
         self.intents: Dict[AttemptKey, CancelIntent] = {}
         self.stop_receipts: Dict[AttemptKey, StopReceipt] = {}
+        self.stop_trusted_ingress_at_utc: Dict[AttemptKey, datetime] = {}
         self.quarantine_receipts: Dict[AttemptKey, QuarantineReceipt] = {}
+        self.quarantine_evidence_seen: Dict[AttemptKey, Set[str]] = {}
         self.delivery_records: Dict[Tuple[AttemptKey, str, str], Tuple[int, Tuple[object, ...]]] = {}
         self.blockers: Dict[AttemptKey, Set[str]] = {}
         self.timeout_markers: Dict[AttemptKey, Tuple[int, str]] = {}
@@ -351,22 +353,21 @@ class TimeoutQuarantineEngine:
     def _timeout_epoch(intent: CancelIntent) -> Tuple[int, str]:
         return (intent.revision_seq, intent.deadline_utc.isoformat())
 
-    @staticmethod
-    def _is_timely_stop(intent: CancelIntent, stop: Optional[StopReceipt]) -> bool:
-        return bool(
-            stop is not None
-            and stop.stopped
-            and stop.observed_at_utc <= intent.deadline_utc
-            and stop.received_at_utc <= intent.deadline_utc
-        )
+    def _is_timely_stop(self, intent: CancelIntent, stop: Optional[StopReceipt]) -> bool:
+        if stop is None or not stop.stopped:
+            return False
+        ingress = self.stop_trusted_ingress_at_utc.get(intent.key)
+        if ingress is None:
+            return False
+        return stop.observed_at_utc <= intent.deadline_utc and ingress <= intent.deadline_utc
 
-    @staticmethod
-    def _is_late_stop(intent: CancelIntent, stop: Optional[StopReceipt]) -> bool:
-        return bool(
-            stop is not None
-            and stop.stopped
-            and (stop.observed_at_utc > intent.deadline_utc or stop.received_at_utc > intent.deadline_utc)
-        )
+    def _is_late_stop(self, intent: CancelIntent, stop: Optional[StopReceipt]) -> bool:
+        if stop is None or not stop.stopped:
+            return False
+        ingress = self.stop_trusted_ingress_at_utc.get(intent.key)
+        if ingress is None:
+            return True
+        return stop.observed_at_utc > intent.deadline_utc or ingress > intent.deadline_utc
 
     def _ensure_timeout_marker(self, key: AttemptKey, intent: CancelIntent, tag: str) -> None:
         marker = self._timeout_epoch(intent)
@@ -381,6 +382,10 @@ class TimeoutQuarantineEngine:
             return
         self.late_stop_markers[key] = marker
         self.state_log.append((key, "late_stop_recorded_after_timeout"))
+
+    def _quarantine_evidence_complete(self, key: AttemptKey, policy: AttemptPolicy) -> bool:
+        seen = self.quarantine_evidence_seen.get(key, set())
+        return set(policy.required_quarantine_evidence_sources).issubset(seen)
 
     def register_policy(self, policy: AttemptPolicy) -> str:
         if self._validate_key(policy.key):
@@ -448,8 +453,8 @@ class TimeoutQuarantineEngine:
             self._mark_blocker(intent.key, "cancel_identity_conflict")
             return "cancel_identity_conflict_requires_human_review"
 
-        if intent.key in self.timeout_markers:
-            self._mark_blocker(intent.key, "deadline_update_after_timeout")
+        if self._trusted_now_utc() >= known.deadline_utc and not self._is_timely_stop(known, self.stop_receipts.get(intent.key)):
+            self._ensure_timeout_marker(intent.key, known, "timeout_deadline_reached_catchup_before_revision_update")
             return "deadline_update_after_timeout_requires_human_review"
 
         if intent.deadline_utc != known.deadline_utc:
@@ -461,7 +466,9 @@ class TimeoutQuarantineEngine:
 
         self.intents[intent.key] = intent
         self.stop_receipts.pop(intent.key, None)
+        self.stop_trusted_ingress_at_utc.pop(intent.key, None)
         self.quarantine_receipts.pop(intent.key, None)
+        self.quarantine_evidence_seen.pop(intent.key, None)
         for d in [k for k in self.delivery_records if k[0] == intent.key]:
             self.delivery_records.pop(d, None)
         self.state_log.append((intent.key, "cancel_revision_advanced"))
@@ -493,21 +500,21 @@ class TimeoutQuarantineEngine:
         self,
         key: AttemptKey,
         observed_at_utc: datetime,
-        received_at_utc: datetime,
+        trusted_ingress_at_utc: datetime,
         intent: CancelIntent,
         policy: AttemptPolicy,
     ) -> Optional[str]:
         trusted_now = self._trusted_now_utc()
-        if received_at_utc > trusted_now:
-            self._mark_blocker(key, "receipt_time_not_arrived")
+        if trusted_ingress_at_utc > trusted_now:
+            self._mark_blocker(key, "trusted_ingress_time_not_arrived")
             return "receipt_time_not_arrived_requires_human_review"
-        if observed_at_utc > received_at_utc:
-            self._mark_blocker(key, "receipt_observed_after_received")
+        if observed_at_utc > trusted_ingress_at_utc:
+            self._mark_blocker(key, "receipt_observed_after_trusted_ingress")
             return "receipt_time_order_invalid_requires_human_review"
         if (
             observed_at_utc < intent.requested_at_utc - timedelta(seconds=policy.max_past_skew_seconds)
             or observed_at_utc > intent.requested_at_utc + timedelta(seconds=policy.max_receipt_age_seconds)
-            or received_at_utc > intent.requested_at_utc + timedelta(seconds=policy.max_receipt_age_seconds)
+            or trusted_ingress_at_utc > intent.requested_at_utc + timedelta(seconds=policy.max_receipt_age_seconds)
         ):
             self._mark_blocker(key, "receipt_time_out_of_policy_window")
             return "receipt_time_out_of_policy_window_requires_human_review"
@@ -531,7 +538,13 @@ class TimeoutQuarantineEngine:
         self._mark_blocker(key, f"{phase}_delivery_identity_conflict")
         return "delivery_identity_conflict_requires_human_review"
 
-    def submit_stop(self, receipt: StopReceipt) -> str:
+    def submit_stop(
+        self,
+        receipt: StopReceipt,
+        *,
+        trusted_ingress_at_utc: Optional[datetime] = None,
+        trusted_adapter_id: str = "engine",
+    ) -> str:
         if self._validate_key(receipt.key):
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(receipt.cancel_request_id):
@@ -546,6 +559,12 @@ class TimeoutQuarantineEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(receipt.source):
             return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(trusted_adapter_id):
+            return "invalid_input_rejected_no_side_effect"
+        if trusted_ingress_at_utc is None:
+            trusted_ingress_at_utc = self._trusted_now_utc()
+        if not self._valid_aware_datetime(trusted_ingress_at_utc):
+            return "invalid_input_rejected_no_side_effect"
 
         err, intent, policy = self._check_intent_binding(
             receipt.key,
@@ -556,7 +575,7 @@ class TimeoutQuarantineEngine:
         if err:
             return err
         assert intent is not None and policy is not None
-        t_err = self._check_time_window(receipt.key, receipt.observed_at_utc, receipt.received_at_utc, intent, policy)
+        t_err = self._check_time_window(receipt.key, receipt.observed_at_utc, trusted_ingress_at_utc, intent, policy)
         if t_err:
             return t_err
         if receipt.source not in policy.allowed_stop_sources:
@@ -567,7 +586,14 @@ class TimeoutQuarantineEngine:
             "stop",
             receipt.delivery_event_id,
             receipt.revision_seq,
-            (receipt.stopped, receipt.observed_at_utc.isoformat(), receipt.received_at_utc.isoformat(), receipt.source),
+            (
+                receipt.stopped,
+                receipt.observed_at_utc.isoformat(),
+                receipt.received_at_utc.isoformat(),
+                trusted_ingress_at_utc.isoformat(),
+                trusted_adapter_id,
+                receipt.source,
+            ),
         )
         if d_err:
             return d_err
@@ -576,10 +602,17 @@ class TimeoutQuarantineEngine:
             return "stop_not_confirmed_requires_human_review"
 
         self.stop_receipts[receipt.key] = receipt
+        self.stop_trusted_ingress_at_utc[receipt.key] = trusted_ingress_at_utc
         self.state_log.append((receipt.key, "stop_receipt_recorded"))
         return "stop_receipt_recorded"
 
-    def submit_quarantine(self, receipt: QuarantineReceipt) -> str:
+    def submit_quarantine(
+        self,
+        receipt: QuarantineReceipt,
+        *,
+        trusted_ingress_at_utc: Optional[datetime] = None,
+        trusted_adapter_id: str = "engine",
+    ) -> str:
         if self._validate_key(receipt.key):
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(receipt.cancel_request_id):
@@ -598,6 +631,12 @@ class TimeoutQuarantineEngine:
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(receipt.evidence_source):
             return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(trusted_adapter_id):
+            return "invalid_input_rejected_no_side_effect"
+        if trusted_ingress_at_utc is None:
+            trusted_ingress_at_utc = self._trusted_now_utc()
+        if not self._valid_aware_datetime(trusted_ingress_at_utc):
+            return "invalid_input_rejected_no_side_effect"
 
         err, intent, policy = self._check_intent_binding(
             receipt.key,
@@ -608,7 +647,7 @@ class TimeoutQuarantineEngine:
         if err:
             return err
         assert intent is not None and policy is not None
-        t_err = self._check_time_window(receipt.key, receipt.observed_at_utc, receipt.received_at_utc, intent, policy)
+        t_err = self._check_time_window(receipt.key, receipt.observed_at_utc, trusted_ingress_at_utc, intent, policy)
         if t_err:
             return t_err
         d_err = self._check_delivery_conflict(
@@ -616,7 +655,16 @@ class TimeoutQuarantineEngine:
             "quarantine",
             receipt.delivery_event_id,
             receipt.revision_seq,
-            (receipt.enforced, receipt.method, receipt.scope, receipt.evidence_source, receipt.observed_at_utc.isoformat(), receipt.received_at_utc.isoformat()),
+            (
+                receipt.enforced,
+                receipt.method,
+                receipt.scope,
+                receipt.evidence_source,
+                receipt.observed_at_utc.isoformat(),
+                receipt.received_at_utc.isoformat(),
+                trusted_ingress_at_utc.isoformat(),
+                trusted_adapter_id,
+            ),
         )
         if d_err:
             return d_err
@@ -632,16 +680,27 @@ class TimeoutQuarantineEngine:
         if not receipt.enforced:
             self._mark_blocker(receipt.key, "quarantine_negative")
             return "quarantine_enforcement_missing_requires_human_review"
+
         self.quarantine_receipts[receipt.key] = receipt
-        self.state_log.append((receipt.key, "quarantine_receipt_recorded"))
+        seen = self.quarantine_evidence_seen.setdefault(receipt.key, set())
+        seen.add(receipt.evidence_source)
+        self.state_log.append((receipt.key, f"quarantine_receipt_recorded:{receipt.evidence_source}"))
+        if not self._quarantine_evidence_complete(receipt.key, policy):
+            return "quarantine_evidence_incomplete_requires_human_review"
         return "quarantine_receipt_recorded"
 
     def evaluate_timeout(self, key: AttemptKey) -> str:
         if self._validate_key(key):
             return "invalid_input_rejected_no_side_effect"
+        if self.blockers.get(key):
+            return "manual_review_required_before_closure"
         intent = self.intents.get(key)
         if intent is None:
             return "timeout_escalated_pending_human_review"
+        policy = self.policies.get(key)
+        if policy is None:
+            self._mark_blocker(key, "trusted_policy_missing")
+            return "manual_review_required_before_closure"
         stop = self.stop_receipts.get(key)
         quarantine = self.quarantine_receipts.get(key)
 
@@ -654,8 +713,7 @@ class TimeoutQuarantineEngine:
 
         self._ensure_timeout_marker(key, intent, "timeout_deadline_reached")
 
-        if quarantine is None or not quarantine.enforced:
-            self._mark_blocker(key, "quarantine_missing_after_timeout")
+        if quarantine is None or not quarantine.enforced or not self._quarantine_evidence_complete(key, policy):
             return "quarantine_enforcement_missing_requires_human_review"
         if stop is None or not stop.stopped:
             return "timeout_escalated_pending_human_review"
@@ -673,6 +731,11 @@ class TimeoutQuarantineEngine:
         intent = self.intents.get(key)
         if intent is None:
             return "timeout_escalated_pending_human_review"
+        policy = self.policies.get(key)
+        if policy is None:
+            self._mark_blocker(key, "trusted_policy_missing")
+            return "manual_review_required_before_closure"
+
         stop = self.stop_receipts.get(key)
         quarantine = self.quarantine_receipts.get(key)
 
@@ -680,11 +743,10 @@ class TimeoutQuarantineEngine:
             return "handoff_to_r650_closure_required"
 
         now_utc = self._trusted_now_utc()
-        timeout_reached = now_utc >= intent.deadline_utc or (stop is not None and stop.received_at_utc >= intent.deadline_utc)
+        timeout_reached = now_utc >= intent.deadline_utc or self._is_late_stop(intent, stop)
         if timeout_reached:
             self._ensure_timeout_marker(key, intent, "timeout_deadline_reached_catchup")
-            if quarantine is None or not quarantine.enforced:
-                self._mark_blocker(key, "quarantine_missing_after_timeout")
+            if quarantine is None or not quarantine.enforced or not self._quarantine_evidence_complete(key, policy):
                 return "quarantine_enforcement_missing_requires_human_review"
             if stop is None or not stop.stopped:
                 return "timeout_escalated_pending_human_review"
@@ -706,16 +768,17 @@ if __name__ == "__main__":
     key_a1 = AttemptKey("tenant-a", "run-200", "attempt-1", "uid-aaa")
     key_a2 = AttemptKey("tenant-a", "run-200", "attempt-2", "uid-bbb")
     key_a3 = AttemptKey("tenant-b", "run-300", "attempt-9", "uid-ccc")
-    key_a4 = AttemptKey("tenant-c", "run-400", "attempt-6", "uid-ddd")
+    key_a4 = AttemptKey("tenant-d", "run-500", "attempt-4", "uid-eee")
+    key_a5 = AttemptKey("tenant-c", "run-400", "attempt-6", "uid-ddd")
 
     assert engine.register_policy(
         AttemptPolicy(
             key=key_a1,
             max_receipt_age_seconds=3600,
             max_past_skew_seconds=0,
-            allowed_stop_sources=("runtime_probe", "runtime_observer"),
-            allowed_quarantine_methods=("network_policy_enforced", "sandbox_access_revoked", "credential_scope_revoked"),
-            required_quarantine_evidence_sources=("network_observer", "adapter_event"),
+            allowed_stop_sources=("runtime_probe",),
+            allowed_quarantine_methods=("network_policy_enforced",),
+            required_quarantine_evidence_sources=("network_observer",),
             required_quarantine_scope="tenant-a/run-200/attempt-1/uid-aaa",
         )
     ) == "policy_registered"
@@ -726,7 +789,7 @@ if __name__ == "__main__":
             max_past_skew_seconds=0,
             allowed_stop_sources=("runtime_probe",),
             allowed_quarantine_methods=("network_policy_enforced",),
-            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_evidence_sources=("network_observer", "tool_observer"),
             required_quarantine_scope="tenant-a/run-200/attempt-2/uid-bbb",
         )
     ) == "policy_registered"
@@ -749,6 +812,17 @@ if __name__ == "__main__":
             allowed_stop_sources=("runtime_probe",),
             allowed_quarantine_methods=("network_policy_enforced",),
             required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_scope="tenant-d/run-500/attempt-4/uid-eee",
+        )
+    ) == "policy_registered"
+    assert engine.register_policy(
+        AttemptPolicy(
+            key=key_a5,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            allowed_stop_sources=("runtime_probe",),
+            allowed_quarantine_methods=("network_policy_enforced",),
+            required_quarantine_evidence_sources=("network_observer",),
             required_quarantine_scope="tenant-c/run-400/attempt-6/uid-ddd",
         )
     ) == "policy_registered"
@@ -758,56 +832,68 @@ if __name__ == "__main__":
     assert engine.submit_intent(bad_intent) == "invalid_input_rejected_no_side_effect"
     assert len(engine.state_log) == bad_before
 
-    # A1: early stop remains handoff even if timeout evaluation is called late.
+    # A1: payload-reported received_at cannot forge timely stop; trusted ingress timestamp controls.
     intent_a1 = CancelIntent(key_a1, "cancel-1", 1, now, now + timedelta(minutes=5))
     assert engine.submit_intent(intent_a1) == "cancel_requested_recorded"
-    early_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-a1", True, now + timedelta(minutes=1), now + timedelta(minutes=1), "runtime_probe")
-    assert engine.submit_stop(early_stop) == "stop_receipt_recorded"
-    clock_now["value"] = now + timedelta(minutes=10)
-    assert engine.evaluate_timeout(key_a1) == "handoff_to_r650_closure_required"
-    assert engine.finalize(key_a1) == "handoff_to_r650_closure_required"
-    assert key_a1 not in engine.timeout_markers
+    spoofed_early_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-a1", True, now + timedelta(minutes=1), now + timedelta(minutes=1), "runtime_probe")
+    assert engine.submit_stop(spoofed_early_stop) == "stop_receipt_recorded"
+    assert engine.evaluate_timeout(key_a1) == "quarantine_enforcement_missing_requires_human_review"
+    assert key_a1 in engine.timeout_markers
 
-    intent_a1_rev2 = CancelIntent(key_a1, "cancel-1", 2, now + timedelta(minutes=2), now + timedelta(minutes=30))
-    assert engine.submit_intent(intent_a1_rev2) == "deadline_update_requires_human_review"
-
-    # A2: timeout checkpoint preserved even when finalize is called before evaluate_timeout.
+    # A2: catch-up before revision update + required evidence-set aggregation.
     intent_a2 = CancelIntent(key_a2, "cancel-2", 1, now, now + timedelta(minutes=5))
     assert engine.submit_intent(intent_a2) == "cancel_requested_recorded"
-
     stop_a2 = StopReceipt(key_a2, "cancel-2", 1, "delivery-stop-a2", True, now + timedelta(minutes=6), now + timedelta(minutes=6), "runtime_probe")
     assert engine.submit_stop(stop_a2) == "stop_receipt_recorded"
-    q_a2 = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "network_observer")
-    assert engine.submit_quarantine(q_a2) == "quarantine_receipt_recorded"
-
+    q_a2_network = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-network", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "network_observer")
+    assert engine.submit_quarantine(q_a2_network) == "quarantine_evidence_incomplete_requires_human_review"
+    assert engine.finalize(key_a2) == "quarantine_enforcement_missing_requires_human_review"
+    q_a2_tool = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-tool", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "tool_observer")
+    assert engine.submit_quarantine(q_a2_tool) == "quarantine_receipt_recorded"
     assert engine.finalize(key_a2) == "handoff_to_r650_closure_required"
-    assert engine.timeout_markers[key_a2] == (1, intent_a2.deadline_utc.isoformat())
     assert engine.evaluate_timeout(key_a2) == "handoff_to_r650_closure_required"
-
     timeout_events_a2 = [e for k, e in engine.state_log if k == key_a2 and e.startswith("timeout_deadline_reached")]
     assert len(timeout_events_a2) == 1
-
-    intent_a2_rev2 = CancelIntent(key_a2, "cancel-2", 2, now + timedelta(minutes=8), now + timedelta(minutes=30))
+    intent_a2_rev2 = CancelIntent(
+        key_a2,
+        "cancel-2",
+        2,
+        now + timedelta(minutes=8),
+        now + timedelta(minutes=30),
+        deadline_update_reason="extend",
+        deadline_update_authorized_by="operator",
+    )
     assert engine.submit_intent(intent_a2_rev2) == "deadline_update_after_timeout_requires_human_review"
 
-    # A3: quarantine policy checks require trusted source and exact scope binding.
+    # A3: evaluate/finalize consistency under persistent blockers.
     intent_a3 = CancelIntent(key_a3, "cancel-3", 1, now, now + timedelta(minutes=5))
     assert engine.submit_intent(intent_a3) == "cancel_requested_recorded"
-    bad_source_stop = StopReceipt(key_a3, "cancel-3", 1, "delivery-stop-badsrc", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "banana")
-    assert engine.submit_stop(bad_source_stop) == "stop_source_untrusted_requires_human_review"
-    bad_scope_q = QuarantineReceipt(key_a3, "cancel-3", 1, "delivery-q-badscope", True, now + timedelta(minutes=3), now + timedelta(minutes=3), "network_policy_enforced", "UNRELATED-TENANT", "network_observer")
-    assert engine.submit_quarantine(bad_scope_q) == "quarantine_policy_mismatch_requires_human_review"
-    bad_source_q = QuarantineReceipt(key_a3, "cancel-3", 1, "delivery-q-badsource", True, now + timedelta(minutes=3), now + timedelta(minutes=3), "network_policy_enforced", "tenant-b/run-300/attempt-9/uid-ccc", "untrusted-self-report")
-    assert engine.submit_quarantine(bad_source_q) == "quarantine_policy_mismatch_requires_human_review"
+    negative_stop = StopReceipt(key_a3, "cancel-3", 1, "delivery-stop-a3-neg", False, now + timedelta(minutes=2), now + timedelta(minutes=2), "runtime_probe")
+    assert engine.submit_stop(negative_stop) == "stop_not_confirmed_requires_human_review"
+    positive_stop = StopReceipt(key_a3, "cancel-3", 1, "delivery-stop-a3-pos", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "runtime_probe")
+    assert engine.submit_stop(positive_stop) == "stop_receipt_recorded"
+    q_a3 = QuarantineReceipt(key_a3, "cancel-3", 1, "delivery-q-a3", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "network_policy_enforced", "tenant-b/run-300/attempt-9/uid-ccc", "network_observer")
+    assert engine.submit_quarantine(q_a3) == "quarantine_receipt_recorded"
+    assert engine.evaluate_timeout(key_a3) == "manual_review_required_before_closure"
+    assert engine.finalize(key_a3) == "manual_review_required_before_closure"
 
-    # A4: repeated timeout ticks are idempotent and do not duplicate blocker transitions.
+    # A4: source/scope policy mismatch.
     intent_a4 = CancelIntent(key_a4, "cancel-4", 1, now, now + timedelta(minutes=5))
     assert engine.submit_intent(intent_a4) == "cancel_requested_recorded"
-    assert engine.evaluate_timeout(key_a4) == "quarantine_enforcement_missing_requires_human_review"
-    assert engine.evaluate_timeout(key_a4) == "quarantine_enforcement_missing_requires_human_review"
+    bad_source_stop = StopReceipt(key_a4, "cancel-4", 1, "delivery-stop-a4-badsrc", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "banana")
+    assert engine.submit_stop(bad_source_stop) == "stop_source_untrusted_requires_human_review"
+    bad_scope_q = QuarantineReceipt(key_a4, "cancel-4", 1, "delivery-q-a4-badscope", True, now + timedelta(minutes=3), now + timedelta(minutes=3), "network_policy_enforced", "UNRELATED-TENANT", "network_observer")
+    assert engine.submit_quarantine(bad_scope_q) == "quarantine_policy_mismatch_requires_human_review"
+    bad_source_q = QuarantineReceipt(key_a4, "cancel-4", 1, "delivery-q-a4-badsource", True, now + timedelta(minutes=3), now + timedelta(minutes=3), "network_policy_enforced", "tenant-d/run-500/attempt-4/uid-eee", "untrusted-self-report")
+    assert engine.submit_quarantine(bad_source_q) == "quarantine_policy_mismatch_requires_human_review"
 
-    q_missing_blockers = [e for k, e in engine.state_log if k == key_a4 and e == "blocker:quarantine_missing_after_timeout"]
-    assert len(q_missing_blockers) == 1
+    # A5: repeated timeout ticks are idempotent and do not duplicate transitions.
+    intent_a5 = CancelIntent(key_a5, "cancel-5", 1, now, now + timedelta(minutes=5))
+    assert engine.submit_intent(intent_a5) == "cancel_requested_recorded"
+    assert engine.evaluate_timeout(key_a5) == "quarantine_enforcement_missing_requires_human_review"
+    assert engine.evaluate_timeout(key_a5) == "quarantine_enforcement_missing_requires_human_review"
+    timeout_events_a5 = [e for k, e in engine.state_log if k == key_a5 and e.startswith("timeout_deadline_reached")]
+    assert len(timeout_events_a5) == 1
 
     # synthetic planning assertions
     monthly_cancel_intents = Decimal("6500")
