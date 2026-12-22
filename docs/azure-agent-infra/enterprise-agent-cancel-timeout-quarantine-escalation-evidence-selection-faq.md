@@ -296,7 +296,7 @@ class AttemptPolicy:
     max_past_skew_seconds: int
     allowed_stop_sources: Tuple[str, ...]
     allowed_quarantine_methods: Tuple[str, ...]
-    required_quarantine_evidence_sources: Tuple[str, ...]
+    required_quarantine_evidence_pairs: Tuple[Tuple[str, str], ...]
     required_quarantine_scope: str
 
 
@@ -308,7 +308,7 @@ class TimeoutQuarantineEngine:
         self.stop_receipts: Dict[AttemptKey, StopReceipt] = {}
         self.stop_trusted_ingress_at_utc: Dict[AttemptKey, datetime] = {}
         self.quarantine_receipts: Dict[AttemptKey, QuarantineReceipt] = {}
-        self.quarantine_evidence_seen: Dict[AttemptKey, Set[str]] = {}
+        self.quarantine_evidence_seen: Dict[AttemptKey, Set[Tuple[str, str]]] = {}
         self.delivery_records: Dict[Tuple[AttemptKey, str, str], Tuple[int, Tuple[object, ...]]] = {}
         self.blockers: Dict[AttemptKey, Set[str]] = {}
         self.timeout_markers: Dict[AttemptKey, Tuple[int, str]] = {}
@@ -385,7 +385,7 @@ class TimeoutQuarantineEngine:
 
     def _quarantine_evidence_complete(self, key: AttemptKey, policy: AttemptPolicy) -> bool:
         seen = self.quarantine_evidence_seen.get(key, set())
-        return set(policy.required_quarantine_evidence_sources).issubset(seen)
+        return set(policy.required_quarantine_evidence_pairs).issubset(seen)
 
     def register_policy(self, policy: AttemptPolicy) -> str:
         if self._validate_key(policy.key):
@@ -398,8 +398,12 @@ class TimeoutQuarantineEngine:
             return "invalid_input_rejected_no_side_effect"
         if len(policy.allowed_quarantine_methods) == 0 or any(not self._valid_nonempty_str(m) for m in policy.allowed_quarantine_methods):
             return "invalid_input_rejected_no_side_effect"
-        if len(policy.required_quarantine_evidence_sources) == 0 or any(
-            not self._valid_nonempty_str(s) for s in policy.required_quarantine_evidence_sources
+        if len(policy.required_quarantine_evidence_pairs) == 0 or any(
+            type(p) is not tuple
+            or len(p) != 2
+            or not self._valid_nonempty_str(p[0])
+            or not self._valid_nonempty_str(p[1])
+            for p in policy.required_quarantine_evidence_pairs
         ):
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(policy.required_quarantine_scope):
@@ -590,8 +594,6 @@ class TimeoutQuarantineEngine:
                 receipt.stopped,
                 receipt.observed_at_utc.isoformat(),
                 receipt.received_at_utc.isoformat(),
-                trusted_ingress_at_utc.isoformat(),
-                trusted_adapter_id,
                 receipt.source,
             ),
         )
@@ -662,8 +664,6 @@ class TimeoutQuarantineEngine:
                 receipt.evidence_source,
                 receipt.observed_at_utc.isoformat(),
                 receipt.received_at_utc.isoformat(),
-                trusted_ingress_at_utc.isoformat(),
-                trusted_adapter_id,
             ),
         )
         if d_err:
@@ -674,8 +674,7 @@ class TimeoutQuarantineEngine:
         if receipt.scope != policy.required_quarantine_scope:
             self._mark_blocker(receipt.key, "quarantine_scope_mismatch")
             return "quarantine_policy_mismatch_requires_human_review"
-        if receipt.evidence_source not in policy.required_quarantine_evidence_sources:
-            self._mark_blocker(receipt.key, "quarantine_evidence_source_untrusted")
+        if (receipt.method, receipt.evidence_source) not in set(policy.required_quarantine_evidence_pairs):
             return "quarantine_policy_mismatch_requires_human_review"
         if not receipt.enforced:
             self._mark_blocker(receipt.key, "quarantine_negative")
@@ -683,8 +682,8 @@ class TimeoutQuarantineEngine:
 
         self.quarantine_receipts[receipt.key] = receipt
         seen = self.quarantine_evidence_seen.setdefault(receipt.key, set())
-        seen.add(receipt.evidence_source)
-        self.state_log.append((receipt.key, f"quarantine_receipt_recorded:{receipt.evidence_source}"))
+        seen.add((receipt.method, receipt.evidence_source))
+        self.state_log.append((receipt.key, f"quarantine_receipt_recorded:{receipt.method}:{receipt.evidence_source}"))
         if not self._quarantine_evidence_complete(receipt.key, policy):
             return "quarantine_evidence_incomplete_requires_human_review"
         return "quarantine_receipt_recorded"
@@ -778,7 +777,7 @@ if __name__ == "__main__":
             max_past_skew_seconds=0,
             allowed_stop_sources=("runtime_probe",),
             allowed_quarantine_methods=("network_policy_enforced",),
-            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_evidence_pairs=(("network_policy_enforced", "network_observer"),),
             required_quarantine_scope="tenant-a/run-200/attempt-1/uid-aaa",
         )
     ) == "policy_registered"
@@ -788,8 +787,11 @@ if __name__ == "__main__":
             max_receipt_age_seconds=3600,
             max_past_skew_seconds=0,
             allowed_stop_sources=("runtime_probe",),
-            allowed_quarantine_methods=("network_policy_enforced",),
-            required_quarantine_evidence_sources=("network_observer", "tool_observer"),
+            allowed_quarantine_methods=("network_policy_enforced", "tool_access_revoked"),
+            required_quarantine_evidence_pairs=(
+                ("network_policy_enforced", "network_observer"),
+                ("tool_access_revoked", "tool_observer"),
+            ),
             required_quarantine_scope="tenant-a/run-200/attempt-2/uid-bbb",
         )
     ) == "policy_registered"
@@ -800,7 +802,7 @@ if __name__ == "__main__":
             max_past_skew_seconds=0,
             allowed_stop_sources=("runtime_probe",),
             allowed_quarantine_methods=("network_policy_enforced",),
-            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_evidence_pairs=(("network_policy_enforced", "network_observer"),),
             required_quarantine_scope="tenant-b/run-300/attempt-9/uid-ccc",
         )
     ) == "policy_registered"
@@ -811,7 +813,7 @@ if __name__ == "__main__":
             max_past_skew_seconds=0,
             allowed_stop_sources=("runtime_probe",),
             allowed_quarantine_methods=("network_policy_enforced",),
-            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_evidence_pairs=(("network_policy_enforced", "network_observer"),),
             required_quarantine_scope="tenant-d/run-500/attempt-4/uid-eee",
         )
     ) == "policy_registered"
@@ -822,7 +824,7 @@ if __name__ == "__main__":
             max_past_skew_seconds=0,
             allowed_stop_sources=("runtime_probe",),
             allowed_quarantine_methods=("network_policy_enforced",),
-            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_evidence_pairs=(("network_policy_enforced", "network_observer"),),
             required_quarantine_scope="tenant-c/run-400/attempt-6/uid-ddd",
         )
     ) == "policy_registered"
@@ -837,6 +839,9 @@ if __name__ == "__main__":
     assert engine.submit_intent(intent_a1) == "cancel_requested_recorded"
     spoofed_early_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-a1", True, now + timedelta(minutes=1), now + timedelta(minutes=1), "runtime_probe")
     assert engine.submit_stop(spoofed_early_stop) == "stop_receipt_recorded"
+    clock_now["value"] = now + timedelta(minutes=12)
+    assert engine.submit_stop(spoofed_early_stop) == "duplicate_stop_delivery_replay_ignored"
+    clock_now["value"] = now + timedelta(minutes=10)
     assert engine.evaluate_timeout(key_a1) == "quarantine_enforcement_missing_requires_human_review"
     assert key_a1 in engine.timeout_markers
 
@@ -847,8 +852,13 @@ if __name__ == "__main__":
     assert engine.submit_stop(stop_a2) == "stop_receipt_recorded"
     q_a2_network = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-network", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "network_observer")
     assert engine.submit_quarantine(q_a2_network) == "quarantine_evidence_incomplete_requires_human_review"
+    clock_now["value"] = now + timedelta(minutes=11)
+    assert engine.submit_quarantine(q_a2_network) == "duplicate_quarantine_delivery_replay_ignored"
+    clock_now["value"] = now + timedelta(minutes=10)
     assert engine.finalize(key_a2) == "quarantine_enforcement_missing_requires_human_review"
-    q_a2_tool = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-tool", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "tool_observer")
+    q_a2_wrong_combo = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-wrongcombo", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "tool_observer")
+    assert engine.submit_quarantine(q_a2_wrong_combo) == "quarantine_policy_mismatch_requires_human_review"
+    q_a2_tool = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2-tool", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "tool_access_revoked", "tenant-a/run-200/attempt-2/uid-bbb", "tool_observer")
     assert engine.submit_quarantine(q_a2_tool) == "quarantine_receipt_recorded"
     assert engine.finalize(key_a2) == "handoff_to_r650_closure_required"
     assert engine.evaluate_timeout(key_a2) == "handoff_to_r650_closure_required"
