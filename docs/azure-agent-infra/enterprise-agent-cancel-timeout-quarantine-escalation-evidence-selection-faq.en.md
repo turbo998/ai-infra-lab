@@ -4,7 +4,7 @@
 > It does not claim cloud-runtime stop success, real provider billing truth, or production deletion verification.
 
 ## 1) Executive summary
-- **Recommendation (Route A):** tie each cancellation to an attempt-level timeout deadline; if verified stop evidence is missing at deadline, transition to **quarantine-required** and enforce human escalation.
+- **Conditional recommendation:** choose **Route A** when the workload requires attempt-bound auditability and explicit timeout risk states; choose Route B/Route C only when their contract assumptions are explicitly true in your environment.
 - **Reason:** cancel accepted and retry loops cannot prove process stop under node loss, delayed control-plane events, or adapter lag.
 - **Policy:** timeout expiration without stop proof is not success; it is an explicit risk state.
 
@@ -29,9 +29,9 @@ This #651 guide focuses on **timeout/no-proof branch** and quarantine escalation
 ## 4) Route comparison
 | Route | Core idea | Strength | Risk |
 |---|---|---|---|
-| **Route A (recommended)** | Attempt-bound deadline + quarantine + explicit escalation ledger | Deterministic fail-closed behavior | More governance complexity |
-| Route B | Ticket timeout + manual SLA queues | Easy ITSM integration | Timeout may become spreadsheet status without runtime control |
-| Route C | Provider-native timeout handling + adapter bridge | Fast bootstrap where provider contract is strong | Capability unknown/RFI across providers |
+| **Route A (recommended when regulated/tenant-isolated)** | APIM cancel API + attempt registry (Cosmos DB/SQL) + trusted deadline scheduler + runtime adapters (AKS/ACA/sandbox) + observer receipts + escalation ledger | Strongest control/data-plane traceability and fail-closed timeout handling | Higher implementation and governance overhead |
+| Route B (ticket-centric) | ITSM workflow (for example ServiceNow/Jira), CMDB mapping, and manual escalation queues with optional runtime callback notes | Fast org adoption where ticket process is already dominant | Runtime stop/quarantine truth can drift from ticket status unless adapter evidence is enforced |
+| Route C (provider-native bridge) | Provider native timeout/quarantine event contract + normalization adapter + internal escalation bridge | Shorter bootstrap if provider contract is documented and sufficient | Cross-provider capability gaps and evidence semantics often remain `unknown/RFI` |
 | Route D (anti-pattern) | Retry and hope / ignore timeout | Low initial cost | Silent failure, no auditable risk state |
 
 ## 5) Layered architecture for timeout branch
@@ -111,12 +111,13 @@ Recommended explicit states:
 - `closed_after_quarantine`
 
 ## 9) Quarantine evidence requirements
-At least one authoritative quarantine proof should be recorded:
-- egress/network isolation policy attached to attempt identity;
-- sandbox access revoked for that attempt/session;
-- runtime adapter confirms no further tool execution accepted.
+Quarantine evidence must satisfy **all** policy dimensions for the same attempt identity:
+- trusted source class (registered adapter/observer channel);
+- scope match to the registered attempt boundary (tenant/run/attempt/resource mapping);
+- method in allow-list (for example network policy + credential/tool revoke dimensions);
+- required evidence set completeness for the selected policy profile.
 
-If quarantine proof missing or ambiguous: route to human review.
+Single-dimension signals (only network, only credential revoke, or only self-reported status) are insufficient by default. Missing, ambiguous, or mismatched evidence must stay on human-review hold.
 
 ## 10) Late-stop race policy
 Late stop receipts after timeout are allowed to reduce risk, but not to erase history.
@@ -170,12 +171,19 @@ Late stop receipts after timeout are allowed to reduce risk, but not to erase hi
 - Result: `MaxFalseSafeRate ≈ 0.0085470085`.
 
 ## 17) Three-year synthetic TCO (USD, synthetic, non-quote)
+Assumptions for this synthetic comparison:
+- same workload class and timeout volume profile across routes;
+- equal compliance target and escalation SLA;
+- no claim that synthetic values represent provider list prices.
+
 | Cost component (36 months) | Route A | Route B | Route C | Route D |
 |---|---:|---:|---:|---:|
 | Timeout/quarantine control engineering | 360,000 | 220,000 | 250,000 | 70,000 |
 | Escalation operations | 210,000 | 360,000 | 320,000 | 620,000 |
 | Incident/recovery from silent timeout failures | 160,000 | 320,000 | 300,000 | 1,120,000 |
 | **3-year total (USD)** | **730,000** | **900,000** | **870,000** | **1,810,000** |
+
+Interpretation rule: these numbers are **design-stage synthetic planning inputs**, not benchmark truth. If your observed timeout rates, provider contracts, or staffing assumptions differ, route ranking can change.
 
 ## 18) 12-dimension selection matrix
 | Dimension | Route A | Route B | Route C | Route D |
@@ -187,9 +195,9 @@ Late stop receipts after timeout are allowed to reduce risk, but not to erase hi
 | Deadline history audibility | Append-only timeout checkpoint and escalation trace | Process audit depends on manual discipline | Partial and vendor-specific | Weak |
 | Unknown routing discipline | Fail-closed to human review | Case-by-case | Contract-dependent | Often fail-open |
 | Quarantine control scope clarity | Explicit method/scope/time window in policy | May only capture workflow status | Contract-dependent (`unknown/RFI`) | Usually absent |
-| Adapter implementation burden | Medium-high | Medium | Medium | Low |
+| Adapter implementation burden | Medium-high under strict attempt binding | Medium with ITSM integration overhead | Medium, varies by provider contract depth | Low |
 | Cross-provider portability | Medium with normalized contract | Medium | Medium-low | Low |
-| Human queue pressure | Medium, measurable | Medium-high | Medium | Low (but risky) |
+| Human queue pressure | Medium, measurable and policy-driven | Medium-high, process-driven | Medium, contract-dependent | Low (but risky) |
 | False-safe resistance | High under strict policy gates | Medium | Medium/unknown | Low |
 | Compliance defensibility | High with immutable timeline + policy evidence | Medium | Medium/unknown | Low |
 
@@ -252,6 +260,8 @@ class CancelIntent:
     revision_seq: int
     requested_at_utc: datetime
     deadline_utc: datetime
+    deadline_update_reason: Optional[str] = None
+    deadline_update_authorized_by: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -285,7 +295,10 @@ class AttemptPolicy:
     key: AttemptKey
     max_receipt_age_seconds: int
     max_past_skew_seconds: int
+    allowed_stop_sources: Tuple[str, ...]
     allowed_quarantine_methods: Tuple[str, ...]
+    required_quarantine_evidence_sources: Tuple[str, ...]
+    required_quarantine_scope: str
 
 
 class TimeoutQuarantineEngine:
@@ -297,8 +310,8 @@ class TimeoutQuarantineEngine:
         self.quarantine_receipts: Dict[AttemptKey, QuarantineReceipt] = {}
         self.delivery_records: Dict[Tuple[AttemptKey, str, str], Tuple[int, Tuple[object, ...]]] = {}
         self.blockers: Dict[AttemptKey, Set[str]] = {}
-        self.timeout_markers: Dict[AttemptKey, int] = {}
-        self.late_stop_markers: Dict[AttemptKey, int] = {}
+        self.timeout_markers: Dict[AttemptKey, Tuple[int, str]] = {}
+        self.late_stop_markers: Dict[AttemptKey, Tuple[int, str]] = {}
         self.state_log: list[Tuple[AttemptKey, str]] = []
 
     @staticmethod
@@ -329,8 +342,46 @@ class TimeoutQuarantineEngine:
         return None
 
     def _mark_blocker(self, key: AttemptKey, reason: str) -> None:
-        self.blockers.setdefault(key, set()).add(reason)
+        bucket = self.blockers.setdefault(key, set())
+        if reason in bucket:
+            return
+        bucket.add(reason)
         self.state_log.append((key, f"blocker:{reason}"))
+
+    @staticmethod
+    def _timeout_epoch(intent: CancelIntent) -> Tuple[int, str]:
+        return (intent.revision_seq, intent.deadline_utc.isoformat())
+
+    @staticmethod
+    def _is_timely_stop(intent: CancelIntent, stop: Optional[StopReceipt]) -> bool:
+        return bool(
+            stop is not None
+            and stop.stopped
+            and stop.observed_at_utc <= intent.deadline_utc
+            and stop.received_at_utc <= intent.deadline_utc
+        )
+
+    @staticmethod
+    def _is_late_stop(intent: CancelIntent, stop: Optional[StopReceipt]) -> bool:
+        return bool(
+            stop is not None
+            and stop.stopped
+            and (stop.observed_at_utc > intent.deadline_utc or stop.received_at_utc > intent.deadline_utc)
+        )
+
+    def _ensure_timeout_marker(self, key: AttemptKey, intent: CancelIntent, tag: str) -> None:
+        marker = self._timeout_epoch(intent)
+        if self.timeout_markers.get(key) == marker:
+            return
+        self.timeout_markers[key] = marker
+        self.state_log.append((key, tag))
+
+    def _ensure_late_stop_marker(self, key: AttemptKey, intent: CancelIntent) -> None:
+        marker = self._timeout_epoch(intent)
+        if self.late_stop_markers.get(key) == marker:
+            return
+        self.late_stop_markers[key] = marker
+        self.state_log.append((key, "late_stop_recorded_after_timeout"))
 
     def register_policy(self, policy: AttemptPolicy) -> str:
         if self._validate_key(policy.key):
@@ -339,9 +390,15 @@ class TimeoutQuarantineEngine:
             return "invalid_input_rejected_no_side_effect"
         if type(policy.max_past_skew_seconds) is not int or policy.max_past_skew_seconds < 0:
             return "invalid_input_rejected_no_side_effect"
-        if len(policy.allowed_quarantine_methods) == 0:
+        if len(policy.allowed_stop_sources) == 0 or any(not self._valid_nonempty_str(s) for s in policy.allowed_stop_sources):
             return "invalid_input_rejected_no_side_effect"
-        if any(not self._valid_nonempty_str(m) for m in policy.allowed_quarantine_methods):
+        if len(policy.allowed_quarantine_methods) == 0 or any(not self._valid_nonempty_str(m) for m in policy.allowed_quarantine_methods):
+            return "invalid_input_rejected_no_side_effect"
+        if len(policy.required_quarantine_evidence_sources) == 0 or any(
+            not self._valid_nonempty_str(s) for s in policy.required_quarantine_evidence_sources
+        ):
+            return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(policy.required_quarantine_scope):
             return "invalid_input_rejected_no_side_effect"
         self.policies[policy.key] = policy
         self.state_log.append((policy.key, "policy_registered"))
@@ -360,6 +417,10 @@ class TimeoutQuarantineEngine:
             return "invalid_input_rejected_no_side_effect"
         if intent.deadline_utc <= intent.requested_at_utc:
             return "invalid_deadline_window"
+        if intent.deadline_update_reason is not None and not self._valid_nonempty_str(intent.deadline_update_reason):
+            return "invalid_input_rejected_no_side_effect"
+        if intent.deadline_update_authorized_by is not None and not self._valid_nonempty_str(intent.deadline_update_authorized_by):
+            return "invalid_input_rejected_no_side_effect"
         if intent.key not in self.policies:
             self._mark_blocker(intent.key, "trusted_policy_missing")
             return "trusted_attempt_not_registered_requires_human_review"
@@ -387,6 +448,17 @@ class TimeoutQuarantineEngine:
         if intent.cancel_request_id != known.cancel_request_id:
             self._mark_blocker(intent.key, "cancel_identity_conflict")
             return "cancel_identity_conflict_requires_human_review"
+
+        if intent.key in self.timeout_markers:
+            self._mark_blocker(intent.key, "deadline_update_after_timeout")
+            return "deadline_update_after_timeout_requires_human_review"
+
+        if intent.deadline_utc != known.deadline_utc:
+            if not self._valid_nonempty_str(intent.deadline_update_reason) or not self._valid_nonempty_str(
+                intent.deadline_update_authorized_by
+            ):
+                self._mark_blocker(intent.key, "deadline_update_missing_authorization")
+                return "deadline_update_requires_human_review"
 
         self.intents[intent.key] = intent
         self.stop_receipts.pop(intent.key, None)
@@ -463,6 +535,8 @@ class TimeoutQuarantineEngine:
     def submit_stop(self, receipt: StopReceipt) -> str:
         if self._validate_key(receipt.key):
             return "invalid_input_rejected_no_side_effect"
+        if not self._valid_nonempty_str(receipt.cancel_request_id):
+            return "invalid_input_rejected_no_side_effect"
         if not self._valid_nonempty_str(receipt.delivery_event_id):
             return "invalid_input_rejected_no_side_effect"
         if not self._valid_positive_int(receipt.revision_seq):
@@ -486,6 +560,9 @@ class TimeoutQuarantineEngine:
         t_err = self._check_time_window(receipt.key, receipt.observed_at_utc, receipt.received_at_utc, intent, policy)
         if t_err:
             return t_err
+        if receipt.source not in policy.allowed_stop_sources:
+            self._mark_blocker(receipt.key, "stop_source_untrusted")
+            return "stop_source_untrusted_requires_human_review"
         d_err = self._check_delivery_conflict(
             receipt.key,
             "stop",
@@ -547,6 +624,12 @@ class TimeoutQuarantineEngine:
         if receipt.method not in policy.allowed_quarantine_methods:
             self._mark_blocker(receipt.key, "quarantine_method_unknown")
             return "quarantine_method_unknown_requires_human_review"
+        if receipt.scope != policy.required_quarantine_scope:
+            self._mark_blocker(receipt.key, "quarantine_scope_mismatch")
+            return "quarantine_policy_mismatch_requires_human_review"
+        if receipt.evidence_source not in policy.required_quarantine_evidence_sources:
+            self._mark_blocker(receipt.key, "quarantine_evidence_source_untrusted")
+            return "quarantine_policy_mismatch_requires_human_review"
         if not receipt.enforced:
             self._mark_blocker(receipt.key, "quarantine_negative")
             return "quarantine_enforcement_missing_requires_human_review"
@@ -560,104 +643,172 @@ class TimeoutQuarantineEngine:
         intent = self.intents.get(key)
         if intent is None:
             return "timeout_escalated_pending_human_review"
-        now_utc = self._trusted_now_utc()
         stop = self.stop_receipts.get(key)
         quarantine = self.quarantine_receipts.get(key)
 
+        if self._is_timely_stop(intent, stop):
+            return "handoff_to_r650_closure_required"
+
+        now_utc = self._trusted_now_utc()
         if now_utc < intent.deadline_utc:
             return "waiting_stop_proof_before_deadline"
-        if self.timeout_markers.get(key) != intent.revision_seq:
-            self.timeout_markers[key] = intent.revision_seq
-            self.state_log.append((key, "timeout_deadline_reached"))
+
+        self._ensure_timeout_marker(key, intent, "timeout_deadline_reached")
+
         if quarantine is None or not quarantine.enforced:
             self._mark_blocker(key, "quarantine_missing_after_timeout")
             return "quarantine_enforcement_missing_requires_human_review"
         if stop is None or not stop.stopped:
             return "timeout_escalated_pending_human_review"
-        if stop.observed_at_utc <= intent.deadline_utc and self.late_stop_markers.get(key) != intent.revision_seq:
-            self.late_stop_markers[key] = intent.revision_seq
-            self.state_log.append((key, "late_stop_observed_before_deadline_after_timeout"))
-        return "timeout_escalated_pending_human_review"
+
+        if self._is_late_stop(intent, stop):
+            self._ensure_late_stop_marker(key, intent)
+        return "handoff_to_r650_closure_required"
 
     def finalize(self, key: AttemptKey) -> str:
         if self._validate_key(key):
             return "invalid_input_rejected_no_side_effect"
         if self.blockers.get(key):
             return "manual_review_required_before_closure"
+
         intent = self.intents.get(key)
-        stop = self.stop_receipts.get(key)
-        quarantine = self.quarantine_receipts.get(key)
         if intent is None:
             return "timeout_escalated_pending_human_review"
+        stop = self.stop_receipts.get(key)
+        quarantine = self.quarantine_receipts.get(key)
+
+        if self._is_timely_stop(intent, stop):
+            return "handoff_to_r650_closure_required"
+
+        now_utc = self._trusted_now_utc()
+        timeout_reached = now_utc >= intent.deadline_utc or (stop is not None and stop.received_at_utc >= intent.deadline_utc)
+        if timeout_reached:
+            self._ensure_timeout_marker(key, intent, "timeout_deadline_reached_catchup")
+            if quarantine is None or not quarantine.enforced:
+                self._mark_blocker(key, "quarantine_missing_after_timeout")
+                return "quarantine_enforcement_missing_requires_human_review"
+            if stop is None or not stop.stopped:
+                return "timeout_escalated_pending_human_review"
+            if self._is_late_stop(intent, stop):
+                self._ensure_late_stop_marker(key, intent)
+            return "handoff_to_r650_closure_required"
+
         if stop is None or not stop.stopped:
-            return "quarantine_enforcement_missing_requires_human_review"
-        if quarantine is None or not quarantine.enforced:
-            return "quarantine_enforcement_missing_requires_human_review"
+            return "waiting_stop_proof_before_deadline"
         return "handoff_to_r650_closure_required"
 
 
 if __name__ == "__main__":
     utc = timezone.utc
     now = datetime(2026, 12, 23, 2, 0, tzinfo=utc)
-    clock_now = {"value": now + timedelta(minutes=30)}
+    clock_now = {"value": now + timedelta(minutes=10)}
     engine = TimeoutQuarantineEngine(clock=lambda: clock_now["value"])
 
     key_a1 = AttemptKey("tenant-a", "run-200", "attempt-1", "uid-aaa")
     key_a2 = AttemptKey("tenant-a", "run-200", "attempt-2", "uid-bbb")
-    assert engine.register_policy(AttemptPolicy(key_a1, 3600, 0, ("network_policy_enforced", "sandbox_access_revoked", "credential_scope_revoked"))) == "policy_registered"
-    assert engine.register_policy(AttemptPolicy(key_a2, 3600, 0, ("network_policy_enforced", "sandbox_access_revoked", "credential_scope_revoked"))) == "policy_registered"
+    key_a3 = AttemptKey("tenant-b", "run-300", "attempt-9", "uid-ccc")
+    key_a4 = AttemptKey("tenant-c", "run-400", "attempt-6", "uid-ddd")
 
-    # bad shape must not produce side effects
+    assert engine.register_policy(
+        AttemptPolicy(
+            key=key_a1,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            allowed_stop_sources=("runtime_probe", "runtime_observer"),
+            allowed_quarantine_methods=("network_policy_enforced", "sandbox_access_revoked", "credential_scope_revoked"),
+            required_quarantine_evidence_sources=("network_observer", "adapter_event"),
+            required_quarantine_scope="tenant-a/run-200/attempt-1/uid-aaa",
+        )
+    ) == "policy_registered"
+    assert engine.register_policy(
+        AttemptPolicy(
+            key=key_a2,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            allowed_stop_sources=("runtime_probe",),
+            allowed_quarantine_methods=("network_policy_enforced",),
+            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_scope="tenant-a/run-200/attempt-2/uid-bbb",
+        )
+    ) == "policy_registered"
+    assert engine.register_policy(
+        AttemptPolicy(
+            key=key_a3,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            allowed_stop_sources=("runtime_probe",),
+            allowed_quarantine_methods=("network_policy_enforced",),
+            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_scope="tenant-b/run-300/attempt-9/uid-ccc",
+        )
+    ) == "policy_registered"
+    assert engine.register_policy(
+        AttemptPolicy(
+            key=key_a4,
+            max_receipt_age_seconds=3600,
+            max_past_skew_seconds=0,
+            allowed_stop_sources=("runtime_probe",),
+            allowed_quarantine_methods=("network_policy_enforced",),
+            required_quarantine_evidence_sources=("network_observer",),
+            required_quarantine_scope="tenant-c/run-400/attempt-6/uid-ddd",
+        )
+    ) == "policy_registered"
+
     bad_before = len(engine.state_log)
-    bad_intent = CancelIntent(None, "cancel-1", 1, now, now + timedelta(minutes=5))  # type: ignore[arg-type]
+    bad_intent = CancelIntent(None, "cancel-bad", 1, now, now + timedelta(minutes=5))  # type: ignore[arg-type]
     assert engine.submit_intent(bad_intent) == "invalid_input_rejected_no_side_effect"
     assert len(engine.state_log) == bad_before
 
-    intent_a1_rev10 = CancelIntent(key_a1, "cancel-1", 10, now, now + timedelta(minutes=5))
-    assert engine.submit_intent(intent_a1_rev10) == "cancel_requested_recorded"
+    # A1: early stop remains handoff even if timeout evaluation is called late.
+    intent_a1 = CancelIntent(key_a1, "cancel-1", 1, now, now + timedelta(minutes=5))
+    assert engine.submit_intent(intent_a1) == "cancel_requested_recorded"
+    early_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-a1", True, now + timedelta(minutes=1), now + timedelta(minutes=1), "runtime_probe")
+    assert engine.submit_stop(early_stop) == "stop_receipt_recorded"
+    clock_now["value"] = now + timedelta(minutes=10)
+    assert engine.evaluate_timeout(key_a1) == "handoff_to_r650_closure_required"
+    assert engine.finalize(key_a1) == "handoff_to_r650_closure_required"
+    assert key_a1 not in engine.timeout_markers
 
-    stale_stop = StopReceipt(key_a1, "cancel-1", 1, "delivery-stop-stale", True, now + timedelta(minutes=1), now + timedelta(minutes=1), "runtime_probe")
-    assert engine.submit_stop(stale_stop) == "stale_or_mismatched_revision_requires_human_review"
+    intent_a1_rev2 = CancelIntent(key_a1, "cancel-1", 2, now + timedelta(minutes=2), now + timedelta(minutes=30))
+    assert engine.submit_intent(intent_a1_rev2) == "deadline_update_requires_human_review"
 
-    changed_same_rev = CancelIntent(key_a1, "cancel-1", 10, now + timedelta(seconds=1), now + timedelta(minutes=5, seconds=1))
-    assert engine.submit_intent(changed_same_rev) == "cancel_identity_conflict_requires_human_review"
-
-    intent_a1_rev11 = CancelIntent(key_a1, "cancel-1", 11, now + timedelta(seconds=1), now + timedelta(minutes=5, seconds=1))
-    assert engine.submit_intent(intent_a1_rev11) == "cancel_revision_advanced_requires_new_receipts"
-
-    # deadline equality is timeout branch, not waiting
-    clock_now["value"] = intent_a1_rev11.deadline_utc
-    assert engine.evaluate_timeout(key_a1) == "quarantine_enforcement_missing_requires_human_review"
-
-    old_stop = StopReceipt(key_a1, "cancel-1", 11, "delivery-stop-old", True, now - timedelta(days=365), now - timedelta(days=365), "runtime_probe")
-    assert engine.submit_stop(old_stop) == "receipt_time_out_of_policy_window_requires_human_review"
-
-    clock_now["value"] = now + timedelta(minutes=2)
-    future_stop = StopReceipt(key_a1, "cancel-1", 11, "delivery-stop-future", True, now + timedelta(minutes=2), now + timedelta(minutes=3), "runtime_probe")
-    assert engine.submit_stop(future_stop) == "receipt_time_not_arrived_requires_human_review"
-
-    clock_now["value"] = now + timedelta(minutes=4)
-    bad_quarantine = QuarantineReceipt(key_a1, "cancel-1", 11, "delivery-quarantine-bad", True, now + timedelta(minutes=4), now + timedelta(minutes=4), "banana", "network_egress_only", "adapter_event")
-    assert engine.submit_quarantine(bad_quarantine) == "quarantine_method_unknown_requires_human_review"
-
-    clock_now["value"] = now + timedelta(minutes=6)
-    stop_a1 = StopReceipt(key_a1, "cancel-1", 11, "delivery-stop-1", True, now + timedelta(minutes=4), now + timedelta(minutes=6), "runtime_probe")
-    assert engine.submit_stop(stop_a1) == "stop_receipt_recorded"
-
-    q_a1 = QuarantineReceipt(key_a1, "cancel-1", 11, "delivery-quarantine-1", True, now + timedelta(minutes=6), now + timedelta(minutes=6), "network_policy_enforced", "namespace_selector", "network_observer")
-    assert engine.submit_quarantine(q_a1) == "quarantine_receipt_recorded"
-
-    clock_now["value"] = now + timedelta(minutes=8)
-    assert engine.evaluate_timeout(key_a1) == "timeout_escalated_pending_human_review"
-    assert engine.finalize(key_a1) == "manual_review_required_before_closure"
-
-    intent_a2 = CancelIntent(key_a2, "cancel-2a", 1, now + timedelta(minutes=1), now + timedelta(minutes=6))
+    # A2: timeout checkpoint preserved even when finalize is called before evaluate_timeout.
+    intent_a2 = CancelIntent(key_a2, "cancel-2", 1, now, now + timedelta(minutes=5))
     assert engine.submit_intent(intent_a2) == "cancel_requested_recorded"
-    stop_a2 = StopReceipt(key_a2, "cancel-2a", 1, "delivery-stop-2", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "runtime_probe")
+
+    stop_a2 = StopReceipt(key_a2, "cancel-2", 1, "delivery-stop-a2", True, now + timedelta(minutes=6), now + timedelta(minutes=6), "runtime_probe")
     assert engine.submit_stop(stop_a2) == "stop_receipt_recorded"
-    quarantine_a2 = QuarantineReceipt(key_a2, "cancel-2a", 1, "delivery-quarantine-2", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "sandbox_access_revoked", "attempt_scope", "sandbox_api")
-    assert engine.submit_quarantine(quarantine_a2) == "quarantine_receipt_recorded"
+    q_a2 = QuarantineReceipt(key_a2, "cancel-2", 1, "delivery-q-a2", True, now + timedelta(minutes=7), now + timedelta(minutes=7), "network_policy_enforced", "tenant-a/run-200/attempt-2/uid-bbb", "network_observer")
+    assert engine.submit_quarantine(q_a2) == "quarantine_receipt_recorded"
+
     assert engine.finalize(key_a2) == "handoff_to_r650_closure_required"
+    assert engine.timeout_markers[key_a2] == (1, intent_a2.deadline_utc.isoformat())
+    assert engine.evaluate_timeout(key_a2) == "handoff_to_r650_closure_required"
+
+    timeout_events_a2 = [e for k, e in engine.state_log if k == key_a2 and e.startswith("timeout_deadline_reached")]
+    assert len(timeout_events_a2) == 1
+
+    intent_a2_rev2 = CancelIntent(key_a2, "cancel-2", 2, now + timedelta(minutes=8), now + timedelta(minutes=30))
+    assert engine.submit_intent(intent_a2_rev2) == "deadline_update_after_timeout_requires_human_review"
+
+    # A3: quarantine policy checks require trusted source and exact scope binding.
+    intent_a3 = CancelIntent(key_a3, "cancel-3", 1, now, now + timedelta(minutes=5))
+    assert engine.submit_intent(intent_a3) == "cancel_requested_recorded"
+    bad_source_stop = StopReceipt(key_a3, "cancel-3", 1, "delivery-stop-badsrc", True, now + timedelta(minutes=2), now + timedelta(minutes=2), "banana")
+    assert engine.submit_stop(bad_source_stop) == "stop_source_untrusted_requires_human_review"
+    bad_scope_q = QuarantineReceipt(key_a3, "cancel-3", 1, "delivery-q-badscope", True, now + timedelta(minutes=3), now + timedelta(minutes=3), "network_policy_enforced", "UNRELATED-TENANT", "network_observer")
+    assert engine.submit_quarantine(bad_scope_q) == "quarantine_policy_mismatch_requires_human_review"
+    bad_source_q = QuarantineReceipt(key_a3, "cancel-3", 1, "delivery-q-badsource", True, now + timedelta(minutes=3), now + timedelta(minutes=3), "network_policy_enforced", "tenant-b/run-300/attempt-9/uid-ccc", "untrusted-self-report")
+    assert engine.submit_quarantine(bad_source_q) == "quarantine_policy_mismatch_requires_human_review"
+
+    # A4: repeated timeout ticks are idempotent and do not duplicate blocker transitions.
+    intent_a4 = CancelIntent(key_a4, "cancel-4", 1, now, now + timedelta(minutes=5))
+    assert engine.submit_intent(intent_a4) == "cancel_requested_recorded"
+    assert engine.evaluate_timeout(key_a4) == "quarantine_enforcement_missing_requires_human_review"
+    assert engine.evaluate_timeout(key_a4) == "quarantine_enforcement_missing_requires_human_review"
+
+    q_missing_blockers = [e for k, e in engine.state_log if k == key_a4 and e == "blocker:quarantine_missing_after_timeout"]
+    assert len(q_missing_blockers) == 1
 
     # synthetic planning assertions
     monthly_cancel_intents = Decimal("6500")
@@ -672,13 +823,30 @@ if __name__ == "__main__":
     assert analyst_hours == Decimal("31.59000")
     assert max_false_safe_rate == Decimal("0.008547008547008547008547008547")
     assert required_analysts == Decimal("1")
+
 ```
 
 ## 24) SDK wrapper example (lazy binder + pre-bind validation for quarantine action)
 ```python
 from dataclasses import dataclass
 import re
-from typing import Callable, Optional, Protocol
+from typing import Callable, Dict, Optional, Protocol
+
+
+@dataclass(frozen=True)
+class AttemptKey:
+    tenant_id: str
+    run_id: str
+    attempt_id: str
+    resource_uid: str
+
+
+@dataclass(frozen=True)
+class AttemptBinding:
+    namespace: str
+    network_policy_name: str
+    selector_key: str
+    selector_value: str
 
 
 @dataclass(frozen=True)
@@ -687,26 +855,27 @@ class QuarantinePolicyRequest:
     run_id: str
     attempt_id: str
     resource_uid: str
-    namespace: str
-    network_policy_name: str
-    pod_selector_label: str
     reason: str
 
 
 class NetworkingV1ApiProtocol(Protocol):
-    def patch_namespaced_network_policy(
+    def replace_namespaced_network_policy(
         self,
         name: str,
         namespace: str,
         body: dict,
         field_manager: str = "",
-        force: bool = False,
     ) -> object:
         ...
 
 
 class QuarantineNetworkPolicyTask:
-    def __init__(self, client_factory: Optional[Callable[[], NetworkingV1ApiProtocol]] = None) -> None:
+    def __init__(
+        self,
+        binding_registry: Dict[AttemptKey, AttemptBinding],
+        client_factory: Optional[Callable[[], NetworkingV1ApiProtocol]] = None,
+    ) -> None:
+        self._binding_registry = binding_registry
         self._client_factory = client_factory or self._default_client_factory
         self._client: Optional[NetworkingV1ApiProtocol] = None
 
@@ -733,18 +902,23 @@ class QuarantineNetworkPolicyTask:
         label = r"[a-z0-9]([-a-z0-9]*[a-z0-9])?"
         return re.fullmatch(rf"{label}(\.{label})*", v) is not None
 
-    def _validate(self, i: QuarantinePolicyRequest) -> Optional[str]:
+    def _validate_request(self, i: QuarantinePolicyRequest) -> Optional[str]:
         for field in (i.tenant_id, i.run_id, i.attempt_id, i.resource_uid):
             if not self._valid_id(field):
                 return "invalid_identity_field"
-        if not self._valid_dns_label(i.namespace):
-            return "invalid_namespace"
-        if not self._valid_dns_subdomain(i.network_policy_name):
-            return "invalid_network_policy_name"
-        if not self._valid_dns_label(i.pod_selector_label):
-            return "invalid_pod_selector_label"
         if type(i.reason) is not str or len(i.reason.strip()) == 0:
             return "invalid_reason"
+        return None
+
+    def _validate_binding(self, b: AttemptBinding) -> Optional[str]:
+        if not self._valid_dns_label(b.namespace):
+            return "invalid_binding_registry"
+        if not self._valid_dns_subdomain(b.network_policy_name):
+            return "invalid_binding_registry"
+        if not self._valid_dns_label(b.selector_key):
+            return "invalid_binding_registry"
+        if not self._valid_dns_label(b.selector_value):
+            return "invalid_binding_registry"
         return None
 
     def _client_bound(self) -> NetworkingV1ApiProtocol:
@@ -753,16 +927,29 @@ class QuarantineNetworkPolicyTask:
         return self._client
 
     def execute(self, i: QuarantinePolicyRequest) -> str:
-        err = self._validate(i)
+        err = self._validate_request(i)
         if err:
             return err
+
+        key = AttemptKey(i.tenant_id, i.run_id, i.attempt_id, i.resource_uid)
+        binding = self._binding_registry.get(key)
+        if binding is None:
+            return "trusted_attempt_binding_missing"
+
+        b_err = self._validate_binding(binding)
+        if b_err:
+            return b_err
 
         body = {
             "apiVersion": "networking.k8s.io/v1",
             "kind": "NetworkPolicy",
-            "metadata": {"name": i.network_policy_name, "namespace": i.namespace},
+            "metadata": {
+                "name": binding.network_policy_name,
+                "namespace": binding.namespace,
+                "annotations": {"timeout_quarantine_reason": i.reason},
+            },
             "spec": {
-                "podSelector": {"matchLabels": {"app": i.pod_selector_label}},
+                "podSelector": {"matchLabels": {binding.selector_key: binding.selector_value}},
                 "policyTypes": ["Ingress", "Egress"],
                 "ingress": [],
                 "egress": [],
@@ -770,19 +957,18 @@ class QuarantineNetworkPolicyTask:
         }
 
         try:
-            response = self._client_bound().patch_namespaced_network_policy(
-                name=i.network_policy_name,
-                namespace=i.namespace,
+            response = self._client_bound().replace_namespaced_network_policy(
+                name=binding.network_policy_name,
+                namespace=binding.namespace,
                 body=body,
                 field_manager="agent-timeout-quarantine",
-                force=False,
             )
         except RuntimeError as ex:
             if str(ex) == "kubernetes_sdk_binder_not_configured":
                 return "sdk_binder_not_configured"
             raise
-        except Exception:
-            return "quarantine_request_failed"
+        except ValueError as ex:
+            return f"quarantine_request_rejected_by_sdk_contract:{ex}"
 
         if response is None:
             return "quarantine_request_failed"
@@ -800,13 +986,12 @@ if __name__ == "__main__":
         def __init__(self, sink: list[dict]) -> None:
             self.sink = sink
 
-        def patch_namespaced_network_policy(
+        def replace_namespaced_network_policy(
             self,
             name: str,
             namespace: str,
             body: dict,
             field_manager: str = "",
-            force: bool = False,
         ) -> object:
             self.sink.append(
                 {
@@ -814,7 +999,6 @@ if __name__ == "__main__":
                     "namespace": namespace,
                     "body": body,
                     "field_manager": field_manager,
-                    "force": force,
                 }
             )
             return SdkLikeV1NetworkPolicy()
@@ -823,33 +1007,65 @@ if __name__ == "__main__":
         binder_calls["count"] += 1
         return FakeNetworkingV1Api(sent_payloads)
 
-    task = QuarantineNetworkPolicyTask(client_factory=factory_spy)
+    key_a = AttemptKey("tenant-a", "run-1", "attempt-1", "uid-a")
+    key_b = AttemptKey("tenant-b", "run-2", "attempt-9", "uid-b")
+    registry = {
+        key_a: AttemptBinding(namespace="ns-a", network_policy_name="np-a", selector_key="runuid", selector_value="uid-a"),
+        key_b: AttemptBinding(namespace="ns-b", network_policy_name="np-b", selector_key="runuid", selector_value="uid-b"),
+    }
 
-    bad_ns = QuarantinePolicyRequest("t", "run", "attempt", "uid", "UPPER", "np-1", "app", "timeout")
-    assert task.execute(bad_ns) == "invalid_namespace"
+    task = QuarantineNetworkPolicyTask(binding_registry=registry, client_factory=factory_spy)
+
+    bad_req = QuarantinePolicyRequest([], "run", "attempt", "uid", "timeout")  # type: ignore[arg-type]
+    assert task.execute(bad_req) == "invalid_identity_field"
     assert binder_calls["count"] == 0
 
-    bad_name = QuarantinePolicyRequest("t", "run", "attempt", "uid", "ns", "a" * 254, "app", "timeout")
-    assert task.execute(bad_name) == "invalid_network_policy_name"
+    missing_binding = QuarantinePolicyRequest("tenant-a", "run-x", "attempt-x", "uid-x", "timeout")
+    assert task.execute(missing_binding) == "trusted_attempt_binding_missing"
     assert binder_calls["count"] == 0
 
-    ok_128 = QuarantinePolicyRequest("t", "r", "a", "u" * 128, "ns", "np-quarantine-1", "worker", "timeout quarantine")
-    assert task.execute(ok_128) == "quarantine_request_submitted_requires_observer_proof"
-    assert binder_calls["count"] == 1
-    assert sent_payloads[-1]["name"] == "np-quarantine-1"
-
-    bad_129 = QuarantinePolicyRequest("t", "r", "a", "u" * 129, "ns", "np-2", "worker", "timeout quarantine")
-    assert task.execute(bad_129) == "invalid_identity_field"
+    ok_a = QuarantinePolicyRequest("tenant-a", "run-1", "attempt-1", "uid-a", "timeout branch quarantine")
+    assert task.execute(ok_a) == "quarantine_request_submitted_requires_observer_proof"
     assert binder_calls["count"] == 1
 
-    default_task = QuarantineNetworkPolicyTask()
-    assert default_task.execute(QuarantinePolicyRequest("t", "r", "a", "uid-x", "ns", "np-3", "worker", "timeout")) == "sdk_binder_not_configured"
+    ok_b = QuarantinePolicyRequest("tenant-b", "run-2", "attempt-9", "uid-b", "timeout branch quarantine")
+    assert task.execute(ok_b) == "quarantine_request_submitted_requires_observer_proof"
+    assert binder_calls["count"] == 1
+    assert sent_payloads[0]["namespace"] != sent_payloads[1]["namespace"]
+    assert sent_payloads[0]["body"]["spec"]["podSelector"] != sent_payloads[1]["body"]["spec"]["podSelector"]
+
+    bad_reason = QuarantinePolicyRequest("tenant-a", "run-1", "attempt-1", "uid-a", "")
+    assert task.execute(bad_reason) == "invalid_reason"
+
+    default_task = QuarantineNetworkPolicyTask(binding_registry=registry)
+    assert default_task.execute(ok_a) == "sdk_binder_not_configured"
+
+    class ValueErrorApi:
+        def replace_namespaced_network_policy(self, name: str, namespace: str, body: dict, field_manager: str = "") -> object:
+            raise ValueError("media-type-mismatch")
+
+    value_error_task = QuarantineNetworkPolicyTask(binding_registry=registry, client_factory=lambda: ValueErrorApi())
+    assert value_error_task.execute(ok_a).startswith("quarantine_request_rejected_by_sdk_contract:")
+
+    class TypeErrorApi:
+        def replace_namespaced_network_policy(self, name: str, namespace: str, body: dict, field_manager: str = "") -> object:
+            raise TypeError("programming-error")
+
+    type_error_task = QuarantineNetworkPolicyTask(binding_registry=registry, client_factory=lambda: TypeErrorApi())
+    try:
+        type_error_task.execute(ok_a)
+        raise AssertionError("TypeError should propagate for diagnosable programming errors")
+    except TypeError:
+        pass
+
 ```
 
 ## 25) Source and authority notes
 - Kubernetes NetworkPolicy concepts and behavior boundaries: https://kubernetes.io/docs/concepts/services-networking/network-policies/
 - Kubernetes object names and IDs: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/
 - Kubernetes labels and selectors semantics: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+- Kubernetes Python client NetworkingV1Api contract (replace/patch methods and return shape): https://github.com/kubernetes-client/python/blob/master/kubernetes/client/api/networking_v1_api.py
+- Kubernetes API patch media types and apply semantics: https://kubernetes.io/docs/reference/using-api/api-concepts/#patch-operations
 - AKS network policy options and support scope: https://learn.microsoft.com/en-us/azure/aks/use-network-policies
 - Azure Container Apps Dynamic Sessions: https://learn.microsoft.com/en-us/azure/container-apps/sessions
 
@@ -866,4 +1082,4 @@ if __name__ == "__main__":
 5. measure timeout-branch cost and analyst capacity monthly.
 
 ## 28) Final recommendation
-Adopt Route A for enterprise production: convert timeout uncertainty into explicit quarantine+escalation evidence states. Avoid silent retry patterns that erase risk visibility.
+Use Route A by default **when** your environment needs verifiable attempt-bound timeout evidence and fail-closed escalation. If those assumptions are not met, keep Route B/Route C as conditional alternatives with explicit `unknown/RFI` gaps documented before production sign-off.
