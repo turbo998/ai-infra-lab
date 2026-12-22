@@ -231,10 +231,11 @@ flowchart TD
 ```python
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from decimal import Decimal, ROUND_CEILING
-from typing import Literal
+from decimal import Decimal, ROUND_CEILING, InvalidOperation
+from typing import Any, Literal
 
 ALLOWED_PHASES = {"initial", "appeal"}
+PHASE_ORDER = {"initial": 0, "appeal": 1}
 
 @dataclass(frozen=True)
 class ReviewPlan:
@@ -245,21 +246,23 @@ class ReviewPlan:
     required_items: tuple[str, ...]
     critical_items: tuple[str, ...]
     pass_threshold: Decimal
+    critical_floor: Decimal
     approved_human: bool
     expires_at: datetime
+    transcript_snapshot: str
+    span_unit: Literal["char_index"]
 
 @dataclass(frozen=True)
 class QAEvent:
     tenant_id: str
     case_id: str
     event_id: str
-    phase: Literal["initial", "appeal"]
+    phase: Any
     rubric_version: str
     transcript_version: str
-    scores: dict[str, Decimal]
-    evidence_spans: dict[str, tuple[int, int, str]]
-    critical_flags: set[str]
-    speaker_confidence: Decimal
+    scores: Any
+    evidence_spans: Any
+    speaker_confidence: Any
 
 class QAEngine:
     def __init__(self) -> None:
@@ -267,6 +270,8 @@ class QAEngine:
         self.seen_events: set[tuple[str, str, str, str]] = set()
         self.tickets: dict[tuple[str, str], str] = {}
         self.case_status: dict[tuple[str, str], str] = {}
+        self.case_phase_status: dict[tuple[str, str], str] = {}
+        self.transition_log: list[tuple[str, str, str, str, str]] = []
         self.ticket_seq = 0
 
     @staticmethod
@@ -276,6 +281,12 @@ class QAEngine:
     def register_plan(self, plan: ReviewPlan) -> None:
         if not isinstance(plan.approved_human, bool):
             raise ValueError("invalid_approved_human_type")
+        if not isinstance(plan.transcript_snapshot, str) or not plan.transcript_snapshot:
+            raise ValueError("invalid_transcript_snapshot")
+        if plan.span_unit != "char_index":
+            raise ValueError("invalid_span_unit")
+        if not set(plan.critical_items).issubset(set(plan.required_items)):
+            raise ValueError("critical_not_subset_of_required")
         key = self._case_key(plan.tenant_id, plan.case_id)
         if key in self.plans and self.plans[key] != plan:
             raise ValueError("conflicting_plan_update_requires_manual_review")
@@ -288,19 +299,78 @@ class QAEngine:
         return self.tickets[key]
 
     @staticmethod
-    def _evidence_valid(e: QAEvent, required_items: tuple[str, ...]) -> bool:
-        for item in required_items:
+    def _is_int_index(value: Any) -> bool:
+        return type(value) is int and value >= 0
+
+    @staticmethod
+    def _parse_score(value: Any) -> Decimal | None:
+        try:
+            score = Decimal(str(value))
+        except (InvalidOperation, ValueError):
+            return None
+        if not score.is_finite():
+            return None
+        if score < Decimal("0") or score > Decimal("1"):
+            return None
+        return score
+
+    def _validate_payload(
+        self, e: QAEvent, plan: ReviewPlan
+    ) -> tuple[str, dict[str, Decimal] | None, Decimal | None]:
+        if not isinstance(e.phase, str):
+            return "invalid_phase_type", None, None
+        if e.phase not in ALLOWED_PHASES:
+            return "invalid_phase", None, None
+
+        if not isinstance(e.scores, dict):
+            return "invalid_scores_shape", None, None
+        required_set = set(plan.required_items)
+        if set(e.scores.keys()) != required_set:
+            return "invalid_score_item_set", None, None
+
+        normalized_scores: dict[str, Decimal] = {}
+        for item, raw_score in e.scores.items():
+            if not isinstance(item, str) or not item:
+                return "invalid_score_item_name", None, None
+            score = self._parse_score(raw_score)
+            if score is None:
+                return "invalid_score_value", None, None
+            normalized_scores[item] = score
+
+        if not isinstance(e.evidence_spans, dict):
+            return "invalid_evidence_spans_shape", None, None
+        if set(e.evidence_spans.keys()) != required_set:
+            return "invalid_span_item_set", None, None
+
+        snapshot = plan.transcript_snapshot
+        for item in plan.required_items:
             span = e.evidence_spans.get(item)
-            if span is None:
-                return False
+            if not (isinstance(span, tuple) and len(span) == 3):
+                return "invalid_span_shape", None, None
             s, t, quote = span
-            if not (isinstance(s, int) and isinstance(t, int) and s >= 0 and t > s and isinstance(quote, str) and quote.strip()):
-                return False
-        return True
+            if not (self._is_int_index(s) and self._is_int_index(t) and t > s):
+                return "invalid_span_index", None, None
+            if t > len(snapshot):
+                return "invalid_span_out_of_range", None, None
+            if not (isinstance(quote, str) and quote.strip()):
+                return "invalid_span_quote", None, None
+            if snapshot[s:t] != quote:
+                return "unknown_evidence_span_mismatch", None, None
+
+        confidence = self._parse_score(e.speaker_confidence)
+        if confidence is None:
+            return "invalid_speaker_confidence", None, None
+        return "", normalized_scores, confidence
+
+    def _record_transition(self, key: tuple[str, str], e: QAEvent, result: str) -> None:
+        self._upsert_ticket(key)
+        self.case_status[key] = result
+        prev_phase = self.case_phase_status.get(key)
+        if prev_phase is None or PHASE_ORDER[e.phase] >= PHASE_ORDER[prev_phase]:
+            self.case_phase_status[key] = e.phase
+        self.transition_log.append((e.tenant_id, e.case_id, e.event_id, e.phase, result))
 
     def process(self, e: QAEvent, now: datetime) -> str:
-        if e.phase not in ALLOWED_PHASES:
-            return "invalid_phase"
         key = self._case_key(e.tenant_id, e.case_id)
         plan = self.plans.get(key)
         if plan is None or not plan.approved_human:
@@ -310,87 +380,332 @@ class QAEngine:
         if e.rubric_version != plan.rubric_version or e.transcript_version != plan.transcript_version:
             return "blocked_version_conflict"
 
+        if isinstance(e.phase, str) and e.phase in PHASE_ORDER:
+            prev_phase = self.case_phase_status.get(key)
+            if prev_phase is not None and PHASE_ORDER[e.phase] < PHASE_ORDER[prev_phase]:
+                return "blocked_phase_regression_no_override"
+
+        invalid, scores, confidence = self._validate_payload(e, plan)
+        if invalid:
+            return invalid
+
         event_key = (e.tenant_id, e.case_id, e.event_id, e.phase)
         if event_key in self.seen_events:
             return "duplicate_event_replay_ignored"
-        self.seen_events.add(event_key)
 
-        missing = [i for i in plan.required_items if i not in e.scores]
-        if missing:
-            self._upsert_ticket(key)
-            self.case_status[key] = "unknown_missing_required_item"
-            return "unknown_missing_required_item"
-        if e.speaker_confidence < Decimal("0.80"):
-            self._upsert_ticket(key)
-            self.case_status[key] = "unknown_speaker_attribution"
-            return "unknown_speaker_attribution"
-        if not self._evidence_valid(e, plan.required_items):
-            self._upsert_ticket(key)
-            self.case_status[key] = "unknown_evidence_span_mismatch"
-            return "unknown_evidence_span_mismatch"
-
-        critical_hit = any(item in e.critical_flags for item in plan.critical_items)
-        avg = sum(e.scores.values()) / Decimal(len(e.scores))
-        if critical_hit:
-            result = "critical_candidate_requires_human_review"
-        elif avg < plan.pass_threshold:
-            result = "noncritical_candidate_requires_human_review"
+        if confidence < Decimal("0.80"):
+            result = "unknown_speaker_attribution"
         else:
-            result = "compliant_candidate_pending_human_review"
+            critical_fail = any(scores[item] < plan.critical_floor for item in plan.critical_items)
+            noncritical_items = [i for i in plan.required_items if i not in plan.critical_items]
+            avg_noncritical = (
+                sum(scores[i] for i in noncritical_items) / Decimal(len(noncritical_items))
+                if noncritical_items
+                else Decimal("1")
+            )
+            if critical_fail:
+                result = "critical_candidate_requires_human_review"
+            elif avg_noncritical < plan.pass_threshold:
+                result = "noncritical_candidate_requires_human_review"
+            else:
+                result = "compliant_candidate_pending_human_review"
 
-        if e.phase == "appeal" and result in {"noncritical_candidate_requires_human_review", "compliant_candidate_pending_human_review"}:
+        if e.phase == "appeal" and result in {
+            "noncritical_candidate_requires_human_review",
+            "compliant_candidate_pending_human_review",
+        }:
             result = "appeal_update_pending_human_review"
 
-        self._upsert_ticket(key)
-        self.case_status[key] = result
+        self.seen_events.add(event_key)
+        self._record_transition(key, e, result)
         return result
 
 if __name__ == "__main__":
-    now = datetime(2026, 12, 22, 3, 30, 0)
+    now = datetime(2026, 12, 22, 23, 30, 0)
     engine = QAEngine()
-    plan = ReviewPlan("t1", "C-100", "rubric-v3", "tx-v8", ("disclosure", "refund_policy"), ("disclosure",), Decimal("0.82"), True, now + timedelta(hours=12))
-    engine.register_plan(plan)
 
-    normal = QAEvent("t1", "C-100", "e1", "initial", "rubric-v3", "tx-v8",
-                     {"disclosure": Decimal("0.88"), "refund_policy": Decimal("0.84")},
-                     {"disclosure": (10, 28, "mandatory disclosure"), "refund_policy": (40, 66, "refund policy")},
-                     set(), Decimal("0.93"))
+    transcript = "Hello customer, mandatory disclosure was stated and refund policy was explained."
+    disclosure_q = "mandatory disclosure was stated"
+    refund_q = "refund policy was explained"
+
+    def span_of(quote: str) -> tuple[int, int, str]:
+        start = transcript.index(quote)
+        end = start + len(quote)
+        return (start, end, quote)
+
+    def state_size() -> tuple[int, int, int, int]:
+        return (len(engine.seen_events), len(engine.tickets), len(engine.case_status), len(engine.transition_log))
+
+    base_plan = ReviewPlan(
+        tenant_id="t1",
+        case_id="C-100",
+        rubric_version="rubric-v3",
+        transcript_version="tx-v8",
+        required_items=("disclosure", "refund_policy"),
+        critical_items=("disclosure",),
+        pass_threshold=Decimal("0.82"),
+        critical_floor=Decimal("0.95"),
+        approved_human=True,
+        expires_at=now + timedelta(hours=12),
+        transcript_snapshot=transcript,
+        span_unit="char_index",
+    )
+    engine.register_plan(base_plan)
+    engine.register_plan(base_plan)  # replaying identical plan does not clear history
+
+    normal = QAEvent(
+        "t1",
+        "C-100",
+        "e1",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.96"), "refund_policy": Decimal("0.84")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": span_of(refund_q)},
+        Decimal("0.93"),
+    )
     assert engine.process(normal, now) == "compliant_candidate_pending_human_review"
 
-    critical_high_avg = QAEvent("t1", "C-101", "e1", "initial", "rubric-v3", "tx-v8",
-                                {"disclosure": Decimal("0.99"), "refund_policy": Decimal("0.95")},
-                                {"disclosure": (10, 20, "span"), "refund_policy": (30, 44, "span")},
-                                {"disclosure"}, Decimal("0.95"))
-    engine.register_plan(ReviewPlan("t1", "C-101", "rubric-v3", "tx-v8", ("disclosure", "refund_policy"), ("disclosure",), Decimal("0.82"), True, now + timedelta(hours=12)))
-    assert engine.process(critical_high_avg, now) == "critical_candidate_requires_human_review"
+    # low critical score cannot be diluted by junk fields; extra items are rejected
+    engine.register_plan(
+        ReviewPlan(
+            "t1",
+            "C-101",
+            "rubric-v3",
+            "tx-v8",
+            ("disclosure", "refund_policy"),
+            ("disclosure",),
+            Decimal("0.82"),
+            Decimal("0.95"),
+            True,
+            now + timedelta(hours=12),
+            transcript,
+            "char_index",
+        )
+    )
+    bad_extra = QAEvent(
+        "t1",
+        "C-101",
+        "e-extra",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.40"), "refund_policy": Decimal("0.99"), "junk": Decimal("1")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": span_of(refund_q)},
+        Decimal("0.95"),
+    )
+    before = state_size()
+    assert engine.process(bad_extra, now) == "invalid_score_item_set"
+    assert state_size() == before
 
-    missing_required = QAEvent("t1", "C-102", "e1", "initial", "rubric-v3", "tx-v8",
-                               {"disclosure": Decimal("0.91")}, {"disclosure": (1, 8, "span")},
-                               set(), Decimal("0.90"))
-    engine.register_plan(ReviewPlan("t1", "C-102", "rubric-v3", "tx-v8", ("disclosure", "refund_policy"), ("disclosure",), Decimal("0.82"), True, now + timedelta(hours=12)))
-    assert engine.process(missing_required, now) == "unknown_missing_required_item"
+    critical_low = QAEvent(
+        "t1",
+        "C-101",
+        "e1",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.40"), "refund_policy": Decimal("0.99")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": span_of(refund_q)},
+        Decimal("0.95"),
+    )
+    assert engine.process(critical_low, now) == "critical_candidate_requires_human_review"
 
-    bad_evidence = QAEvent("t1", "C-103", "e1", "initial", "rubric-v3", "tx-v8",
-                           {"disclosure": Decimal("0.90"), "refund_policy": Decimal("0.90")},
-                           {"disclosure": (1, 8, "ok"), "refund_policy": (50, 40, "reverse")},
-                           set(), Decimal("0.95"))
-    engine.register_plan(ReviewPlan("t1", "C-103", "rubric-v3", "tx-v8", ("disclosure", "refund_policy"), ("disclosure",), Decimal("0.82"), True, now + timedelta(hours=12)))
-    assert engine.process(bad_evidence, now) == "unknown_evidence_span_mismatch"
+    # out-of-range span must be blocked and must not fall through to compliant
+    engine.register_plan(
+        ReviewPlan(
+            "t1",
+            "C-103",
+            "rubric-v3",
+            "tx-v8",
+            ("disclosure", "refund_policy"),
+            ("disclosure",),
+            Decimal("0.82"),
+            Decimal("0.95"),
+            True,
+            now + timedelta(hours=12),
+            transcript,
+            "char_index",
+        )
+    )
+    out_of_range = QAEvent(
+        "t1",
+        "C-103",
+        "e1",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.96"), "refund_policy": Decimal("0.90")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": (999999, 1000000, "nonexistent")},
+        Decimal("0.95"),
+    )
+    before = state_size()
+    assert engine.process(out_of_range, now) == "invalid_span_out_of_range"
+    assert state_size() == before
 
-    ticket_count_before = len(engine.tickets)
-    assert engine.process(missing_required, now) == "duplicate_event_replay_ignored"
-    assert len(engine.tickets) == ticket_count_before
+    mismatch_quote = QAEvent(
+        "t1",
+        "C-103",
+        "e2",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.96"), "refund_policy": Decimal("0.90")},
+        {
+            "disclosure": span_of(disclosure_q),
+            "refund_policy": (span_of(refund_q)[0], span_of(refund_q)[1], "mismatched quote"),
+        },
+        Decimal("0.95"),
+    )
+    assert engine.process(mismatch_quote, now) == "unknown_evidence_span_mismatch"
 
-    appeal = QAEvent("t1", "C-102", "e2", "appeal", "rubric-v3", "tx-v8",
-                     {"disclosure": Decimal("0.90"), "refund_policy": Decimal("0.87")},
-                     {"disclosure": (1, 8, "span"), "refund_policy": (12, 20, "span")},
-                     set(), Decimal("0.92"))
-    assert engine.process(appeal, now) == "appeal_update_pending_human_review"
-    assert len(engine.tickets) == ticket_count_before
+    # shape guards: explicit reject and no business side effects
+    bad_phase_type = QAEvent("t1", "C-100", "e-bad-phase", [], "rubric-v3", "tx-v8", normal.scores, normal.evidence_spans, Decimal("0.9"))
+    before = state_size()
+    assert engine.process(bad_phase_type, now) == "invalid_phase_type"
+    assert state_size() == before
 
+    non_dict_scores = QAEvent("t1", "C-100", "e-bad-score-shape", "initial", "rubric-v3", "tx-v8", ["x"], normal.evidence_spans, Decimal("0.9"))
+    before = state_size()
+    assert engine.process(non_dict_scores, now) == "invalid_scores_shape"
+    assert state_size() == before
+
+    bool_index_span = QAEvent(
+        "t1",
+        "C-100",
+        "e-bool-index",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        normal.scores,
+        {"disclosure": (True, 5, "x"), "refund_policy": span_of(refund_q)},
+        Decimal("0.9"),
+    )
+    before = state_size()
+    assert engine.process(bool_index_span, now) == "invalid_span_index"
+    assert state_size() == before
+
+    nan_score = QAEvent(
+        "t1",
+        "C-100",
+        "e-nan",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("NaN"), "refund_policy": Decimal("0.9")},
+        normal.evidence_spans,
+        Decimal("0.9"),
+    )
+    before = state_size()
+    assert engine.process(nan_score, now) == "invalid_score_value"
+    assert state_size() == before
+
+    inf_score = QAEvent(
+        "t1",
+        "C-100",
+        "e-inf",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("Infinity"), "refund_policy": Decimal("0.9")},
+        normal.evidence_spans,
+        Decimal("0.9"),
+    )
+    before = state_size()
+    assert engine.process(inf_score, now) == "invalid_score_value"
+    assert state_size() == before
+
+    # idempotency + appeal update + phase-order gate
+    engine.register_plan(
+        ReviewPlan(
+            "t1",
+            "C-102",
+            "rubric-v3",
+            "tx-v8",
+            ("disclosure", "refund_policy"),
+            ("disclosure",),
+            Decimal("0.82"),
+            Decimal("0.95"),
+            True,
+            now + timedelta(hours=12),
+            transcript,
+            "char_index",
+        )
+    )
+    initial_c102 = QAEvent(
+        "t1",
+        "C-102",
+        "e1",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.98"), "refund_policy": Decimal("0.88")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": span_of(refund_q)},
+        Decimal("0.91"),
+    )
+    assert engine.process(initial_c102, now) == "compliant_candidate_pending_human_review"
+
+    appeal_c102 = QAEvent(
+        "t1",
+        "C-102",
+        "e2",
+        "appeal",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.98"), "refund_policy": Decimal("0.90")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": span_of(refund_q)},
+        Decimal("0.92"),
+    )
+    assert engine.process(appeal_c102, now) == "appeal_update_pending_human_review"
+    replay_before = state_size()
+    assert engine.process(appeal_c102, now) == "duplicate_event_replay_ignored"
+    assert state_size() == replay_before
+
+    stale_initial = QAEvent(
+        "t1",
+        "C-102",
+        "e3",
+        "initial",
+        "rubric-v3",
+        "tx-v8",
+        {"disclosure": Decimal("0.99"), "refund_policy": Decimal("0.95")},
+        {"disclosure": span_of(disclosure_q), "refund_policy": span_of(refund_q)},
+        Decimal("0.95"),
+    )
+    before = state_size()
+    assert engine.process(stale_initial, now) == "blocked_phase_regression_no_override"
+    assert state_size() == before
+    assert engine.case_status[("t1", "C-102")] == "appeal_update_pending_human_review"
+
+    # conflicting plan update is rejected without clearing history
+    try:
+        engine.register_plan(
+            ReviewPlan(
+                "t1",
+                "C-102",
+                "rubric-v3",
+                "tx-v8",
+                ("disclosure", "refund_policy"),
+                ("disclosure",),
+                Decimal("0.70"),
+                Decimal("0.95"),
+                True,
+                now + timedelta(hours=12),
+                transcript,
+                "char_index",
+            )
+        )
+        raise AssertionError("expected conflict")
+    except ValueError as ex:
+        assert str(ex) == "conflicting_plan_update_requires_manual_review"
+    assert engine.case_status[("t1", "C-102")] == "appeal_update_pending_human_review"
+
+    # five planning checks (synthetic)
     calls = Decimal("42000")
     saved_hours = calls * (Decimal("6.5") - Decimal("4.2")) / Decimal("60")
     max_critical_miss_rate = Decimal("35") / calls
+    critical_positive_calls = Decimal("2400")
+    recall_miss_budget_positive = critical_positive_calls * (Decimal("1") - Decimal("0.985"))
     unknown_cases = calls * Decimal("0.08")
     required_analysts = (unknown_cases / Decimal("5.5") / Decimal("132")).to_integral_value(rounding=ROUND_CEILING)
     appeal_hours = unknown_cases * Decimal("0.12") * Decimal("11") / Decimal("60")
@@ -398,9 +713,10 @@ if __name__ == "__main__":
 
     assert saved_hours == Decimal("1610")
     assert str(max_critical_miss_rate).startswith("0.000833")
+    assert recall_miss_budget_positive == Decimal("36.000")
     assert unknown_cases == Decimal("3360")
     assert int(required_analysts) == 5
-    assert appeal_hours == Decimal("739.2")
+    assert appeal_hours == Decimal("73.92")
     assert evidence_recheck_hours == Decimal("94.5")
 ```
 
@@ -433,19 +749,93 @@ def _stable_id(parts: list[str], label: str) -> str:
     return value
 
 def build_review_message(task: QAReviewTask, message_factory: MessageFactory | None = None) -> Any:
-    message_factory = message_factory or bind_servicebus_message()
-    message_id = _stable_id([task.tenant_id, task.case_id, task.event_id, task.phase, "qa-v1"], "message_id")
+    factory = message_factory or bind_servicebus_message()
+    message_id = _stable_id([task.tenant_id, task.case_id, task.event_id, task.phase, "qa-v2"], "message_id")
     session_id = _stable_id([task.tenant_id, task.case_id], "session_id")
-    return message_factory(
+    return factory(
         body=task.payload_json,
         message_id=message_id,
         session_id=session_id,
         application_properties={"workflow_key": json.dumps([task.tenant_id, task.case_id, task.phase], ensure_ascii=True, separators=(",", ":"))},
     )
+
+if __name__ == "__main__":
+    factory_calls: list[dict[str, Any]] = []
+    bind_calls = {"count": 0}
+
+    def fake_factory(**kwargs: Any) -> dict[str, Any]:
+        factory_calls.append(kwargs)
+        return kwargs
+
+    task_a = QAReviewTask("tenant-a", "case-1", "evt-1", "initial", '{"tenant":"a"}')
+    task_b = QAReviewTask("tenant-b", "case-1", "evt-1", "initial", '{"tenant":"b"}')
+    msg_a1 = build_review_message(task_a, fake_factory)
+    msg_a2 = build_review_message(task_a, fake_factory)
+    msg_b = build_review_message(task_b, fake_factory)
+
+    assert msg_a1["message_id"] == msg_a2["message_id"]  # stable for same task
+    assert msg_a1["message_id"] != msg_b["message_id"]   # tenant isolation
+    assert msg_a1["body"] == task_a.payload_json         # body unchanged
+    assert len(factory_calls) == 3
+
+    import builtins
+    real_import = builtins.__import__
+
+    def import_stub(name: str, globals: dict[str, Any] | None = None, locals: dict[str, Any] | None = None, fromlist: tuple[str, ...] = (), level: int = 0):
+        if name == "azure.servicebus":
+            class DummyServiceBusMessage:
+                def __init__(self, **kwargs: Any) -> None:
+                    self.kwargs = kwargs
+            module = type("M", (), {"ServiceBusMessage": DummyServiceBusMessage})
+            return module
+        return real_import(name, globals, locals, fromlist, level)
+
+    def tracked_binder() -> MessageFactory:
+        bind_calls["count"] += 1
+        return bind_servicebus_message()
+
+    try:
+        builtins.__import__ = import_stub
+        ok_task = QAReviewTask("tenant-a", "case-2", "evt-2", "appeal", '{"ok":1}')
+        ok_message = build_review_message(ok_task, tracked_binder())
+        assert hasattr(ok_message, "kwargs")
+        assert bind_calls["count"] == 1
+
+        def case_for_session_len(target: int) -> str:
+            n = 1
+            while True:
+                candidate = "c" * n
+                size = len(json.dumps(["t", candidate], ensure_ascii=True, separators=(",", ":")))
+                if size == target:
+                    return candidate
+                if size > target:
+                    raise AssertionError("unreachable session length target")
+                n += 1
+
+        case_128 = case_for_session_len(128)
+        case_129 = case_for_session_len(129)
+        assert len(_stable_id(["t", case_128], "session_id")) == 128
+        try:
+            _stable_id(["t", case_129], "session_id")
+            raise AssertionError("expected session_id too long")
+        except ValueError as ex:
+            assert str(ex) == "session_id_too_long"
+
+        before_fail_calls = len(factory_calls)
+        try:
+            too_long_task = QAReviewTask("tenant-a", case_129, "evt-3", "appeal", '{"bad":1}')
+            build_review_message(too_long_task, fake_factory)
+            raise AssertionError("expected id too long")
+        except ValueError as ex:
+            assert str(ex) in {"message_id_too_long", "session_id_too_long"}
+        assert len(factory_calls) == before_fail_calls  # no dispatch on invalid ids
+    finally:
+        builtins.__import__ = real_import
 ```
 - Note:
-  - mock validates message contract only and is not cloud interoperability evidence;
-  - including `phase` in message identity prevents appeal updates from being collapsed into initial-review dedup keys.
+  - mock checks only packaging contracts, not real SDK interoperability;
+  - `phase` is part of `message_id` so appeal updates are not collapsed into initial-review dedupe keys;
+  - input validation runs before dispatch and must not produce partial side effects.
 
 ## 25) Source readability checks (fetched on 2026-12-22)
 - Microsoft docs (readable):
