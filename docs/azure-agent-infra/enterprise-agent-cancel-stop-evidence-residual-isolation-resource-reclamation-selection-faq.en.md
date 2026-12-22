@@ -292,7 +292,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_CEILING
-from typing import Dict, Optional, Tuple, Set
+from typing import Callable, Dict, Optional, Tuple, Set
 
 
 @dataclass(frozen=True)
